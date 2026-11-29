@@ -36,9 +36,27 @@
                 <span asp-validation-for="Kommentar" class="text-danger"></span>
             </div>
             </div>
+            <h4>RapportRads</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        @await Html.PartialAsync("_RapportRadEditHeaders", new EfLibrary.EFModels.RapportRad())
+                    </thead>
+                    <tbody>
+                        @foreach (var (rapportRad, index) in Model.RapportRads.OrderBy(r => r.Radnummer).Select((rapportRad, index) => (rapportRad, index)))
+                        {
+                            var rowViewData = new ViewDataDictionary(ViewData) { ["RapportRadIndex"] = index };
+                            @await Html.PartialAsync("_RapportRadEditRow", rapportRad, rowViewData)
+                        }
+                        @{ var createRowViewData = new ViewDataDictionary(ViewData) { ["IsNewRow"] = true }; }
+                        @await Html.PartialAsync("_RapportRadEditRow", new EfLibrary.EFModels.RapportRad(), createRowViewData)
+                    </tbody>
+                </table>
+            </div>
             <div class="row">
-            <div class="form-group">
-                <input type="submit" value="Save" class="form-control btn btn-primary" />            </div>
+                <div class="form-group">
+                    <input type="submit" value="Save" class="form-control btn btn-primary" />
+                </div>
             </div>
         </form>
     </div>

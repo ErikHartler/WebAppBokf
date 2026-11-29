@@ -1,0 +1,54 @@
+@model EfLibrary.EFModels.Menyval
+
+@{
+    var isNewMenyval = (bool?)ViewData["IsNewMenyval"] ?? false;
+    var index = ViewData["MenyvalIndex"]?.ToString();
+    var prefix = $"Menyvals[{index}]";
+    var namePrefix = isNewMenyval ? "new" : prefix;
+    var numberName = isNewMenyval ? "newMenyvalsnr" : $"{prefix}.Menyvalsnr";
+}
+
+<tr>
+    <td>
+        @if (isNewMenyval)
+        {
+            <input type="number" name="@numberName" value="@ViewData["NewMenyvalsnr"]" class="form-control" />
+            @Html.ValidationMessage(numberName, null, new { @class = "text-danger" })
+        }
+        else
+        {
+            <input type="hidden" name="@numberName" value="@Model.Menyvalsnr" />
+            @Model.Menyvalsnr
+        }
+    </td>
+    <td>
+        <input type="text" name="@(isNewMenyval ? "newKod" : $"{prefix}.Kod")" value="@(isNewMenyval ? ViewData["NewKod"] : Model.Kod)" class="form-control" />
+        @Html.ValidationMessage(isNewMenyval ? "newKod" : $"{prefix}.Kod", null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@(namePrefix + (isNewMenyval ? "Beskrivning" : ".Beskrivning"))" value="@(isNewMenyval ? ViewData["NewBeskrivning"] : Model.Beskrivning)" class="form-control" />
+        @Html.ValidationMessage(isNewMenyval ? "new.Beskrivning" : $"{prefix}.Beskrivning", null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@(namePrefix + (isNewMenyval ? "Form" : ".Form"))" value="@(isNewMenyval ? ViewData["NewForm"] : Model.Form)" class="form-control" />
+        @Html.ValidationMessage(isNewMenyval ? "new.Form" : $"{prefix}.Form", null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@(namePrefix + (isNewMenyval ? "Report" : ".Report"))" value="@(isNewMenyval ? ViewData["NewReport"] : Model.Report)" class="form-control" />
+        @Html.ValidationMessage(isNewMenyval ? "new.Report" : $"{prefix}.Report", null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@(namePrefix + (isNewMenyval ? "Query" : ".Query"))" value="@(isNewMenyval ? ViewData["NewQuery"] : Model.Query)" class="form-control" />
+        @Html.ValidationMessage(isNewMenyval ? "new.Query" : $"{prefix}.Query", null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@(namePrefix + (isNewMenyval ? "ShellFunction" : ".ShellFunction"))" value="@(isNewMenyval ? ViewData["NewShellFunction"] : Model.ShellFunction)" class="form-control" />
+        @Html.ValidationMessage(isNewMenyval ? "new.ShellFunction" : $"{prefix}.ShellFunction", null, new { @class = "text-danger" })
+    </td>
+    <td>
+        @if (isNewMenyval)
+        {
+            <button type="submit" name="createMenyval" value="true" class="btn btn-primary">Create</button>
+        }
+    </td>
+</tr>

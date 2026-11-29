@@ -65,6 +65,23 @@
                 <span asp-validation-for="ErReferens" class="text-danger"></span>
             </div>
             </div>
+            <h4>ProjektAktivitet</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        @await Html.PartialAsync("_ProjektAktivitetEditHeaders", new EfLibrary.EFModels.ProjektAktivitet())
+                    </thead>
+                    <tbody>
+                        @foreach (var (projektAktivitet, index) in Model.ProjektAktivitets.OrderBy(a => a.Aktivitetsnummer).Select((projektAktivitet, index) => (projektAktivitet, index)))
+                        {
+                            var rowViewData = new ViewDataDictionary(ViewData) { ["ProjektAktivitetIndex"] = index };
+                            @await Html.PartialAsync("_ProjektAktivitetEditRow", projektAktivitet, rowViewData)
+                        }
+                        @{ var createRowViewData = new ViewDataDictionary(ViewData) { ["IsNewProjektAktivitet"] = true }; }
+                        @await Html.PartialAsync("_ProjektAktivitetEditRow", new EfLibrary.EFModels.ProjektAktivitet(), createRowViewData)
+                    </tbody>
+                </table>
+            </div>
             <div class="row">
 
             <div class="form-group">

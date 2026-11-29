@@ -48,11 +48,27 @@
                 </label>
             </div>
             </div>
-            <div class="row">
-
-            <div class="form-group">
-                <input type="submit" value="Save" class="form-control btn btn-primary" />
+            <h4>MallTransaktioner</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        @await Html.PartialAsync("_MallTransaktionEditHeaders", new EfLibrary.EFModels.MallTransaktioner())
+                    </thead>
+                    <tbody>
+                        @foreach (var (mallTransaktion, index) in Model.MallTransaktioners.OrderBy(m => m.Radnummer).Select((mallTransaktion, index) => (mallTransaktion, index)))
+                        {
+                            var rowViewData = new ViewDataDictionary(ViewData) { ["MallTransaktionIndex"] = index };
+                            @await Html.PartialAsync("_MallTransaktionEditRow", mallTransaktion, rowViewData)
+                        }
+                        @{ var createRowViewData = new ViewDataDictionary(ViewData) { ["IsNewRow"] = true }; }
+                        @await Html.PartialAsync("_MallTransaktionEditRow", new EfLibrary.EFModels.MallTransaktioner(), createRowViewData)
+                    </tbody>
+                </table>
             </div>
+            <div class="row">
+                <div class="form-group">
+                    <input type="submit" value="Save" class="form-control btn btn-primary" />
+                </div>
             </div>
         </form>
     </div>

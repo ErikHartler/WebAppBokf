@@ -1,0 +1,71 @@
+@model EfLibrary.EFModels.RapportRad
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    var isNewRow = (bool?)ViewData["IsNewRow"] ?? false;
+    var index = ViewData["RapportRadIndex"]?.ToString();
+    var prefix = $"RapportRads[{index}]";
+    var kontoFromName = isNewRow ? "newKontoFrom" : $"{prefix}.KontoFrom";
+    var kontoTomName = isNewRow ? "newKontoTom" : $"{prefix}.KontoTom";
+    var radFromTomName = isNewRow ? "newRadFromTom" : $"{prefix}.RadFromTom";
+    var radbenamningName = isNewRow ? "newRadbenamning" : $"{prefix}.Radbenamning";
+    var omAdderaIbName = isNewRow ? "newOmAdderaIb" : $"{prefix}.OmAdderaIb";
+}
+
+<tr>
+    <td>
+        @if (isNewRow)
+        {
+            <input type="number" step="any" name="newRadnummer" value="@ViewData["NewRadnummer"]" class="form-control" />
+            @Html.ValidationMessage("newRadnummer", null, new { @class = "text-danger" })
+        }
+        else
+        {
+            <input type="hidden" name="@($"{prefix}.Id")" value="@Model.Id" />
+            <input type="number" step="any" name="@($"{prefix}.Radnummer")" value="@Model.Radnummer" class="form-control" />
+            @Html.ValidationMessage($"{prefix}.Radnummer", null, new { @class = "text-danger" })
+        }
+    </td>
+    <td>
+        <select name="@kontoFromName" class="form-control">
+            <option value="">-- Ingen --</option>
+            @foreach (SelectListItem konto in (IEnumerable<SelectListItem>)ViewBag.KontoOptions)
+            {
+                <option value="@konto.Value" selected="@(konto.Value == (isNewRow ? ViewData["NewKontoFrom"]?.ToString() : Model.KontoFrom))">@konto.Text</option>
+            }
+        </select>
+        @Html.ValidationMessage(kontoFromName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <select name="@kontoTomName" class="form-control">
+            <option value="">-- Ingen --</option>
+            @foreach (SelectListItem konto in (IEnumerable<SelectListItem>)ViewBag.KontoOptions)
+            {
+                <option value="@konto.Value" selected="@(konto.Value == (isNewRow ? ViewData["NewKontoTom"]?.ToString() : Model.KontoTom))">@konto.Text</option>
+            }
+        </select>
+        @Html.ValidationMessage(kontoTomName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@radFromTomName" value="@(isNewRow ? ViewData["NewRadFromTom"] : Model.RadFromTom)" class="form-control" />
+        @Html.ValidationMessage(radFromTomName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@radbenamningName" value="@(isNewRow ? ViewData["NewRadbenamning"] : Model.Radbenamning)" class="form-control" />
+        @Html.ValidationMessage(radbenamningName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="checkbox" name="@omAdderaIbName" value="true" checked="@(isNewRow ? (bool?)ViewData["NewOmAdderaIb"] == true : Model.OmAdderaIb)" />
+        @if (!isNewRow)
+        {
+            <input type="hidden" name="@omAdderaIbName" value="false" />
+        }
+    </td>
+    <td>
+        @if (isNewRow)
+        {
+            <button type="submit" name="createRapportRad" value="true" class="btn btn-primary">Create</button>
+        }
+    </td>
+</tr>

@@ -1,0 +1,53 @@
+@model EfLibrary.EFModels.MenyvalPerson
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    var isNewPerson = (bool?)ViewData["IsNewPerson"] ?? false;
+    var index = ViewData["MenyvalPersonIndex"]?.ToString();
+    var prefix = $"MenyvalPeople[{index}]";
+    var userName = isNewPerson ? "newAnvandare" : $"{prefix}.Anvandare";
+    var countName = isNewPerson ? "newAnvandAntal" : $"{prefix}.AnvandAntal";
+    var lastUsedName = isNewPerson ? "newAnvandSenast" : $"{prefix}.AnvandSenast";
+    var makeCommandName = isNewPerson ? "newMakeCmd" : $"{prefix}.MakeCmd";
+    var selectedUser = isNewPerson ? ViewData["NewAnvandare"]?.ToString() : Model.Anvandare;
+    var lastUsed = isNewPerson ? (System.DateTime?)ViewData["NewAnvandSenast"] : Model.AnvandSenast;
+}
+
+<tr>
+    <td>
+        @if (!isNewPerson)
+        {
+            <input type="hidden" name="@($"{prefix}.Id")" value="@Model.Id" />
+        }
+        <select name="@userName" class="form-control">
+            <option value="">-- Välj användare --</option>
+            @foreach (SelectListItem user in (IEnumerable<SelectListItem>)ViewBag.AnvandareOptions)
+            {
+                <option value="@user.Value" selected="@(user.Value == selectedUser)">@user.Text</option>
+            }
+        </select>
+        @Html.ValidationMessage(userName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="number" name="@countName" value="@(isNewPerson ? ViewData["NewAnvandAntal"] : Model.AnvandAntal)" class="form-control" />
+        @Html.ValidationMessage(countName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="datetime-local" name="@lastUsedName" value="@(lastUsed?.ToString("yyyy-MM-ddTHH:mm"))" class="form-control" />
+        @Html.ValidationMessage(lastUsedName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="checkbox" name="@makeCommandName" value="true" checked="@(isNewPerson ? (bool?)ViewData["NewMakeCmd"] == true : Model.MakeCmd)" />
+        @if (!isNewPerson)
+        {
+            <input type="hidden" name="@makeCommandName" value="false" />
+        }
+    </td>
+    <td>
+        @if (isNewPerson)
+        {
+            <button type="submit" name="createMenyvalPerson" value="true" class="btn btn-primary">Create</button>
+        }
+    </td>
+</tr>

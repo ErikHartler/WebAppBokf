@@ -48,6 +48,23 @@
                 </label>
             </div>
             </div>
+            <h4>MenyvalPerson</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        @await Html.PartialAsync("_MenyvalPersonEditHeaders", new EfLibrary.EFModels.MenyvalPerson())
+                    </thead>
+                    <tbody>
+                        @foreach (var (menyvalPerson, index) in Model.MenyvalPeople.OrderBy(m => m.Menyvalsnummer).Select((menyvalPerson, index) => (menyvalPerson, index)))
+                        {
+                            var rowViewData = new ViewDataDictionary(ViewData) { ["MenyvalPersonIndex"] = index };
+                            @await Html.PartialAsync("_MenyvalPersonEditRow", menyvalPerson, rowViewData)
+                        }
+                        @{ var createRowViewData = new ViewDataDictionary(ViewData) { ["IsNewPerson"] = true }; }
+                        @await Html.PartialAsync("_MenyvalPersonEditRow", new EfLibrary.EFModels.MenyvalPerson(), createRowViewData)
+                    </tbody>
+                </table>
+            </div>
             <div class="row">
 
             <div class="form-group">

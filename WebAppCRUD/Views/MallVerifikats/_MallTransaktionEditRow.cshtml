@@ -1,0 +1,63 @@
+@model EfLibrary.EFModels.MallTransaktioner
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    var isNewRow = (bool?)ViewData["IsNewRow"] ?? false;
+    var index = ViewData["MallTransaktionIndex"]?.ToString();
+    var prefix = $"MallTransaktioners[{index}]";
+    var kontoName = isNewRow ? "newKonto" : $"{prefix}.Konto";
+    var debetName = isNewRow ? "newDebetProc" : $"{prefix}.DebetProc";
+    var kreditName = isNewRow ? "newKreditProc" : $"{prefix}.KreditProc";
+    var kostnadsbarareName = isNewRow ? "newKostnadsbarare" : $"{prefix}.Kostnadsbarare";
+}
+
+<tr>
+    <td>
+        @if (isNewRow)
+        {
+            <input type="number" name="newRadnummer" value="@ViewData["NewRadnummer"]" class="form-control" />
+            @Html.ValidationMessage("newRadnummer", null, new { @class = "text-danger" })
+        }
+        else
+        {
+            <input type="hidden" name="@($"{prefix}.Id")" value="@Model.Id" />
+            <input type="number" name="@($"{prefix}.Radnummer")" value="@Model.Radnummer" class="form-control" />
+            @Html.ValidationMessage($"{prefix}.Radnummer", null, new { @class = "text-danger" })
+        }
+    </td>
+    <td>
+        <select name="@kontoName" class="form-control">
+            <option value="">-- Välj konto --</option>
+            @foreach (SelectListItem konto in (IEnumerable<SelectListItem>)ViewBag.KontoOptions)
+            {
+                <option value="@konto.Value" selected="@(konto.Value == (isNewRow ? ViewData["NewKonto"]?.ToString() : Model.Konto))">@konto.Text</option>
+            }
+        </select>
+        @Html.ValidationMessage(kontoName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" inputmode="decimal" name="@debetName" value="@(isNewRow ? ViewData["NewDebetProc"] : Model.DebetProc)" class="form-control" />
+        @Html.ValidationMessage(debetName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" inputmode="decimal" name="@kreditName" value="@(isNewRow ? ViewData["NewKreditProc"] : Model.KreditProc)" class="form-control" />
+        @Html.ValidationMessage(kreditName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <select name="@kostnadsbarareName" class="form-control">
+            <option value="">-- Ingen --</option>
+            @foreach (SelectListItem kostnadsbarare in (IEnumerable<SelectListItem>)ViewBag.KostnadsbarareOptions)
+            {
+                <option value="@kostnadsbarare.Value" selected="@(kostnadsbarare.Value == (isNewRow ? ViewData["NewKostnadsbarare"]?.ToString() : Model.Kostnadsbarare))">@kostnadsbarare.Text</option>
+            }
+        </select>
+        @Html.ValidationMessage(kostnadsbarareName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        @if (isNewRow)
+        {
+            <button type="submit" name="createMallTransaktion" value="true" class="btn btn-primary">Create</button>
+        }
+    </td>
+</tr>

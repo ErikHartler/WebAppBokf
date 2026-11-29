@@ -1,0 +1,34 @@
+@model EfLibrary.EFModels.MenyvalPersFunkt
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    var isNewFunction = (bool?)ViewData["IsNewFunction"] ?? false;
+    var index = ViewData["MenyvalPersFunktIndex"]?.ToString();
+    var prefix = $"MenyvalPersFunkts[{index}]";
+    var functionName = isNewFunction ? "newPersonalfunktion" : $"{prefix}.Personalfunktion";
+    var selectedFunction = isNewFunction ? ViewData["NewPersonalfunktion"]?.ToString() : Model.Personalfunktion;
+}
+
+<tr>
+    <td>
+        @if (!isNewFunction)
+        {
+            <input type="hidden" name="@($"{prefix}.Id")" value="@Model.Id" />
+        }
+        <select name="@functionName" class="form-control">
+            <option value="">-- Välj personalfunktion --</option>
+            @foreach (SelectListItem function in (IEnumerable<SelectListItem>)ViewBag.PersonalfunktionOptions)
+            {
+                <option value="@function.Value" selected="@(function.Value == selectedFunction)">@function.Text</option>
+            }
+        </select>
+        @Html.ValidationMessage(functionName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        @if (isNewFunction)
+        {
+            <button type="submit" name="createMenyvalPersFunkt" value="true" class="btn btn-primary">Create</button>
+        }
+    </td>
+</tr>

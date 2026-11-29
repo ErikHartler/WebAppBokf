@@ -1,0 +1,54 @@
+@model EfLibrary.EFModels.KontaktpersonKund
+
+@{
+    var isNewContact = (bool?)ViewData["IsNewContact"] ?? false;
+    var index = ViewData["KontaktpersonIndex"]?.ToString();
+    var prefix = $"KontaktpersonKunds[{index}]";
+    var fornamnName = isNewContact ? "newFornamn" : $"{prefix}.Fornamn";
+    var efternamnName = isNewContact ? "newEfternamn" : $"{prefix}.Efternamn";
+    var direktName = isNewContact ? "newTelefonDirekt" : $"{prefix}.TelefonDirekt";
+    var hemName = isNewContact ? "newTelefonHem" : $"{prefix}.TelefonHem";
+    var mobilName = isNewContact ? "newTelefonMobil" : $"{prefix}.TelefonMobil";
+}
+
+<tr>
+    <td>
+        @if (isNewContact)
+        {
+            <input type="number" name="newRadnummer" value="@ViewData["NewRadnummer"]" class="form-control" />
+            @Html.ValidationMessage("newRadnummer", null, new { @class = "text-danger" })
+        }
+        else
+        {
+            <input type="hidden" name="@($"{prefix}.Id")" value="@Model.Id" />
+            <input type="number" name="@($"{prefix}.Radnummer")" value="@Model.Radnummer" class="form-control" />
+            @Html.ValidationMessage($"{prefix}.Radnummer", null, new { @class = "text-danger" })
+        }
+    </td>
+    <td>
+        <input type="text" name="@fornamnName" value="@(isNewContact ? ViewData["NewFornamn"] : Model.Fornamn)" class="form-control" />
+        @Html.ValidationMessage(fornamnName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@efternamnName" value="@(isNewContact ? ViewData["NewEfternamn"] : Model.Efternamn)" class="form-control" />
+        @Html.ValidationMessage(efternamnName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@direktName" value="@(isNewContact ? ViewData["NewTelefonDirekt"] : Model.TelefonDirekt)" class="form-control" />
+        @Html.ValidationMessage(direktName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@hemName" value="@(isNewContact ? ViewData["NewTelefonHem"] : Model.TelefonHem)" class="form-control" />
+        @Html.ValidationMessage(hemName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" name="@mobilName" value="@(isNewContact ? ViewData["NewTelefonMobil"] : Model.TelefonMobil)" class="form-control" />
+        @Html.ValidationMessage(mobilName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        @if (isNewContact)
+        {
+            <button type="submit" name="createKontaktperson" value="true" class="btn btn-primary">Create</button>
+        }
+    </td>
+</tr>

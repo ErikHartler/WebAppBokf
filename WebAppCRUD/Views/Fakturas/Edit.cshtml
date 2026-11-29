@@ -175,11 +175,29 @@
                     <span asp-validation-for="ProjektId" class="text-danger"></span>
                 </div>
             </div>
-<div class="row">
-            <div class="form-group">
-                <input type="submit" value="Save" class="form-control btn btn-primary" />            </div>
-            </div>
-        </form>
+    <h4>Fakturarads</h4>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                @await Html.PartialAsync("_FakturaradEditHeaders", new EfLibrary.EFModels.Fakturarad())
+            </thead>
+            <tbody>
+                @foreach (var (fakturarad, index) in Model.Fakturarads.OrderBy(r => r.Radnummer).Select((fakturarad, index) => (fakturarad, index)))
+                {
+                    var rowViewData = new ViewDataDictionary(ViewData) { ["FakturaradIndex"] = index };
+                    @await Html.PartialAsync("_FakturaradEditRow", fakturarad, rowViewData)
+                }
+                @{ var createRowViewData = new ViewDataDictionary(ViewData) { ["IsNewRow"] = true }; }
+                @await Html.PartialAsync("_FakturaradEditRow", new EfLibrary.EFModels.Fakturarad(), createRowViewData)
+            </tbody>
+        </table>
+    </div>
+    <div class="row">
+        <div class="form-group">
+            <input type="submit" value="Save" class="form-control btn btn-primary" />
+        </div>
+    </div>
+</form>
     </div>
 </div>
 

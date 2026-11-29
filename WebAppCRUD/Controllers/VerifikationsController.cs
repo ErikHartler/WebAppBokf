@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -84,8 +85,7 @@ namespace WebAppCRUD.Controllers
             {
                 return NotFound();
             }
-            ViewData["Fakturanr"] = new SelectList(_context.Faktura, "Fakturanummer", "Fakturanummer", verifikation.Fakturanr);
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer", verifikation.Kundnummer);
+            PopulateEditViewData(verifikation);
             return View(verifikation);
         }
 
@@ -94,18 +94,95 @@ namespace WebAppCRUD.Controllers
         // more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Verifikationsnummer,Beskrivning,Transaktionsdatum,DebetKr,KreditKr,Bokforingsdatum,Kundnummer,Fakturanr")] Verifikation verifikation)
+        public async Task<IActionResult> Edit(
+            int id,
+            [Bind("Verifikationsnummer,Beskrivning,Transaktionsdatum,DebetKr,KreditKr,Bokforingsdatum,Kundnummer,Fakturanr")] Verifikation verifikation,
+            [Bind("Id,Radnummer,DebetKr,Konto,Kostnadsbarare,KreditKr")] List<Transaktion> transaktions,
+            bool createTransaktion = false,
+            int? newRadnummer = null,
+            decimal? newDebetKr = null,
+            decimal? newKreditKr = null,
+            string newKonto = null,
+            string newKostnadsbarare = null)
         {
             if (id != verifikation.Verifikationsnummer)
             {
                 return NotFound();
             }
 
+            var existingVerifikation = await _context.Verifikation
+                .Include(v => v.Transaktions)
+                .FirstOrDefaultAsync(v => v.Verifikationsnummer == id);
+            if (existingVerifikation == null)
+            {
+                return NotFound();
+            }
+
+            transaktions ??= new List<Transaktion>();
+            var existingTransactions = existingVerifikation.Transaktions.ToDictionary(t => t.Id);
+            if (transaktions.Count != existingTransactions.Count ||
+                transaktions.Select(t => t.Id).Distinct().Count() != transaktions.Count ||
+                transaktions.Any(t => !existingTransactions.ContainsKey(t.Id)))
+            {
+                return BadRequest();
+            }
+
+            if (createTransaktion)
+            {
+                if (!newRadnummer.HasValue || newRadnummer <= 0)
+                {
+                    ModelState.AddModelError("newRadnummer", "Ange ett radnummer större än noll.");
+                }
+                if (string.IsNullOrWhiteSpace(newKonto) || !await _context.Konto.AnyAsync(k => k.Kontonummer == newKonto))
+                {
+                    ModelState.AddModelError("newKonto", "Välj ett giltigt konto.");
+                }
+                if (newKostnadsbarare != null && !await _context.Kostnadsbarare.AnyAsync(k => k.Id == newKostnadsbarare))
+                {
+                    ModelState.AddModelError("newKostnadsbarare", "Välj en giltig kostnadsbärare.");
+                }
+                if (await _context.Transaktion.AnyAsync(t => t.Verifikation == id && t.Radnummer == newRadnummer))
+                {
+                    ModelState.AddModelError("newRadnummer", "Radnumret används redan för denna verifikation.");
+                }
+            }
+
             if (ModelState.IsValid)
             {
+                existingVerifikation.Beskrivning = verifikation.Beskrivning;
+                existingVerifikation.Transaktionsdatum = verifikation.Transaktionsdatum;
+                existingVerifikation.DebetKr = verifikation.DebetKr;
+                existingVerifikation.KreditKr = verifikation.KreditKr;
+                existingVerifikation.Bokforingsdatum = verifikation.Bokforingsdatum;
+                existingVerifikation.Kundnummer = verifikation.Kundnummer;
+                existingVerifikation.Fakturanr = verifikation.Fakturanr;
+
+                foreach (var submittedTransaction in transaktions)
+                {
+                    var existingTransaction = existingTransactions[submittedTransaction.Id];
+                    existingTransaction.Radnummer = submittedTransaction.Radnummer;
+                    existingTransaction.DebetKr = submittedTransaction.DebetKr;
+                    existingTransaction.KreditKr = submittedTransaction.KreditKr;
+                    existingTransaction.Konto = submittedTransaction.Konto;
+                    existingTransaction.Kostnadsbarare = submittedTransaction.Kostnadsbarare;
+                    existingTransaction.Verifikation = id;
+                }
+
+                if (createTransaktion)
+                {
+                    existingVerifikation.Transaktions.Add(new Transaktion
+                    {
+                        Verifikation = id,
+                        Radnummer = newRadnummer.Value,
+                        Konto = newKonto,
+                        DebetKr = newDebetKr,
+                        KreditKr = newKreditKr,
+                        Kostnadsbarare = newKostnadsbarare
+                    });
+                }
+
                 try
                 {
-                    _context.Update(verifikation);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
@@ -114,16 +191,29 @@ namespace WebAppCRUD.Controllers
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
+                    throw;
                 }
-                return RedirectToAction(nameof(Index));
+                return createTransaktion
+                    ? RedirectToAction(nameof(Edit), new { id })
+                    : RedirectToAction(nameof(Index));
             }
+
+            verifikation.Transaktions = transaktions;
+            ViewData["NewRadnummer"] = newRadnummer;
+            ViewData["NewDebetKr"] = newDebetKr;
+            ViewData["NewKreditKr"] = newKreditKr;
+            ViewData["NewKonto"] = newKonto;
+            ViewData["NewKostnadsbarare"] = newKostnadsbarare;
+            PopulateEditViewData(verifikation);
+            return View(verifikation);
+        }
+
+        private void PopulateEditViewData(Verifikation verifikation)
+        {
             ViewData["Fakturanr"] = new SelectList(_context.Faktura, "Fakturanummer", "Fakturanummer", verifikation.Fakturanr);
             ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer", verifikation.Kundnummer);
-            return View(verifikation);
+            ViewData["KontoOptions"] = new SelectList(_context.Konto.OrderBy(k => k.Kontonummer), "Kontonummer", "Kontonummer");
+            ViewData["KostnadsbarareOptions"] = new SelectList(_context.Kostnadsbarare.OrderBy(k => k.Id), "Id", "Id");
         }
 
         // GET: Verifikations/Delete/5

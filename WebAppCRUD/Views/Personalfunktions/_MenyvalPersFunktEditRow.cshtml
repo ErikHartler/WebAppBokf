@@ -1,0 +1,34 @@
+@model EfLibrary.EFModels.MenyvalPersFunkt
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    var isNewRow = (bool?)ViewData["IsNewRow"] ?? false;
+    var index = ViewData["MenyvalPersFunktIndex"]?.ToString();
+    var prefix = $"MenyvalPersFunkts[{index}]";
+    var menuName = isNewRow ? "newMenyvalsnummer" : $"{prefix}.Menyvalsnummer";
+    var selectedMenu = isNewRow ? ViewData["NewMenyvalsnummer"]?.ToString() : Model.Menyvalsnummer.ToString();
+}
+
+<tr>
+    <td>
+        @if (!isNewRow)
+        {
+            <input type="hidden" name="@($"{prefix}.Id")" value="@Model.Id" />
+        }
+        <select name="@menuName" class="form-control">
+            <option value="">-- Välj menyval --</option>
+            @foreach (SelectListItem menu in (IEnumerable<SelectListItem>)ViewBag.MenyvalOptions)
+            {
+                <option value="@menu.Value" selected="@(menu.Value == selectedMenu)">@menu.Text</option>
+            }
+        </select>
+        @Html.ValidationMessage(menuName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        @if (isNewRow)
+        {
+            <button type="submit" name="createMenyvalPersFunkt" value="true" class="btn btn-primary">Create</button>
+        }
+    </td>
+</tr>

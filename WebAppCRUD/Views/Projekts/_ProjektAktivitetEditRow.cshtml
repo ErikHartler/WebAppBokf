@@ -1,0 +1,51 @@
+@model EfLibrary.EFModels.ProjektAktivitet
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    var isNewActivity = (bool?)ViewData["IsNewProjektAktivitet"] ?? false;
+    var index = ViewData["ProjektAktivitetIndex"]?.ToString();
+    var prefix = $"ProjektAktivitets[{index}]";
+    var activityNumberName = isNewActivity ? "newAktivitetsnummer" : $"{prefix}.Aktivitetsnummer";
+    var supplierName = isNewActivity ? "newLeverantorsnummer" : $"{prefix}.Leverantorsnummer";
+    var startName = isNewActivity ? "newStartFrom" : $"{prefix}.StartFrom";
+    var endName = isNewActivity ? "newTillOchMed" : $"{prefix}.TillOchMed";
+    var selectedSupplier = isNewActivity ? ViewData["NewLeverantorsnummer"]?.ToString() : Model.Leverantorsnummer?.ToString();
+    var startDate = isNewActivity ? (System.DateTime?)ViewData["NewStartFrom"] : Model.StartFrom;
+    var endDate = isNewActivity ? (System.DateTime?)ViewData["NewTillOchMed"] : Model.TillOchMed;
+}
+
+<tr>
+    <td>
+        @if (!isNewActivity)
+        {
+            <input type="hidden" name="@($"{prefix}.Id")" value="@Model.Id" />
+        }
+        <input type="number" name="@activityNumberName" value="@(isNewActivity ? ViewData["NewAktivitetsnummer"] : Model.Aktivitetsnummer)" class="form-control" />
+        @Html.ValidationMessage(activityNumberName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <select name="@supplierName" class="form-control">
+            <option value="">-- Ingen leverantör --</option>
+            @foreach (SelectListItem supplier in (IEnumerable<SelectListItem>)ViewBag.LeverantorsnummerOptions)
+            {
+                <option value="@supplier.Value" selected="@(supplier.Value == selectedSupplier)">@supplier.Text</option>
+            }
+        </select>
+        @Html.ValidationMessage(supplierName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="datetime-local" name="@startName" value="@(startDate?.ToString("yyyy-MM-ddTHH:mm"))" class="form-control" />
+        @Html.ValidationMessage(startName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="datetime-local" name="@endName" value="@(endDate?.ToString("yyyy-MM-ddTHH:mm"))" class="form-control" />
+        @Html.ValidationMessage(endName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        @if (isNewActivity)
+        {
+            <button type="submit" name="createProjektAktivitet" value="true" class="btn btn-primary">Create</button>
+        }
+    </td>
+</tr>

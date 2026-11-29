@@ -1,4 +1,6 @@
-﻿@model  EfLibrary.EFModels.Verifikation
+﻿@model Verifikation
+@using System.Linq
+@using Microsoft.AspNetCore.Mvc.Rendering
 
 @{
     ViewData["Title"] = "Edit";
@@ -52,17 +54,29 @@
                 <select asp-for="Fakturanr" class="form-control" asp-items="ViewBag.Fakturanr"></select>
                 <span asp-validation-for="Fakturanr" class="text-danger"></span>
             </div>
+            </div>
+
+            <h4>Transaktions</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        @await Html.PartialAsync("_TransaktionEditHeaders", new EfLibrary.EFModels.Transaktion())
+                    </thead>
+                    <tbody>
+                        @foreach (var (transaction, index) in Model.Transaktions.OrderBy(t => t.Radnummer).Select((transaction, index) => (transaction, index)))
+                        {
+                            var rowViewData = new ViewDataDictionary(ViewData) { ["TransactionIndex"] = index };
+                            @await Html.PartialAsync("_TransaktionEditRow", transaction, rowViewData)
+                        }
+                        @{ var createRowViewData = new ViewDataDictionary(ViewData) { ["IsNewTransaction"] = true }; }
+                        @await Html.PartialAsync("_TransaktionEditRow", new EfLibrary.EFModels.Transaktion(), createRowViewData)
+                    </tbody>
+                </table>
+            </div>
             <div class="form-group">
                 <input type="submit" value="Save" class="form-control btn btn-primary" />
             </div>
-            </div>
         </form>
-        @{
-            //foreach(var trans in Model.Transaktions)
-            //{
-            await Html.RenderPartialAsync("../Transaktions/Index", Model.Transaktions);
-        //}
-          }
     </div>
 </div>
 

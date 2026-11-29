@@ -1,0 +1,62 @@
+@model EfLibrary.EFModels.Fakturarad
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    var isNewRow = (bool?)ViewData["IsNewRow"] ?? false;
+    var index = ViewData["FakturaradIndex"]?.ToString();
+    var prefix = $"Fakturarads[{index}]";
+    var productName = isNewRow ? "newProduktTjanst" : $"{prefix}.ProduktTjanst";
+    var priceName = isNewRow ? "newEnhetspris" : $"{prefix}.Enhetspris";
+    var unitName = isNewRow ? "newEnhet" : $"{prefix}.Enhet";
+    var sumName = isNewRow ? "newSummaKr" : $"{prefix}.SummaKr";
+    var quantityName = isNewRow ? "newAntal" : $"{prefix}.Antal";
+}
+
+<tr>
+    <td>
+        @if (isNewRow)
+        {
+            <input type="number" name="newRadnummer" value="@ViewData["NewRadnummer"]" class="form-control" />
+            @Html.ValidationMessage("newRadnummer", null, new { @class = "text-danger" })
+        }
+        else
+        {
+            <input type="hidden" name="@($"{prefix}.Id")" value="@Model.Id" />
+            <input type="number" name="@($"{prefix}.Radnummer")" value="@Model.Radnummer" class="form-control" />
+            @Html.ValidationMessage($"{prefix}.Radnummer", null, new { @class = "text-danger" })
+        }
+    </td>
+    <td>
+        <input type="text" name="@productName" value="@(isNewRow ? ViewData["NewProduktTjanst"] : Model.ProduktTjanst)" class="form-control" />
+        @Html.ValidationMessage(productName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" inputmode="decimal" name="@priceName" value="@(isNewRow ? ViewData["NewEnhetspris"] : Model.Enhetspris)" class="form-control" />
+        @Html.ValidationMessage(priceName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <select name="@unitName" class="form-control">
+            <option value="">-- Välj enhet --</option>
+            @foreach (SelectListItem unit in (IEnumerable<SelectListItem>)ViewBag.EnhetOptions)
+            {
+                <option value="@unit.Value" selected="@(unit.Value == (isNewRow ? ViewData["NewEnhet"]?.ToString() : Model.Enhet))">@unit.Text</option>
+            }
+        </select>
+        @Html.ValidationMessage(unitName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" inputmode="decimal" name="@sumName" value="@(isNewRow ? ViewData["NewSummaKr"] : Model.SummaKr)" class="form-control" />
+        @Html.ValidationMessage(sumName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        <input type="text" inputmode="decimal" name="@quantityName" value="@(isNewRow ? ViewData["NewAntal"] : Model.Antal)" class="form-control" />
+        @Html.ValidationMessage(quantityName, null, new { @class = "text-danger" })
+    </td>
+    <td>
+        @if (isNewRow)
+        {
+            <button type="submit" name="createFakturarad" value="true" class="btn btn-primary">Create</button>
+        }
+    </td>
+</tr>

@@ -14,15 +14,34 @@
         <form asp-action="Edit" class="edit-form-grid">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="row">
-            <input type="hidden" asp-for="Funktion" />
-            <div class="form-group">
-                <label asp-for="Beskrivning" class="control-label"></label>
-                <input asp-for="Beskrivning" class="form-control" />
-                <span asp-validation-for="Beskrivning" class="text-danger"></span>
+                <input type="hidden" asp-for="Funktion" />
+                <div class="form-group">
+                    <label asp-for="Beskrivning" class="control-label"></label>
+                    <input asp-for="Beskrivning" class="form-control" />
+                    <span asp-validation-for="Beskrivning" class="text-danger"></span>
+                </div>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="form-control btn btn-primary" />
+            <h4>MenyvalPersFunkt</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        @await Html.PartialAsync("_MenyvalPersFunktEditHeaders", new EfLibrary.EFModels.MenyvalPersFunkt())
+                    </thead>
+                    <tbody>
+                        @foreach (var (menyvalPersFunkt, index) in Model.MenyvalPersFunkts.OrderBy(m => m.Menyvalsnummer).Select((menyvalPersFunkt, index) => (menyvalPersFunkt, index)))
+                        {
+                            var rowViewData = new ViewDataDictionary(ViewData) { ["MenyvalPersFunktIndex"] = index };
+                            @await Html.PartialAsync("_MenyvalPersFunktEditRow", menyvalPersFunkt, rowViewData)
+                        }
+                        @{ var createRowViewData = new ViewDataDictionary(ViewData) { ["IsNewRow"] = true }; }
+                        @await Html.PartialAsync("_MenyvalPersFunktEditRow", new EfLibrary.EFModels.MenyvalPersFunkt(), createRowViewData)
+                    </tbody>
+                </table>
             </div>
+            <div class="row">
+                <div class="form-group">
+                    <input type="submit" value="Save" class="form-control btn btn-primary" />
+                </div>
             </div>
         </form>
     </div>

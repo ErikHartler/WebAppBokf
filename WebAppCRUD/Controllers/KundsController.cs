@@ -1,6 +1,8 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 using EFData;
 using EfLibrary.EFModels;
@@ -65,7 +67,9 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            var kund = await _context.Kund.FindAsync(id);
+            var kund = await _context.Kund
+                .Include(k => k.KontaktpersonKunds)
+                .FirstOrDefaultAsync(k => k.Kundnummer == id);
             if (kund == null)
             {
                 return NotFound();
@@ -78,18 +82,99 @@ namespace WebAppCRUD.Controllers
         // more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Kundnummer,Kundnamn,Box,Postnummer,Ort,KontPersFornamn,KontPersEfternamn,Forfallodagar,Telefon,Telefax,Kommentar,Villkor,Ibkredit,Landskod")] Kund kund)
+        public async Task<IActionResult> Edit(
+            int id,
+            [Bind("Kundnummer,Kundnamn,Box,Postnummer,Ort,KontPersFornamn,KontPersEfternamn,Forfallodagar,Telefon,Telefax,Kommentar,Villkor,Ibkredit,Landskod")] Kund kund,
+            [Bind("Id,Radnummer,Fornamn,Efternamn,TelefonDirekt,TelefonHem,TelefonMobil")] List<KontaktpersonKund> kontaktpersonKunds,
+            bool createKontaktperson = false,
+            int? newRadnummer = null,
+            string newFornamn = null,
+            string newEfternamn = null,
+            string newTelefonDirekt = null,
+            string newTelefonHem = null,
+            string newTelefonMobil = null)
         {
             if (id != kund.Kundnummer)
             {
                 return NotFound();
             }
 
+            var existingKund = await _context.Kund
+                .Include(k => k.KontaktpersonKunds)
+                .FirstOrDefaultAsync(k => k.Kundnummer == id);
+            if (existingKund == null)
+            {
+                return NotFound();
+            }
+
+            kontaktpersonKunds ??= new List<KontaktpersonKund>();
+            var existingContacts = existingKund.KontaktpersonKunds.ToDictionary(k => k.Id);
+            if (kontaktpersonKunds.Count != existingContacts.Count ||
+                kontaktpersonKunds.Select(k => k.Id).Distinct().Count() != kontaktpersonKunds.Count ||
+                kontaktpersonKunds.Any(k => !existingContacts.ContainsKey(k.Id)))
+            {
+                return BadRequest();
+            }
+
+            var rowNumbers = new HashSet<int>();
+            foreach (var (submittedContact, index) in kontaktpersonKunds.Select((contact, index) => (contact, index)))
+            {
+                if (!submittedContact.Radnummer.HasValue || submittedContact.Radnummer <= 0 || !rowNumbers.Add(submittedContact.Radnummer.Value))
+                {
+                    ModelState.AddModelError($"KontaktpersonKunds[{index}].Radnummer", "Ange ett unikt radnummer större än noll.");
+                }
+                ValidateContactFieldLength(submittedContact.Fornamn, 30, $"KontaktpersonKunds[{index}].Fornamn", ModelState);
+                ValidateContactFieldLength(submittedContact.Efternamn, 30, $"KontaktpersonKunds[{index}].Efternamn", ModelState);
+                ValidateContactFieldLength(submittedContact.TelefonDirekt, 255, $"KontaktpersonKunds[{index}].TelefonDirekt", ModelState);
+                ValidateContactFieldLength(submittedContact.TelefonHem, 255, $"KontaktpersonKunds[{index}].TelefonHem", ModelState);
+                ValidateContactFieldLength(submittedContact.TelefonMobil, 255, $"KontaktpersonKunds[{index}].TelefonMobil", ModelState);
+            }
+
+            if (createKontaktperson)
+            {
+                if (!newRadnummer.HasValue || newRadnummer <= 0 || !rowNumbers.Add(newRadnummer.Value))
+                {
+                    ModelState.AddModelError("newRadnummer", "Ange ett unikt radnummer större än noll.");
+                }
+                ValidateContactFieldLength(newFornamn, 30, "newFornamn", ModelState);
+                ValidateContactFieldLength(newEfternamn, 30, "newEfternamn", ModelState);
+                ValidateContactFieldLength(newTelefonDirekt, 255, "newTelefonDirekt", ModelState);
+                ValidateContactFieldLength(newTelefonHem, 255, "newTelefonHem", ModelState);
+                ValidateContactFieldLength(newTelefonMobil, 255, "newTelefonMobil", ModelState);
+            }
+
             if (ModelState.IsValid)
             {
+                _context.Entry(existingKund).CurrentValues.SetValues(kund);
+
+                foreach (var submittedContact in kontaktpersonKunds)
+                {
+                    var existingContact = existingContacts[submittedContact.Id];
+                    existingContact.Radnummer = submittedContact.Radnummer;
+                    existingContact.Fornamn = submittedContact.Fornamn;
+                    existingContact.Efternamn = submittedContact.Efternamn;
+                    existingContact.TelefonDirekt = submittedContact.TelefonDirekt;
+                    existingContact.TelefonHem = submittedContact.TelefonHem;
+                    existingContact.TelefonMobil = submittedContact.TelefonMobil;
+                    existingContact.Kundnummer = id;
+                }
+
+                if (createKontaktperson)
+                {
+                    existingKund.KontaktpersonKunds.Add(new KontaktpersonKund
+                    {
+                        Kundnummer = id,
+                        Radnummer = newRadnummer,
+                        Fornamn = newFornamn,
+                        Efternamn = newEfternamn,
+                        TelefonDirekt = newTelefonDirekt,
+                        TelefonHem = newTelefonHem,
+                        TelefonMobil = newTelefonMobil
+                    });
+                }
+
                 try
                 {
-                    _context.Update(kund);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
@@ -98,14 +183,29 @@ namespace WebAppCRUD.Controllers
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
+                    throw;
                 }
-                return RedirectToAction(nameof(Index));
+                return createKontaktperson
+                    ? RedirectToAction(nameof(Edit), new { id })
+                    : RedirectToAction(nameof(Index));
             }
+
+            kund.KontaktpersonKunds = kontaktpersonKunds;
+            ViewData["NewRadnummer"] = newRadnummer;
+            ViewData["NewFornamn"] = newFornamn;
+            ViewData["NewEfternamn"] = newEfternamn;
+            ViewData["NewTelefonDirekt"] = newTelefonDirekt;
+            ViewData["NewTelefonHem"] = newTelefonHem;
+            ViewData["NewTelefonMobil"] = newTelefonMobil;
             return View(kund);
+        }
+
+        private static void ValidateContactFieldLength(string value, int maximumLength, string modelKey, ModelStateDictionary modelState)
+        {
+            if (value?.Length > maximumLength)
+            {
+                modelState.AddModelError(modelKey, $"Värdet får innehålla högst {maximumLength} tecken.");
+            }
         }
 
         // GET: Kunds/Delete/5

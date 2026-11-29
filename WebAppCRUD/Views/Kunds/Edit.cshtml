@@ -87,6 +87,23 @@
                     <span asp-validation-for="Landskod" class="text-danger"></span>
                 </div>
             </div>
+            <h4>Kontaktpersoner</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        @await Html.PartialAsync("_KontaktpersonEditHeaders", new EfLibrary.EFModels.KontaktpersonKund())
+                    </thead>
+                    <tbody>
+                        @foreach (var (kontaktperson, index) in Model.KontaktpersonKunds.OrderBy(k => k.Radnummer).Select((kontaktperson, index) => (kontaktperson, index)))
+                        {
+                            var rowViewData = new ViewDataDictionary(ViewData) { ["KontaktpersonIndex"] = index };
+                            @await Html.PartialAsync("_KontaktpersonEditRow", kontaktperson, rowViewData)
+                        }
+                        @{ var createRowViewData = new ViewDataDictionary(ViewData) { ["IsNewContact"] = true }; }
+                        @await Html.PartialAsync("_KontaktpersonEditRow", new EfLibrary.EFModels.KontaktpersonKund(), createRowViewData)
+                    </tbody>
+                </table>
+            </div>
             <div class="row">
                 <div class="form-group">
                     <input type="submit" value="Save" class="form-control btn btn-primary" />
