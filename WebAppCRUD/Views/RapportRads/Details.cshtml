@@ -10,50 +10,50 @@
 <div>
     <h4>RapportRad</h4>
     <hr />
-    <dl class="details-list">
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
+    <div class="details-list">
+        <div class="row details-row"><div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.Radnr)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.Radnr)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.KontoFrom)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.KontoFrom)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.KontoTom)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.KontoTom)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.RadFromTom)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.RadFromTom)
-        </dd></div></div>
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
+        </div></div>
+        <div class="row details-row"><div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.Radbenamning)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.Radbenamning)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.OmAdderaIb)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.OmAdderaIb)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.RapportNavigation)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.RapportNavigation.Rapport1)
-        </dd></div></div>
-    </dl>
+        </div></div>
+    </div>
 </div>
 @await Html.PartialAsync("_ForeignKeyDetails", Model)
 <div>

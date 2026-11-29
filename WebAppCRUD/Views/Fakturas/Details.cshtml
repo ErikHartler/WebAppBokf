@@ -10,7 +10,7 @@
 <div>
     <h4>Faktura</h4>
     <hr />
-    <dl class="details-list">
+    <div class="details-list">
         <div class="row details-row">
             <div class="details-field col-sm-2">
                 @Html.DisplayNameFor(model => model.Fakturadatum)
@@ -180,12 +180,12 @@
                 @Html.DisplayFor(model => model.Inkasso)
             </div>
         </div>
-        <div class="details-field"><dt class = "col-sm-2">
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.UtestaendeFordr)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.UtestaendeFordr)
-        </dd></div>
+        </div>
         <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.Coadress)
         </div>
