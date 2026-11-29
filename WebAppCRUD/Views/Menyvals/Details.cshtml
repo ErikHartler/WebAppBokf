@@ -17,12 +17,14 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Menyval1)
         </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Meny)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Meny)
-        </dd></div>
+        <div class="details-field">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Meny)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Meny)
+            </dd>
+        </div>
         <div class="details-field"><dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Beskrivning)
         </dt>
@@ -55,6 +57,7 @@
         </dd></div></div>
     </dl>
 </div>
+@await Html.PartialAsync("_ForeignKeyDetails", Model)
 <div>
     <a asp-action="Edit" asp-route-id="@Model.Menyvalsnr">Edit</a> |
     <a asp-action="Index">Back to List</a>

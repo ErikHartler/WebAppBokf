@@ -55,6 +55,7 @@
         </dd></div></div>
     </dl>
 </div>
+@await Html.PartialAsync("_ForeignKeyDetails", Model)
 <div>
     <a asp-action="Edit" asp-route-id="@Model.Leverantorsnummer">Edit</a> |
     <a asp-action="Index">Back to List</a>

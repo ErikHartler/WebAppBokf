@@ -51,7 +51,7 @@ namespace WebAppCRUD.Controllers
         // more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Fakturanummer,Fakturadatum,Forfallodatum,Utskriftsdatum,Kundnummer,Kundnamn,Box,Postnummer,Ort,BeloppExklMoms,MomsKr,BeloppInklMomsKr,BetaltKr,Betaldatum,VarReferens,ErRefForN,Kommentar,ErRefEfterN,Villkor,Momssats,VerNr,Paminnelse1,Paminnelse2,Inkasso,UtestaendeFordr,Coadress,Land,Godkann,Projekt")] Faktura faktura)
+        public async Task<IActionResult> Create([Bind("Fakturanummer,Fakturadatum,Forfallodatum,Utskriftsdatum,Kundnummer,Kundnamn,Box,Postnummer,Ort,BeloppExklMoms,MomsKr,BeloppInklMomsKr,BetaltKr,Betaldatum,VarReferens,ErRefForN,Kommentar,ErRefEfterN,Villkor,Momssats,VerNr,Paminnelse1,Paminnelse2,Inkasso,UtestaendeFordr,Coadress,Land,Godkann,Projekt,ProjektId")] Faktura faktura)
         {
             if (ModelState.IsValid)
             {
@@ -85,7 +85,7 @@ namespace WebAppCRUD.Controllers
         // more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Fakturanummer,Fakturadatum,Forfallodatum,Utskriftsdatum,Kundnummer,Kundnamn,Box,Postnummer,Ort,BeloppExklMoms,MomsKr,BeloppInklMomsKr,BetaltKr,Betaldatum,VarReferens,ErRefForN,Kommentar,ErRefEfterN,Villkor,Momssats,VerNr,Paminnelse1,Paminnelse2,Inkasso,UtestaendeFordr,Coadress,Land,Godkann,Projekt")] Faktura faktura)
+        public async Task<IActionResult> Edit(int id, [Bind("Fakturanummer,Fakturadatum,Forfallodatum,Utskriftsdatum,Kundnummer,Kundnamn,Box,Postnummer,Ort,BeloppExklMoms,MomsKr,BeloppInklMomsKr,BetaltKr,Betaldatum,VarReferens,ErRefForN,Kommentar,ErRefEfterN,Villkor,Momssats,VerNr,Paminnelse1,Paminnelse2,Inkasso,UtestaendeFordr,Coadress,Land,Godkann,Projekt,ProjektId")] Faktura faktura)
         {
             if (id != faktura.Fakturanummer)
             {

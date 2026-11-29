@@ -73,7 +73,14 @@
                 <input asp-for="Villkor" class="form-control" />
                 <span asp-validation-for="Villkor" class="text-danger"></span>
             </div></div>
-            <div class="row"><div class="form-group">
+            <div class="row">
+                <div class="form-group">
+                    <label asp-for="Landskod" class="control-label"></label>
+                    <select asp-for="Landskod" class="form-control" asp-items="ViewBag.Landskod"></select>
+                    <span asp-validation-for="Landskod" class="text-danger"></span>
+                </div>
+            </div>
+<div class="row"><div class="form-group">
                 <label asp-for="Ibkredit" class="control-label"></label>
                 <input asp-for="Ibkredit" class="form-control" />
                 <span asp-validation-for="Ibkredit" class="text-danger"></span>

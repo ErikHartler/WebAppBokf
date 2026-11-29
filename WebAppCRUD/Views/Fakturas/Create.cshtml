@@ -144,7 +144,7 @@
             </div>
             <div class="form-group">
                 <label asp-for="Land" class="control-label"></label>
-                <input asp-for="Land" class="form-control" />
+                <select asp-for="Land" class="form-control" asp-items="ViewBag.Land"></select>
                 <span asp-validation-for="Land" class="text-danger"></span>
             </div>
             <div class="form-group form-check">
@@ -152,7 +152,14 @@
                     <input class="form-check-input" asp-for="Godkann" /> @Html.DisplayNameFor(model => model.Godkann)
                 </label>
             </div></div>
-            <div class="row"><div class="form-group">
+            <div class="row">
+                <div class="form-group">
+                    <label asp-for="ProjektId" class="control-label"></label>
+                    <select asp-for="ProjektId" class="form-control" asp-items="ViewBag.ProjektId"></select>
+                    <span asp-validation-for="ProjektId" class="text-danger"></span>
+                </div>
+            </div>
+<div class="row"><div class="form-group">
                 <label asp-for="Projekt" class="control-label"></label>
                 <input asp-for="Projekt" class="form-control" />
                 <span asp-validation-for="Projekt" class="text-danger"></span>

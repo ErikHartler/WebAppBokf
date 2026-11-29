@@ -23,7 +23,7 @@ namespace XUnitTestProject1
         [MemberData(nameof(ModelTypes))]
         public void PublicPropertiesCanBeSetAndRead(Type modelType)
         {
-            var model = Activator.CreateInstance(modelType);
+            object model = Activator.CreateInstance(modelType);
             Assert.NotNull(model);
 
             var properties = modelType.GetProperties(BindingFlags.Instance | BindingFlags.Public)
@@ -33,7 +33,7 @@ namespace XUnitTestProject1
 
             foreach (var property in properties)
             {
-                var value = CreateSampleValue(property.PropertyType);
+                object value = CreateSampleValue(property.PropertyType);
                 property.SetValue(model, value);
                 Assert.Equal(value, property.GetValue(model));
             }
@@ -43,7 +43,7 @@ namespace XUnitTestProject1
         [MemberData(nameof(ModelTypes))]
         public void NavigationCollectionsAreInitialized(Type modelType)
         {
-            var model = Activator.CreateInstance(modelType);
+            object model = Activator.CreateInstance(modelType);
             Assert.NotNull(model);
 
             var collectionProperties = modelType.GetProperties(BindingFlags.Instance | BindingFlags.Public)

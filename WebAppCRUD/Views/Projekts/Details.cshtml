@@ -11,12 +11,15 @@
     <h4>Projekt</h4>
     <hr />
     <dl class="details-list">
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Kundnr)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Kundnr)
-        </dd></div>
+        <div class="row details-row">
+            <div class="details-field">
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Kundnr)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Kundnr)
+                </dd>
+            </div>
         <div class="details-field"><dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.StartFrom)
         </dt>
@@ -67,6 +70,7 @@
         </dd></div></div>
     </dl>
 </div>
+@await Html.PartialAsync("_ForeignKeyDetails", Model)
 <div>
     <a asp-action="Edit" asp-route-id="@Model.Projektnr">Edit</a> |
     <a asp-action="Index">Back to List</a>

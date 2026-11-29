@@ -29,12 +29,12 @@
             </div>
             <div class="form-group">
                 <label asp-for="Konto" class="control-label"></label>
-                <input asp-for="Konto" class="form-control" />
+                <select asp-for="Konto" class="form-control" asp-items="ViewBag.Konto"></select>
                 <span asp-validation-for="Konto" class="text-danger"></span>
             </div></div>
             <div class="row"><div class="form-group">
                 <label asp-for="Kostnadsbarare" class="control-label"></label>
-                <input asp-for="Kostnadsbarare" class="form-control" />
+                <select asp-for="Kostnadsbarare" class="form-control" asp-items="ViewBag.Kostnadsbarare"></select>
                 <span asp-validation-for="Kostnadsbarare" class="text-danger"></span>
             </div>
             <div class="form-group">

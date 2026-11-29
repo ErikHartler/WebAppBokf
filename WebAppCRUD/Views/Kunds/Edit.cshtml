@@ -81,6 +81,13 @@
             </div>
             </div>
             <div class="row">
+                <div class="form-group">
+                    <label asp-for="Landskod" class="control-label"></label>
+                    <select asp-for="Landskod" class="form-control" asp-items="ViewBag.Landskod"></select>
+                    <span asp-validation-for="Landskod" class="text-danger"></span>
+                </div>
+            </div>
+<div class="row">
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
             </div>

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EfLibrary.EFModels
 {
@@ -15,6 +16,9 @@ namespace EfLibrary.EFModels
         [Display(Name = "Bokföringår t o m")]
         public DateTime? BokforingsarTom { get; set; }
         [Display(Name = "Bolagsnamn")]
+        [Required]
+        [StringLength(100)]
+        [Column(TypeName = "varchar(100)")]
         public string Bolagsnamn { get; set; }
         [Display(Name = "Organisationsnummer")]
         public string Organisationsnr { get; set; }

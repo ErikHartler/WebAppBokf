@@ -35,12 +35,15 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Mobiltelefon)
         </dd></div></div>
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Personalfunktion)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Personalfunktion)
-        </dd></div>
+        <div class="row details-row">
+            <div class="details-field">
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Personalfunktion)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Personalfunktion)
+                </dd>
+            </div>
         <div class="details-field"><dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.IntroViaknappar)
         </dt>
@@ -49,6 +52,7 @@
         </dd></div></div>
     </dl>
 </div>
+@await Html.PartialAsync("_ForeignKeyDetails", Model)
 <div>
     <a asp-action="Edit" asp-route-id="@Model.Signatur">Edit</a> |
     <a asp-action="Index">Back to List</a>

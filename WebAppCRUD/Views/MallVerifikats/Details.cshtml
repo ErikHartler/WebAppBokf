@@ -11,12 +11,15 @@
     <h4>MallVerifikat</h4>
     <hr />
     <dl class="details-list">
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Konto100Proc)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Konto100Proc)
-        </dd></div>
+        <div class="row details-row">
+            <div class="details-field">
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Konto100Proc)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Konto100Proc)
+                </dd>
+            </div>
         <div class="details-field"><dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.OmDebet100Proc)
         </dt>
@@ -49,6 +52,7 @@
         </dd></div></div>
     </dl>
 </div>
+@await Html.PartialAsync("_ForeignKeyDetails", Model)
 <div>
     <a asp-action="Edit" asp-route-id="@Model.Kortkod">Edit</a> |
     <a asp-action="Index">Back to List</a>

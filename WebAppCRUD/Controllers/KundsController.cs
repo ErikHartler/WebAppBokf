@@ -46,7 +46,7 @@ namespace WebAppCRUD.Controllers
         // more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Kundnummer,Kundnamn,Box,Postnummer,Ort,KontPersFornamn,KontPersEfternamn,Forfallodagar,Telefon,Telefax,Kommentar,Villkor,Ibkredit")] Kund kund)
+        public async Task<IActionResult> Create([Bind("Kundnummer,Kundnamn,Box,Postnummer,Ort,KontPersFornamn,KontPersEfternamn,Forfallodagar,Telefon,Telefax,Kommentar,Villkor,Ibkredit,Landskod")] Kund kund)
         {
             if (ModelState.IsValid)
             {
@@ -78,7 +78,7 @@ namespace WebAppCRUD.Controllers
         // more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Kundnummer,Kundnamn,Box,Postnummer,Ort,KontPersFornamn,KontPersEfternamn,Forfallodagar,Telefon,Telefax,Kommentar,Villkor,Ibkredit")] Kund kund)
+        public async Task<IActionResult> Edit(int id, [Bind("Kundnummer,Kundnamn,Box,Postnummer,Ort,KontPersFornamn,KontPersEfternamn,Forfallodagar,Telefon,Telefax,Kommentar,Villkor,Ibkredit,Landskod")] Kund kund)
         {
             if (id != kund.Kundnummer)
             {

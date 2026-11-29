@@ -11,176 +11,215 @@
     <h4>Faktura</h4>
     <hr />
     <dl class="details-list">
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Fakturadatum)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Fakturadatum)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Forfallodatum)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Forfallodatum)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Utskriftsdatum)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Utskriftsdatum)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Kundnamn)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Kundnamn)
-        </dd></div></div>
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Box)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Box)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Postnummer)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Postnummer)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Ort)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Ort)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.BeloppExklMoms)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.BeloppExklMoms)
-        </dd></div></div>
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
+        <div class="row details-row">
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Fakturadatum)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Fakturadatum)
+            </div>  
+
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Forfallodatum)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Forfallodatum)
+            </div>
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Utskriftsdatum)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Utskriftsdatum)
+            </div>
+
+        </div>
+
+        <div class="row details-row">
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Kundnummer)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Kundnummer)
+            </div>
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Kundnamn)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Kundnamn)
+            </div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Box)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Box)
+            </div>
+        </div>
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Postnummer)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Postnummer)
+            </div>
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Ort)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Ort)
+            </div>
+        </div>
+          
+        <div class="row details-row">
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.BeloppExklMoms)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.BeloppExklMoms)
+            </div>
+        </div>
+
+        <div class="row details-row">
+            <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.MomsKr)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.MomsKr)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.BeloppInklMomsKr)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.BeloppInklMomsKr)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.BetaltKr)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.BetaltKr)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.Betaldatum)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.Betaldatum)
-        </dd></div></div>
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
+        </div>
+        </div>
+        <div class="row details-row">
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.VarReferens)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.VarReferens)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.ErRefForN)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.ErRefForN)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.Kommentar)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.Kommentar)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.ErRefEfterN)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.ErRefEfterN)
-        </dd></div></div>
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
+        </div>
+        </div>
+        <div class="row details-row">
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.Villkor)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.Villkor)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.Momssats)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.Momssats)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.VerNr)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.VerNr)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+      </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.Paminnelse1)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.Paminnelse1)
-        </dd></div></div>
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Paminnelse2)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Paminnelse2)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Inkasso)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Inkasso)
-        </dd></div>
+        </div>
+      </div>
+      <div class="row details-row">
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Paminnelse2)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Paminnelse2)
+            </div>
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Inkasso)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Inkasso)
+            </div>
+        </div>
         <div class="details-field"><dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.UtestaendeFordr)
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.UtestaendeFordr)
         </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.Coadress)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.Coadress)
-        </dd></div></div>
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Land)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Land)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Godkann)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Godkann)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+      </div>
+      <div class="row details-row">
+            <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Land)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Land)
+           </div>
+           <div class="details-field col-sm-2">
+                @Html.DisplayNameFor(model => model.Godkann)
+            </div>
+            <div class="details-field col-sm-10">
+                @Html.DisplayFor(model => model.Godkann)
+            </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.Projekt)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.Projekt)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        <div class="details-field col-sm-2">
             @Html.DisplayNameFor(model => model.KundnummerNavigation)
-        </dt>
-        <dd class = "col-sm-10">
+        </div>
+        <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.KundnummerNavigation.Kundnummer)
-        </dd></div></div>
-    </dl>
-</div>
+        </div>
+    </div>
+@await Html.PartialAsync("_ForeignKeyDetails", Model)
 <div>
     <a asp-action="Edit" asp-route-id="@Model.Fakturanummer">Edit</a> |
     <a asp-action="Index">Back to List</a>

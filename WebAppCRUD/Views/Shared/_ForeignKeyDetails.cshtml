@@ -1,0 +1,35 @@
+@model object
+@using System.ComponentModel.DataAnnotations
+@using System.Reflection
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    var foreignKeyOptions = ViewData["ForeignKeyOptions"] as IDictionary<string, List<SelectListItem>>;
+}
+
+@if (foreignKeyOptions?.Count > 0)
+{
+    <section class="foreign-key-details">
+        <h5>Related records</h5>
+        <dl class="details-list">
+            @foreach (var entry in foreignKeyOptions)
+            {
+                var property = Model.GetType().GetProperty(entry.Key);
+                var label = property?.GetCustomAttribute<DisplayAttribute>()?.GetName() ?? entry.Key;
+                <div class="row details-row">
+                    <div class="details-field">
+                        <dt>@label</dt>
+                        <dd>
+                            <select class="form-control" aria-label="@label" disabled>
+                                @foreach (var option in entry.Value)
+                                {
+                                    <option value="@option.Value" selected="@(option.Selected ? "selected" : null)">@option.Text</option>
+                                }
+                            </select>
+                        </dd>
+                    </div>
+                </div>
+            }
+        </dl>
+    </section>
+}

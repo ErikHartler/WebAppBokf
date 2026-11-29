@@ -29,19 +29,28 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.KreditProc)
         </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Konto)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Konto)
-        </dd></div></div>
-        <div class="row details-row"><div class="details-field"><dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Kostnadsbarare)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Kostnadsbarare)
-        </dd></div>
-        <div class="details-field"><dt class = "col-sm-2">
+        </div>
+        <div class="row details-row">
+            <div class="details-field">
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Konto)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Konto)
+                </dd>
+            </div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field">
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Kostnadsbarare)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Kostnadsbarare)
+                </dd>
+            </div>
+            <div class="details-field">
+                <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.KortkodNavigation)
         </dt>
         <dd class = "col-sm-10">
@@ -49,6 +58,7 @@
         </dd></div></div>
     </dl>
 </div>
+@await Html.PartialAsync("_ForeignKeyDetails", Model)
 <div>
     <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
     <a asp-action="Index">Back to List</a>
