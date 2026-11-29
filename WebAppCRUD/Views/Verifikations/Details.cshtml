@@ -12,10 +12,10 @@
     <hr />
     <div class="details-list">
         <div class="row details-row"><div class="details-field col-sm-2">
-            @Html.DisplayNameFor(model => model.Verifikation1)
+                @Html.DisplayNameFor(model => model.Verifikationsnummer)
         </div>
         <div class="details-field col-sm-10">
-            @Html.DisplayFor(model => model.Verifikation1)
+                @Html.DisplayFor(model => model.Verifikationsnummer)
         </div>
 
         <div class="details-field col-sm-2">
@@ -110,6 +110,6 @@
 </div>
 @await Html.PartialAsync("_ForeignKeyDetails", Model)
 <div>
-    <a asp-action="Edit" asp-route-id="@Model.Verifikation1">Edit</a> |
+    <a asp-action="Edit" asp-route-id="@Model.Verifikationsnummer">Edit</a> |
     <a asp-action="Index">Back to List</a>
 </div>

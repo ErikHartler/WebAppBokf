@@ -31,7 +31,7 @@ namespace WebAppCRUD.Controllers
                 .Include(v => v.FakturanrNavigation)
                 .Include(v => v.KundnummerNavigation)
                 .Include(v => v.Transaktions)
-                .FirstOrDefaultAsync(m => m.Verifikation1 == id);
+                .FirstOrDefaultAsync(m => m.Verifikationsnummer == id);
             if (verifikation == null)
             {
                 return NotFound();
@@ -79,7 +79,7 @@ namespace WebAppCRUD.Controllers
                .Include(v => v.FakturanrNavigation)
                .Include(v => v.KundnummerNavigation)
                .Include(v => v.Transaktions)
-               .FirstOrDefaultAsync(m => m.Verifikation1 == id);
+               .FirstOrDefaultAsync(m => m.Verifikationsnummer == id);
             if (verifikation == null)
             {
                 return NotFound();
@@ -94,9 +94,9 @@ namespace WebAppCRUD.Controllers
         // more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Verifikation1,Beskrivning,Transaktionsdatum,DebetKr,KreditKr,Bokforingsdatum,Kundnummer,Fakturanr")] Verifikation verifikation)
+        public async Task<IActionResult> Edit(int id, [Bind("Verifikationsnummer,Beskrivning,Transaktionsdatum,DebetKr,KreditKr,Bokforingsdatum,Kundnummer,Fakturanr")] Verifikation verifikation)
         {
-            if (id != verifikation.Verifikation1)
+            if (id != verifikation.Verifikationsnummer)
             {
                 return NotFound();
             }
@@ -110,7 +110,7 @@ namespace WebAppCRUD.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!VerifikationExists(verifikation.Verifikation1))
+                    if (!VerifikationExists(verifikation.Verifikationsnummer))
                     {
                         return NotFound();
                     }
@@ -137,7 +137,7 @@ namespace WebAppCRUD.Controllers
             var verifikation = await _context.Verifikation
                 .Include(v => v.FakturanrNavigation)
                 .Include(v => v.KundnummerNavigation)
-                .FirstOrDefaultAsync(m => m.Verifikation1 == id);
+                .FirstOrDefaultAsync(m => m.Verifikationsnummer == id);
             if (verifikation == null)
             {
                 return NotFound();
@@ -159,7 +159,7 @@ namespace WebAppCRUD.Controllers
 
         private bool VerifikationExists(int id)
         {
-            return _context.Verifikation.Any(e => e.Verifikation1 == id);
+            return _context.Verifikation.Any(e => e.Verifikationsnummer == id);
         }
     }
 }

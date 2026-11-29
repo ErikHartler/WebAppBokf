@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 namespace EfLibrary.EFModels
 {
-    [Index(nameof(Verifikation), nameof(Beskrivning), IsUnique = true)]
+    [Index(nameof(Verifikationsnummer), nameof(Beskrivning), IsUnique = true)]
     public partial class Verifikation
     {
         public Verifikation()
@@ -15,7 +15,7 @@ namespace EfLibrary.EFModels
         }
 
         [Display(Name = "Verifikationsnummer")]
-        public int Verifikation1 { get; set; }
+        public int Verifikationsnummer { get; set; }
         [Display(Name = "Beskrivning")]
         public string Beskrivning { get; set; }
         [Display(Name = "Transaktionsdatum")]
