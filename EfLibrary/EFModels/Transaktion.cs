@@ -1,27 +1,29 @@
 ﻿using System;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Verifikation), nameof(Radnummer), IsUnique = true)]
     public partial class Transaktion
     {
-        [System.ComponentModel.DataAnnotations.Display(Name = "Id")]
+        [Display(Name = "Id")]
         public int Id { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Verifikation")]
+        [Display(Name = "Verifikation")]
         public int? Verifikation { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Radnummer")]
+        [Display(Name = "Radnummer")]
         public int Radnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Debet kr")]
+        [Display(Name = "Debet kr")]
 
         public string Konto { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kostnadsbärare")]
+        [Display(Name = "Kostnadsbärare")]
 
 #nullable enable
         public decimal? DebetKr { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Konto")]
+        [Display(Name = "Konto")]
        
         public string? Kostnadsbarare { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kredit kr")]
+        [Display(Name = "Kredit kr")]
         public decimal? KreditKr { get; set; }
 #nullable restore
         public virtual Konto KontoNavigation { get; set; }

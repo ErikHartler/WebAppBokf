@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Land), IsUnique = true)]
     public partial class Landskod
     {
         public Landskod()
@@ -12,9 +14,9 @@ namespace EfLibrary.EFModels
             Leverantors = new HashSet<Leverantor>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kod")]
+        [Display(Name = "Kod")]
         public string Kod { get; set; } = null!;
-        [System.ComponentModel.DataAnnotations.Display(Name = "Land")]
+        [Display(Name = "Land")]
         public string Land { get; set; }
 
         public virtual ICollection<Faktura> Fakturas { get; set; }

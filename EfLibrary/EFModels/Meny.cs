@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Beskrivning), IsUnique = true)]
     public partial class Meny
     {
         public Meny()
@@ -10,13 +13,13 @@ namespace EfLibrary.EFModels
             Menyvals = new HashSet<Menyval>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Meny")]
+        [Display(Name = "Meny")]
         public string Kod { get; set; } = null!;
 
 #nullable enable
-        [System.ComponentModel.DataAnnotations.Display(Name = "Beskrivning")]
+        [Display(Name = "Beskrivning")]
         public string? Beskrivning { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Presentationsordning")]
+        [Display(Name = "Presentationsordning")]
 #nullable restore
         public int? Presentationsordning { get; set; }
 

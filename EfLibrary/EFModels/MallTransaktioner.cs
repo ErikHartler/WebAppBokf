@@ -1,23 +1,25 @@
 ﻿using System;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Kortkod), nameof(Radnummer), IsUnique = true)]
     public partial class MallTransaktioner
     {
-        [System.ComponentModel.DataAnnotations.Display(Name = "Id")]
+        [Display(Name = "Id")]
         public int Id { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kortkod")]
+        [Display(Name = "Kortkod")]
         public string Kortkod { get; set; } = null!;
-        [System.ComponentModel.DataAnnotations.Display(Name = "Radnummer")]
-        public int? Radnr { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Debet procent")]
+        [Display(Name = "Radnummer")]
+        public int? Radnummer { get; set; }
+        [Display(Name = "Debet procent")]
         public decimal? DebetProc { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kredit procent")]
+        [Display(Name = "Kredit procent")]
         public decimal? KreditProc { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Konto")]
+        [Display(Name = "Konto")]
         public string Konto { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kostnadsbärare")]
+        [Display(Name = "Kostnadsbärare")]
 #nullable enable
         public string? Kostnadsbarare { get; set; }
 #nullable restore

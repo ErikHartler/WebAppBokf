@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Kod), nameof(Menyvalsnr), IsUnique = true)]
     public partial class Menyval
     {
         public Menyval()
@@ -11,23 +14,23 @@ namespace EfLibrary.EFModels
             MenyvalPersFunkts = new HashSet<MenyvalPersFunkt>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Menyvalsnr")]
+        [Display(Name = "Menyvalsnr")]
         public int Menyvalsnr { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Menyval")]
-        public string Menyval1 { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Meny")]
+        [Display(Name = "Menyval")]
+        public string Kod { get; set; }
+        [Display(Name = "Meny")]
         public string Meny { get; set; }
 
 #nullable enable
-        [System.ComponentModel.DataAnnotations.Display(Name = "Beskrivning")]
+        [Display(Name = "Beskrivning")]
         public string? Beskrivning { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Formulär")]
+        [Display(Name = "Formulär")]
         public string? Form { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Rapport")]
+        [Display(Name = "Rapport")]
         public string? Report { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Fråga")]
+        [Display(Name = "Fråga")]
         public string? Query { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Shell-funktion")]
+        [Display(Name = "Shell-funktion")]
         public string? ShellFunction { get; set; }
 
         public virtual Meny? MenyNavigation { get; set; }

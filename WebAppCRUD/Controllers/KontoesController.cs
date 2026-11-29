@@ -26,7 +26,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var konto = await _context.Konto
-                .FirstOrDefaultAsync(m => m.Konto1 == id);
+                .FirstOrDefaultAsync(m => m.Kontonummer == id);
             if (konto == null)
             {
                 return NotFound();
@@ -80,7 +80,7 @@ namespace WebAppCRUD.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(string id, [Bind("Konto1,Arsredovisningsrad,Benamning,IbDebetKr,IbKreditKr,OmDebet,Skattekonto")] Konto konto)
         {
-            if (id != konto.Konto1)
+            if (id != konto.Kontonummer)
             {
                 return NotFound();
             }
@@ -94,7 +94,7 @@ namespace WebAppCRUD.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!KontoExists(konto.Konto1))
+                    if (!KontoExists(konto.Kontonummer))
                     {
                         return NotFound();
                     }
@@ -117,7 +117,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var konto = await _context.Konto
-                .FirstOrDefaultAsync(m => m.Konto1 == id);
+                .FirstOrDefaultAsync(m => m.Kontonummer == id);
             if (konto == null)
             {
                 return NotFound();
@@ -139,7 +139,7 @@ namespace WebAppCRUD.Controllers
 
         private bool KontoExists(string id)
         {
-            return _context.Konto.Any(e => e.Konto1 == id);
+            return _context.Konto.Any(e => e.Kontonummer == id);
         }
     }
 }

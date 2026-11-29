@@ -1,8 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
+
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Namn), IsUnique = true)]
     public partial class Leverantor
     {
         public Leverantor()
@@ -12,23 +16,23 @@ namespace EfLibrary.EFModels
             ProjektAktivitets = new HashSet<ProjektAktivitet>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Leverantörsnummer")]
+        [Display(Name = "Leverantörsnummer")]
         public int Leverantorsnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Namn")]
+        [Display(Name = "Namn")]
         public string Namn { get; set; }
 
 #nullable enable
-        [System.ComponentModel.DataAnnotations.Display(Name = "Adress")]
+        [Display(Name = "Adress")]
         public string? Adress { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Postnummer")]
+        [Display(Name = "Postnummer")]
         public string? Postnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Ort")]
+        [Display(Name = "Ort")]
         public string? Ort { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Land")]
+        [Display(Name = "Land")]
         public string? Land { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Telefonnummer")]
+        [Display(Name = "Telefonnummer")]
         public string? Telefonnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Telefax")]
+        [Display(Name = "Telefax")]
         public string? Telefax { get; set; }
 
         public virtual Landskod? LandNavigation { get; set; }

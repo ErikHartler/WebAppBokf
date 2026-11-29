@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Fakturanummer), IsUnique = true)]
     public partial class Faktura
     {
         public Faktura()

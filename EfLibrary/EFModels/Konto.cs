@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Kontonummer),   IsUnique = true)]
     public partial class Konto
     {
         public Konto()
@@ -21,24 +24,24 @@ namespace EfLibrary.EFModels
             Transaktions = new HashSet<Transaktion>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kontonummer")]
-        public string Konto1 { get; set; } = null!;
+        [Display(Name = "Kontonummer")]
+        public string Kontonummer { get; set; } = null!;
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Debetkonto?")]
+        [Display(Name = "Debetkonto?")]
         public bool OmDebet { get; set; }
 
 
 #nullable enable
-        [System.ComponentModel.DataAnnotations.Display(Name = "Årsredovisningsrad")]
+        [Display(Name = "Årsredovisningsrad")]
         public string? Arsredovisningsrad { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Benämning")]
+        [Display(Name = "Benämning")]
         public string? Benamning { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Ingående debet kr")]
+        [Display(Name = "Ingående debet kr")]
         public decimal? IbDebetKr { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Ingående kredit kr")]
+        [Display(Name = "Ingående kredit kr")]
         public decimal? IbKreditKr { get; set; }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Skattekonto")]
+        [Display(Name = "Skattekonto")]
         public string? Skattekonto { get; set; }
 #nullable restore
         public virtual ICollection<Installningar> InstallningarKontoFordranFromNavigations { get; set; }

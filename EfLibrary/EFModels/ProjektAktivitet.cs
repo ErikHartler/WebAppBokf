@@ -1,21 +1,22 @@
 ﻿using System;
-using System.Collections.Generic;
-
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Projektnummer), nameof(Aktivitetsnummer), IsUnique = true)]
     public partial class ProjektAktivitet
     {
-        [System.ComponentModel.DataAnnotations.Display(Name = "Id")]
+        [Display(Name = "Id")]
         public int Id { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Projektnummer")]
+        [Display(Name = "Projektnummer")]
         public int? Projektnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Aktivitetsnummer")]
+        [Display(Name = "Aktivitetsnummer")]
         public int? Aktivitetsnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Leverantörsnummer")]
+        [Display(Name = "Leverantörsnummer")]
         public int? Leverantorsnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Startdatum")]
+        [Display(Name = "Startdatum")]
         public DateTime? StartFrom { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Slutdatum")]
+        [Display(Name = "Slutdatum")]
         public DateTime? TillOchMed { get; set; }
 
         public virtual Leverantor LeverantorsnummerNavigation { get; set; }

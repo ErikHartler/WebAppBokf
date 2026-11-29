@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Beskrivning), IsUnique = true)]
     public partial class Kostnadsbarare
     {
         public Kostnadsbarare()
@@ -11,11 +14,11 @@ namespace EfLibrary.EFModels
             Transaktions = new HashSet<Transaktion>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kostnadsbärare")]
-        public string Kostnadsbarare1 { get; set; } = null!;
+        [Display(Name = "Kostnadsbärare")]
+        public string Id { get; set; } = null!;
 
 #nullable enable
-        [System.ComponentModel.DataAnnotations.Display(Name = "Beskrivning")]
+        [Display(Name = "Beskrivning")]
         public string? Beskrivning { get; set; }
 #nullable restore
         public virtual ICollection<MallTransaktioner> MallTransaktioners { get; set; }

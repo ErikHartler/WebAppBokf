@@ -1,9 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Bokforingsar), IsUnique = true)]
     public partial class Bokföringsar
     {
         [Display(Name = "Bokföringsår")]

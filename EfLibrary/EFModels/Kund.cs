@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Kundnamn), IsUnique = true)]
     public partial class Kund
     {
         public Kund()
@@ -14,34 +17,34 @@ namespace EfLibrary.EFModels
             Verifikations = new HashSet<Verifikation>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kundnummer")]
+        [Display(Name = "Kundnummer")]
         public int Kundnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kundnamn")]
+        [Display(Name = "Kundnamn")]
         public string Kundnamn { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Box")]
+        [Display(Name = "Box")]
 #nullable enable
         public string? Box { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Postnummer")]
+        [Display(Name = "Postnummer")]
         public string? Postnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Ort")]
+        [Display(Name = "Ort")]
         public string? Ort { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kontaktperson förnamn")]
+        [Display(Name = "Kontaktperson förnamn")]
         public string? KontPersFornamn { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kontaktperson efternamn")]
+        [Display(Name = "Kontaktperson efternamn")]
         public string? KontPersEfternamn { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Förfallodagar")]
+        [Display(Name = "Förfallodagar")]
         public int? Forfallodagar { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Telefon")]
+        [Display(Name = "Telefon")]
         public string? Telefon { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Telefax")]
+        [Display(Name = "Telefax")]
         public string? Telefax { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kommentar")]
+        [Display(Name = "Kommentar")]
         public string? Kommentar { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Villkor")]
+        [Display(Name = "Villkor")]
         public string? Villkor { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Ingående kredit")]
+        [Display(Name = "Ingående kredit")]
         public decimal? Ibkredit { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Landskod")]
+        [Display(Name = "Landskod")]
         public string? Landskod { get; set; }
 
         public virtual Landskod? LandskodNavigation { get; set; }

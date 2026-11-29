@@ -1,19 +1,21 @@
 ﻿using System;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(MomsperiodStart) , IsUnique = true)]
     public partial class Momsperioder
     {
-        [System.ComponentModel.DataAnnotations.Display(Name = "Id")]
+        [Display(Name = "Id")]
         public int Id { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Momsperiod start")]
+        [Display(Name = "Momsperiod start")]
         public DateTime? MomsperiodStart { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Momsperiod slut")]
+        [Display(Name = "Momsperiod slut")]
         public DateTime? MomsperiodSlut { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Senaste inbetalningsdatum")]
+        [Display(Name = "Senaste inbetalningsdatum")]
         public DateTime? SenasteInbetDatum { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Verifikationsnummer")]
+        [Display(Name = "Verifikationsnummer")]
         public int? Verifikationsnr { get; set; }
 #nullable enable
         public virtual Verifikation? VerifikationsnrNavigation { get; set; }

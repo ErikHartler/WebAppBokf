@@ -1,27 +1,29 @@
 ﻿using System;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Leverantorsnummer), nameof(Radnummer), IsUnique = true)]
     public partial class KontaktpersonLeverantor
     {
-        [System.ComponentModel.DataAnnotations.Display(Name = "Id")]
+        [Display(Name = "Id")]
         public int Id { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Leverantörsnummer")]
+        [Display(Name = "Leverantörsnummer")]
         public int Leverantorsnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Radnummer")]
+        [Display(Name = "Radnummer")]
         public int Radnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Förnamn")]
+        [Display(Name = "Förnamn")]
 
 #nullable enable
         public string? Fornamn { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Efternamn")]
+        [Display(Name = "Efternamn")]
         public string? Efternamn { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Direkttelefon")]
+        [Display(Name = "Direkttelefon")]
         public string? TelefonDirekt { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Hemtelefon")]
+        [Display(Name = "Hemtelefon")]
         public string? TelefonHem { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Mobiltelefon")]
+        [Display(Name = "Mobiltelefon")]
         public string? TelefonMobil { get; set; }
 
         public virtual Leverantor? LeverantorsnummerNavigation { get; set; }

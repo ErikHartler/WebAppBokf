@@ -1,15 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Personalfunktion), nameof(Menyvalsnummer), IsUnique = true)]
     public partial class MenyvalPersFunkt
     {
-        [System.ComponentModel.DataAnnotations.Display(Name = "Id")]
+        [Display(Name = "Id")]
         public int Id { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Personalfunktion")]
+        [Display(Name = "Personalfunktion")]
         public string Personalfunktion { get; set; } = null!;
-        [System.ComponentModel.DataAnnotations.Display(Name = "Menyvalsnummer")]
+        [Display(Name = "Menyvalsnummer")]
         public int Menyvalsnummer { get; set; }
 
 

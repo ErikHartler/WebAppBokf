@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Beskrivning), IsUnique = true)]
     public partial class Personalfunktion
     {
         public Personalfunktion()
@@ -11,9 +13,9 @@ namespace EfLibrary.EFModels
             Personals = new HashSet<Personal>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Funktion")]
+        [Display(Name = "Funktion")]
         public string Funktion { get; set; } = null!;
-        [System.ComponentModel.DataAnnotations.Display(Name = "Beskrivning")]
+        [Display(Name = "Beskrivning")]
         public string Beskrivning { get; set; }
 
         public virtual ICollection<MenyvalPersFunkt> MenyvalPersFunkts { get; set; }

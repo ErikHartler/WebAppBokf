@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Beskrivning), IsUnique = true)]
     public partial class Projekt
     {
         public Projekt()
@@ -11,28 +13,28 @@ namespace EfLibrary.EFModels
             ProjektAktivitets = new HashSet<ProjektAktivitet>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Projektnummer")]
+        [Display(Name = "Projektnummer")]
         public int Projektnr { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kundnummer")]
+        [Display(Name = "Kundnummer")]
         public int? Kundnr { get; set; }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Vår referens")]
+        [Display(Name = "Vår referens")]
         public string VarReferens { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Er referens")]
+        [Display(Name = "Er referens")]
         public int? ErReferens { get; set; }
 
 #nullable enable
-        [System.ComponentModel.DataAnnotations.Display(Name = "Startdatum")]
+        [Display(Name = "Startdatum")]
         public DateTime? StartFrom { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kod")]
+        [Display(Name = "Kod")]
         public string? Kod { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Beskrivning")]
+        [Display(Name = "Beskrivning")]
         public string? Beskrivning { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Projektledare")]
+        [Display(Name = "Projektledare")]
         public string? Projektledare { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Slutdatum")]
+        [Display(Name = "Slutdatum")]
         public DateTime? TillOchMed { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Timpris")]
+        [Display(Name = "Timpris")]
         public decimal? Timpris { get; set; }
 #nullable enable
         public virtual Kund KundnrNavigation { get; set; }

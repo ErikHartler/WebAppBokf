@@ -1,25 +1,27 @@
 ﻿using System;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(LevFakturanummer), nameof(Radnummer), IsUnique = true)]
     public partial class LevFakturaRad
     {
-        [System.ComponentModel.DataAnnotations.Display(Name = "Id")]
+        [Display(Name = "Id")]
         public int Id { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Leverantörsfakturanummer")]
+        [Display(Name = "Leverantörsfakturanummer")]
         public int? LevFakturanummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Radnummer")]
+        [Display(Name = "Radnummer")]
         public int? Radnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Produkt/tjänst")]
+        [Display(Name = "Produkt/tjänst")]
         public string ProduktTjanst { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Enhetspris")]
+        [Display(Name = "Enhetspris")]
         public decimal Enhetspris { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Enhet")]
+        [Display(Name = "Enhet")]
         public string Enhet { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Summa kr")]
+        [Display(Name = "Summa kr")]
         public decimal SummaKr { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Antal")]
+        [Display(Name = "Antal")]
         public int Antal { get; set; }
 
         public virtual Enhet EnhetNavigation { get; set; }

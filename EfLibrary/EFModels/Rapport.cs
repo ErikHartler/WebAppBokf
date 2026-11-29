@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Benamning) , IsUnique = true)]
     public partial class Rapport
     {
         public Rapport()
@@ -10,17 +13,17 @@ namespace EfLibrary.EFModels
             RapportRads = new HashSet<RapportRad>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Rapport")]
+        [Display(Name = "Rapport")]
         public string Rapport1 { get; set; } = null!;
-        [System.ComponentModel.DataAnnotations.Display(Name = "Benämning")]
+        [Display(Name = "Benämning")]
         public string Benamning { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Teckenvändning?")]
+        [Display(Name = "Teckenvändning?")]
         public bool OmTeckenvandning { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kolumn 2 ingående balans")]
+        [Display(Name = "Kolumn 2 ingående balans")]
         public bool OmKol2Ib { get; set; }
 
 #nullable enable
-        [System.ComponentModel.DataAnnotations.Display(Name = "Kommentar")]
+        [Display(Name = "Kommentar")]
         public string? Kommentar { get; set; }
 #nullable restore
         public virtual ICollection<RapportRad> RapportRads { get; set; }

@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Signatur), IsUnique = true)]
     public partial class Personal
     {
         public Personal()
@@ -10,25 +13,25 @@ namespace EfLibrary.EFModels
             MenyvalPeople = new HashSet<MenyvalPerson>();
         }
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Signatur")]
+        [Display(Name = "Signatur")]
         public string Signatur { get; set; } = null!;
 
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Förnamn")]
+        [Display(Name = "Förnamn")]
         public string Fornamn { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Efternamn")]
+        [Display(Name = "Efternamn")]
         public string Efternamn { get; set; }
 
 #nullable enable
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Telefonnummer")]
+        [Display(Name = "Telefonnummer")]
 
         public string? Telefonnummer { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Mobiltelefon")]
+        [Display(Name = "Mobiltelefon")]
         public string? Mobiltelefon { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Personalfunktion")]
+        [Display(Name = "Personalfunktion")]
         public string? Personalfunktion { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Introduktion via knappar")]
+        [Display(Name = "Introduktion via knappar")]
         public bool IntroViaknappar { get; set; }
 
 

@@ -1,27 +1,29 @@
 ﻿using System;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EfLibrary.EFModels
 {
+    [Index(nameof(Anvandare), nameof(Menyvalsnummer), IsUnique = true)]
     public partial class MenyvalPerson
     {
-        [System.ComponentModel.DataAnnotations.Display(Name = "Id")]
+        [Display(Name = "Id")]
         public int Id { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Användare")]
+        [Display(Name = "Användare")]
         public string Anvandare { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Menyvalsnummer")]
+        [Display(Name = "Menyvalsnummer")]
         public int   Menyvalsnummer { get; set; }
 
 #nullable enable
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Användningsantal")]
+        [Display(Name = "Användningsantal")]
         public int? AnvandAntal { get; set; }
-        [System.ComponentModel.DataAnnotations.Display(Name = "Senast använd")]
+        [Display(Name = "Senast använd")]
         public DateTime? AnvandSenast { get; set; }
 
 #nullable restore
 
-        [System.ComponentModel.DataAnnotations.Display(Name = "Skapa kommando")]
+        [Display(Name = "Skapa kommando")]
         public bool MakeCmd { get; set; }
 
         public virtual Personal AnvandareNavigation { get; set; }

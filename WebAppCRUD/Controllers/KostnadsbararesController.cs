@@ -26,7 +26,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var kostnadsbarare = await _context.Kostnadsbarare
-                .FirstOrDefaultAsync(m => m.Kostnadsbarare1 == id);
+                .FirstOrDefaultAsync(m => m.Id == id);
             if (kostnadsbarare == null)
             {
                 return NotFound();
@@ -80,7 +80,7 @@ namespace WebAppCRUD.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(string id, [Bind("Kostnadsbarare1,Beskrivning")] Kostnadsbarare kostnadsbarare)
         {
-            if (id != kostnadsbarare.Kostnadsbarare1)
+            if (id != kostnadsbarare.Id)
             {
                 return NotFound();
             }
@@ -94,7 +94,7 @@ namespace WebAppCRUD.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!KostnadsbarareExists(kostnadsbarare.Kostnadsbarare1))
+                    if (!KostnadsbarareExists(kostnadsbarare.Id))
                     {
                         return NotFound();
                     }
@@ -117,7 +117,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var kostnadsbarare = await _context.Kostnadsbarare
-                .FirstOrDefaultAsync(m => m.Kostnadsbarare1 == id);
+                .FirstOrDefaultAsync(m => m.Id == id);
             if (kostnadsbarare == null)
             {
                 return NotFound();
@@ -139,7 +139,7 @@ namespace WebAppCRUD.Controllers
 
         private bool KostnadsbarareExists(string id)
         {
-            return _context.Kostnadsbarare.Any(e => e.Kostnadsbarare1 == id);
+            return _context.Kostnadsbarare.Any(e => e.Id == id);
         }
     }
 }
