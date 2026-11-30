@@ -5,10 +5,10 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Index</h1>
+<h1>Personalfunktioner</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create">Lägg till</a>
 </p>
 <table class="table">
     <thead>
@@ -26,9 +26,9 @@
                 @Html.DisplayFor(modelItem => item.Beskrivning)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.Funktion">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Funktion">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Funktion">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.Funktion">Ändra</a> |
+                <a asp-action="Details" asp-route-id="@item.Funktion">Detaljer</a> |
+                <a asp-action="Delete" asp-route-id="@item.Funktion">Ta bort</a>
             </td>
         </tr>
 }

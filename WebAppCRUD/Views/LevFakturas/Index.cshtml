@@ -5,10 +5,10 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Index</h1>
+<h1>Leverantörsfakturor</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create">Lägg till</a>
 </p>
 <table class="table">
     <thead>
@@ -122,9 +122,9 @@
                     @Html.DisplayFor(modelItem => item.VerNrNavigation.Verifikationsnummer)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.LevFakturanummer">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.LevFakturanummer">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.LevFakturanummer">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.LevFakturanummer">Ändra</a> |
+                <a asp-action="Details" asp-route-id="@item.LevFakturanummer">Detaljer</a> |
+                <a asp-action="Delete" asp-route-id="@item.LevFakturanummer">Ta bort</a>
             </td>
         </tr>
 }

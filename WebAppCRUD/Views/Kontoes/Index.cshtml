@@ -5,10 +5,10 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Index</h1>
+<h1>Konton</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create">Lägg till</a>
 </p>
 <table class="table">
     <thead>
@@ -56,9 +56,9 @@
                 @Html.DisplayFor(modelItem => item.Skattekonto)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.Kontonummer">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Kontonummer">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Kontonummer">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.Kontonummer">Ändra</a> |
+                <a asp-action="Details" asp-route-id="@item.Kontonummer">Detaljer</a> |
+                <a asp-action="Delete" asp-route-id="@item.Kontonummer">Ta bort</a>
             </td>
         </tr>
 }

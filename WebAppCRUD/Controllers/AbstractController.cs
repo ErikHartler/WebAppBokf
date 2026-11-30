@@ -81,14 +81,14 @@ namespace WebAppCRUD.Controllers
                 {
                     options.Add(new SelectListItem
                     {
-                        Text = selectedText ?? "(none)",
+                        Text = selectedText ?? "(ingen)",
                         Value = selectedText ?? string.Empty,
                         Selected = true
                     });
                 }
                 else
                 {
-                    options.Add(new SelectListItem { Text = "-- Select --", Value = string.Empty });
+                    options.Add(new SelectListItem { Text = "-- Välj --", Value = string.Empty });
 
                     var setMethod = typeof(DbContext)
                         .GetMethod(nameof(DbContext.Set), Type.EmptyTypes)?
@@ -96,7 +96,7 @@ namespace WebAppCRUD.Controllers
                     if (setMethod?.Invoke(_context, null) is not IEnumerable lookupEntities)
                     {
                         throw new InvalidOperationException(
-                            $"Unable to load lookup values for foreign key '{foreignKeyProperty.Name}'.");
+                            $"Kunde inte ladda uppslagsvärden för främmande nyckel '{foreignKeyProperty.Name}'.");
                     }
 
                     var principalKey = foreignKey.PrincipalKey.Properties[0];
