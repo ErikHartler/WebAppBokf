@@ -111,7 +111,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            menyvalPeople ??= new List<MenyvalPerson>();
+            menyvalPeople ??= [];
             var existingPeople = existingMenyval.MenyvalPeople.ToDictionary(m => m.Id);
             if (menyvalPeople.Count != existingPeople.Count ||
                 menyvalPeople.Select(m => m.Id).Distinct().Count() != menyvalPeople.Count ||
@@ -120,7 +120,7 @@ namespace WebAppCRUD.Controllers
                 return BadRequest();
             }
 
-            menyvalPersFunkts ??= new List<MenyvalPersFunkt>();
+            menyvalPersFunkts ??= [];
             var existingFunctions = existingMenyval.MenyvalPersFunkts.ToDictionary(m => m.Id);
             if (menyvalPersFunkts.Count != existingFunctions.Count ||
                 menyvalPersFunkts.Select(m => m.Id).Distinct().Count() != menyvalPersFunkts.Count ||

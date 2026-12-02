@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using EFData;
 using EfLibrary.EFModels;
@@ -14,7 +15,9 @@ namespace WebAppCRUD.Controllers
         // GET: Kontoes
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Konto.ToListAsync());
+            return View(await _context.Konto
+                .Include(k => k.SkattekodNavigation)
+                .ToListAsync());
         }
 
         // GET: Kontoes/Details/5
@@ -26,6 +29,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var konto = await _context.Konto
+                .Include(k => k.SkattekodNavigation)
                 .FirstOrDefaultAsync(m => m.Kontonummer == id);
             if (konto == null)
             {
@@ -38,6 +42,7 @@ namespace WebAppCRUD.Controllers
         // GET: Kontoes/Create
         public IActionResult Create()
         {
+            PopulateSkattekodOptions();
             return View();
         }
 
@@ -46,14 +51,16 @@ namespace WebAppCRUD.Controllers
         // more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Konto1,Arsredovisningsrad,Benamning,IbDebetKr,IbKreditKr,OmDebet,Skattekonto")] Konto konto)
+        public async Task<IActionResult> Create([Bind("Kontonummer,Arsredovisningsrad,Benamning,IbDebetKr,IbKreditKr,OmDebet,Skattekonto,Skattekod")] Konto konto)
         {
+            await ValidateSkattekod(konto);
             if (ModelState.IsValid)
             {
                 _context.Add(konto);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            PopulateSkattekodOptions(konto.Skattekod);
             return View(konto);
         }
 
@@ -70,6 +77,7 @@ namespace WebAppCRUD.Controllers
             {
                 return NotFound();
             }
+            PopulateSkattekodOptions(konto.Skattekod);
             return View(konto);
         }
 
@@ -78,13 +86,14 @@ namespace WebAppCRUD.Controllers
         // more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, [Bind("Konto1,Arsredovisningsrad,Benamning,IbDebetKr,IbKreditKr,OmDebet,Skattekonto")] Konto konto)
+        public async Task<IActionResult> Edit(string id, [Bind("Kontonummer,Arsredovisningsrad,Benamning,IbDebetKr,IbKreditKr,OmDebet,Skattekonto,Skattekod")] Konto konto)
         {
             if (id != konto.Kontonummer)
             {
                 return NotFound();
             }
 
+            await ValidateSkattekod(konto);
             if (ModelState.IsValid)
             {
                 try
@@ -105,6 +114,7 @@ namespace WebAppCRUD.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+            PopulateSkattekodOptions(konto.Skattekod);
             return View(konto);
         }
 
@@ -117,6 +127,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var konto = await _context.Konto
+                .Include(k => k.SkattekodNavigation)
                 .FirstOrDefaultAsync(m => m.Kontonummer == id);
             if (konto == null)
             {
@@ -135,6 +146,21 @@ namespace WebAppCRUD.Controllers
             _context.Konto.Remove(konto);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        private async Task ValidateSkattekod(Konto konto)
+        {
+            if (konto.Skattekod != null &&
+                !await _context.Skattekod.AnyAsync(s => s.Kod == konto.Skattekod))
+            {
+                ModelState.AddModelError(nameof(konto.Skattekod), "Välj en giltig skattekod.");
+            }
+        }
+
+        private void PopulateSkattekodOptions(string selectedSkattekod = null)
+        {
+            ViewData["Skattekod"] = new SelectList(
+                _context.Skattekod.OrderBy(s => s.Kod), "Kod", "Benamning", selectedSkattekod);
         }
 
         private bool KontoExists(string id)

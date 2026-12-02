@@ -31,6 +31,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.Skattekonto)
             </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Skattekod)
+            </th>
             <th></th>
         </tr>
     </thead>
@@ -54,6 +57,9 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Skattekonto)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SkattekodNavigation.Benamning)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Kontonummer">Ändra</a> |

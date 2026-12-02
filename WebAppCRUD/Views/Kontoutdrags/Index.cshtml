@@ -1,0 +1,51 @@
+@model IEnumerable<EfLibrary.EFModels.Kontoutdrag>
+
+@{
+    ViewData["Title"] = "Kontoutdrag";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Kontoutdrag</h1>
+
+<p>
+    <a asp-action="Create">Lägg till</a>
+</p>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Id)</th>
+                <th>@Html.DisplayNameFor(model => model.Bokforingsdatum)</th>
+                <th>@Html.DisplayNameFor(model => model.Transaktionsdatum)</th>
+                <th>@Html.DisplayNameFor(model => model.Kundnummer)</th>
+                <th>@Html.DisplayNameFor(model => model.Frankontonummer)</th>
+                <th>@Html.DisplayNameFor(model => model.Referens)</th>
+                <th>@Html.DisplayNameFor(model => model.ValutaKod)</th>
+                <th>@Html.DisplayNameFor(model => model.Belopp)</th>
+                <th>@Html.DisplayNameFor(model => model.Saldo)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Bokforingsdatum)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Transaktionsdatum)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Kundnummer)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Frankontonummer)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Referens)</td>
+                    <td>@(item.ValutaNavigation?.Kod ?? item.Valuta)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Belopp)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Saldo)</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id">Ändra</a> |
+                        <a asp-action="Details" asp-route-id="@item.Id">Detaljer</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id">Ta bort</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

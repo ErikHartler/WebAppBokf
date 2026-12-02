@@ -1,0 +1,35 @@
+@model IEnumerable<EfLibrary.EFModels.Skattekod>
+
+@{
+    ViewData["Title"] = "Skattekoder";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Skattekoder</h1>
+
+<p>
+    <a asp-action="Create">Lägg till</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Kod)</th>
+            <th>@Html.DisplayNameFor(model => model.Benamning)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Kod)</td>
+                <td>@Html.DisplayFor(modelItem => item.Benamning)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Kod">Ändra</a> |
+                    <a asp-action="Details" asp-route-id="@item.Kod">Detaljer</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Kod">Ta bort</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

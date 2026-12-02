@@ -1,0 +1,40 @@
+@model EfLibrary.EFModels.Kontoutdrag
+
+@{
+    ViewData["Title"] = "Ta bort kontoutdrag";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Ta bort</h1>
+<h3>Vill du verkligen ta bort detta kontoutdrag?</h3>
+<div>
+    <h4>Kontoutdrag</h4>
+    <hr />
+    <div class="details-list">
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Id)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Id)</div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Bokforingsdatum)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Bokforingsdatum)</div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Transaktionsdatum)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Transaktionsdatum)</div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Referens)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Referens)</div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Belopp)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Belopp)</div>
+        </div>
+    </div>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Ta bort" class="btn btn-danger" /> |
+        <a asp-action="Index">Tillbaka</a>
+    </form>
+</div>

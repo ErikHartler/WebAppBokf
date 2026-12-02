@@ -107,7 +107,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            mallTransaktioners ??= new List<MallTransaktioner>();
+            mallTransaktioners ??= [];
             var existingRows = existingMallVerifikat.MallTransaktioners.ToDictionary(m => m.Id);
             if (mallTransaktioners.Count != existingRows.Count ||
                 mallTransaktioners.Select(m => m.Id).Distinct().Count() != mallTransaktioners.Count ||

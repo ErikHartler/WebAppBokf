@@ -107,7 +107,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            kontaktpersonKunds ??= new List<KontaktpersonKund>();
+            kontaktpersonKunds ??= [];
             var existingContacts = existingKund.KontaktpersonKunds.ToDictionary(k => k.Id);
             if (kontaktpersonKunds.Count != existingContacts.Count ||
                 kontaktpersonKunds.Select(k => k.Id).Distinct().Count() != kontaktpersonKunds.Count ||

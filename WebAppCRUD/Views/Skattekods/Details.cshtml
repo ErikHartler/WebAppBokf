@@ -1,0 +1,26 @@
+@model EfLibrary.EFModels.Skattekod
+
+@{
+    ViewData["Title"] = "Skattekod";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Detaljer</h1>
+<div>
+    <h4>Skattekod</h4>
+    <hr />
+    <div class="details-list">
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Kod)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Kod)</div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Benamning)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Benamning)</div>
+        </div>
+    </div>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Kod">Ändra</a> |
+    <a asp-action="Index">Tillbaka</a>
+</div>

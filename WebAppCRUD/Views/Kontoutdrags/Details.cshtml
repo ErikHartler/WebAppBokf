@@ -1,0 +1,49 @@
+@model EfLibrary.EFModels.Kontoutdrag
+
+@{
+    ViewData["Title"] = "Kontoutdrag";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Detaljer</h1>
+<div>
+    <h4>Kontoutdrag</h4>
+    <hr />
+    <div class="details-list">
+        @foreach (var property in new[] {
+            ("Id", (object?) Model.Id),
+            ("Kundnummer", Model.Kundnummer),
+            ("Frånkontonummer", Model.Frankontonummer),
+            ("Landskod", Model.Landskod),
+            ("Bokföringsdatum", Model.Bokforingsdatum),
+            ("Transaktionsdatum", Model.Transaktionsdatum),
+            ("Valuteringsdatum", Model.Valuteringsdatum),
+            ("Referens", Model.Referens),
+            ("Valuta", Model.ValutaNavigation?.Benamning ?? Model.Valuta),
+            ("Belopp", Model.Belopp),
+            ("Tecken belopp", Model.TeckenBelopp),
+            ("Ursprunglig valuta", Model.UrsprungligValuta),
+            ("Ursprungligt belopp", Model.UrsprungligtBelopp),
+            ("Mottagande kontonummer", Model.MottagandeKontonummer),
+            ("Egen referens ID", Model.EgenReferensId),
+            ("Egen referens", Model.EgenReferens),
+            ("Transaktionskod", Model.Transaktionskod),
+            ("Transaktionskodtext", Model.Transaktionskodtext),
+            ("Transaktionstext", Model.Transaktionstext),
+            ("Händelsetext", Model.Handelsetext),
+            ("Saldo", Model.Saldo),
+            ("Tecken saldo", Model.TeckenSaldo),
+            ("Bankgironummer", Model.Bankgironummer)
+        })
+        {
+            <div class="row details-row">
+                <div class="details-field col-sm-2">@property.Item1</div>
+                <div class="details-field col-sm-10">@property.Item2</div>
+            </div>
+        }
+    </div>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Ändra</a> |
+    <a asp-action="Index">Tillbaka</a>
+</div>

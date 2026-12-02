@@ -113,7 +113,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            fakturarads ??= new List<Fakturarad>();
+            fakturarads ??= [];
             var existingRows = existingFaktura.Fakturarads.ToDictionary(r => r.Id);
             if (fakturarads.Count != existingRows.Count ||
                 fakturarads.Select(r => r.Id).Distinct().Count() != fakturarads.Count ||

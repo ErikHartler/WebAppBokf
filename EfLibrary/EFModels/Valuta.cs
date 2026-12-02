@@ -1,0 +1,17 @@
+using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
+
+namespace EfLibrary.EFModels
+{
+    [Index(nameof(Benamning), IsUnique = true)]
+    public partial class Valuta
+    {
+        [Key]
+        [StringLength(4, MinimumLength = 4)]
+        [Display(Name = "Kod")]
+        public string Kod { get; set; } = null!;
+
+        [Display(Name = "Benämning")]
+        public string Benamning { get; set; } = null!;
+    }
+}

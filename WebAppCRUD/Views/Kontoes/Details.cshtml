@@ -46,6 +46,12 @@
         </div>
         <div class="details-field col-sm-10">
             @Html.DisplayFor(model => model.Skattekonto)
+        </div>
+        <div class="details-field col-sm-2">
+            @Html.DisplayNameFor(model => model.Skattekod)
+        </div>
+        <div class="details-field col-sm-10">
+            @Html.DisplayFor(model => model.SkattekodNavigation.Benamning)
         </div></div>
     </div>
 </div>

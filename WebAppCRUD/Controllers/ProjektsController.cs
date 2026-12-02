@@ -106,7 +106,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            projektAktivitets ??= new List<ProjektAktivitet>();
+            projektAktivitets ??= [];
             var existingRows = existingProjekt.ProjektAktivitets.ToDictionary(a => a.Id);
             if (projektAktivitets.Count != existingRows.Count ||
                 projektAktivitets.Select(a => a.Id).Distinct().Count() != projektAktivitets.Count ||

@@ -103,7 +103,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            menyvalPersFunkts ??= new List<MenyvalPersFunkt>();
+            menyvalPersFunkts ??= [];
             var existingRows = existingPersonalfunktion.MenyvalPersFunkts.ToDictionary(m => m.Id);
             if (menyvalPersFunkts.Count != existingRows.Count ||
                 menyvalPersFunkts.Select(m => m.Id).Distinct().Count() != menyvalPersFunkts.Count ||

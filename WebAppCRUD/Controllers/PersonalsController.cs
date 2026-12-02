@@ -106,7 +106,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            menyvalPeople ??= new List<MenyvalPerson>();
+            menyvalPeople ??= [];
             var existingRows = existingPersonal.MenyvalPeople.ToDictionary(m => m.Id);
             if (menyvalPeople.Count != existingRows.Count ||
                 menyvalPeople.Select(m => m.Id).Distinct().Count() != menyvalPeople.Count ||

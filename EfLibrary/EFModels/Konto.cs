@@ -43,6 +43,10 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Skattekonto")]
         public string? Skattekonto { get; set; }
+        [Display(Name = "Skattekod")]
+        public string? Skattekod { get; set; }
+
+        public virtual Skattekod? SkattekodNavigation { get; set; }
 #nullable restore
         public virtual ICollection<Installningar> InstallningarKontoFordranFromNavigations { get; set; }
         public virtual ICollection<Installningar> InstallningarKontoFordranKundNavigations { get; set; }

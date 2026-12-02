@@ -1,0 +1,28 @@
+@model EfLibrary.EFModels.Valuta
+
+@{
+    ViewData["Title"] = "Ta bort valuta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Ta bort</h1>
+<h3>Vill du verkligen ta bort denna valuta?</h3>
+<div>
+    <h4>Valuta</h4>
+    <hr />
+    <div class="details-list">
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Kod)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Kod)</div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Benamning)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Benamning)</div>
+        </div>
+    </div>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Kod" />
+        <input type="submit" value="Ta bort" class="btn btn-danger" /> |
+        <a asp-action="Index">Tillbaka</a>
+    </form>
+</div>
