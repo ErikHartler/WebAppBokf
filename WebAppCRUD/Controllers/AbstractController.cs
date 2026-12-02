@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using EFData;
+using EfLibrary.EFModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -19,9 +20,11 @@ namespace WebAppCRUD.Controllers
     {
         protected readonly BokforingContext _context;
         protected readonly ILogger<AbstractController> _logger;
+        protected readonly ViewDataHelper _viewDataHelper;
         protected AbstractController(BokforingContext context)  
         {
             _context = context;
+            _viewDataHelper = new ViewDataHelper(_context);
         }
         protected AbstractController(ILogger<AbstractController> logger)
         {
@@ -31,7 +34,7 @@ namespace WebAppCRUD.Controllers
         public override void OnActionExecuted(ActionExecutedContext context)
         {
             base.OnActionExecuted(context);
-
+            
             if (_context == null || context.Result is not ViewResult viewResult)
             {
                 return;
@@ -61,7 +64,7 @@ namespace WebAppCRUD.Controllers
                 return;
             }
 
-            bool isDetails = context.ActionDescriptor.RouteValues.TryGetValue("action", out actionName) &&
+            bool isDetails = context.ActionDescriptor.RouteValues.TryGetValue("action", out actionName) &&  
                 string.Equals(actionName, "Details", StringComparison.OrdinalIgnoreCase);
             var foreignKeyOptions = new Dictionary<string, List<SelectListItem>>();
 
@@ -71,7 +74,7 @@ namespace WebAppCRUD.Controllers
                 {
                     continue;
                 }
-
+                //if (foreignKey.PrincipalEntityType.ContainingEntityType== Faktura) continue;
                 var foreignKeyProperty = foreignKey.Properties[0];
                 object selectedValue = model == null ? null : foreignKeyProperty.PropertyInfo?.GetValue(model);
                 string selectedText = Convert.ToString(selectedValue, CultureInfo.InvariantCulture);

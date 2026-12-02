@@ -1,16 +1,16 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using EFData;
 using EfLibrary.EFModels;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 namespace WebAppCRUD.Controllers
 {
     public class VerifikationsController(BokforingContext context) : AbstractController(context)
     {
-        //private readonly BokforingContext _context;
 
 
         // GET: Verifikations
@@ -44,10 +44,11 @@ namespace WebAppCRUD.Controllers
         // GET: Verifikations/Create
         public IActionResult Create()
         {
-            ViewData["Fakturanr"] = new SelectList(_context.Faktura, "Fakturanummer", "Fakturanummer");
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer");
+            ViewData["Fakturanr"] = _viewDataHelper.PopulateFakturanr(null);
+            ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(null);
             return View();
         }
+
 
         // POST: Verifikations/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to, for 
@@ -62,8 +63,8 @@ namespace WebAppCRUD.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["Fakturanr"] = new SelectList(_context.Faktura, "Fakturanummer", "Fakturanummer", verifikation.Fakturanr);
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer", verifikation.Kundnummer);
+            ViewData["Fakturanr"] = _viewDataHelper.PopulateFakturanr(verifikation.Fakturanr);
+            ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(verifikation.Kundnummer);
             return View(verifikation);
         }
 
@@ -118,7 +119,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            transaktions ??= new List<Transaktion>();
+            transaktions ??= [];
             var existingTransactions = existingVerifikation.Transaktions.ToDictionary(t => t.Id);
             if (transaktions.Count != existingTransactions.Count ||
                 transaktions.Select(t => t.Id).Distinct().Count() != transaktions.Count ||
@@ -170,8 +171,7 @@ namespace WebAppCRUD.Controllers
 
                 if (createTransaktion)
                 {
-                    existingVerifikation.Transaktions.Add(new Transaktion
-                    {
+                    existingVerifikation.Transaktions.Add(new Transaktion {
                         Verifikation = id,
                         Radnummer = newRadnummer.Value,
                         Konto = newKonto,
@@ -210,8 +210,8 @@ namespace WebAppCRUD.Controllers
 
         private void PopulateEditViewData(Verifikation verifikation)
         {
-            ViewData["Fakturanr"] = new SelectList(_context.Faktura, "Fakturanummer", "Fakturanummer", verifikation.Fakturanr);
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer", verifikation.Kundnummer);
+            ViewData["Fakturanr"] = _viewDataHelper.PopulateFakturanr(verifikation.Fakturanr);
+            ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(verifikation.Kundnummer);
             ViewData["KontoOptions"] = new SelectList(_context.Konto.OrderBy(k => k.Kontonummer), "Kontonummer", "Kontonummer");
             ViewData["KostnadsbarareOptions"] = new SelectList(_context.Kostnadsbarare.OrderBy(k => k.Id), "Id", "Id");
         }
@@ -247,9 +247,17 @@ namespace WebAppCRUD.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        public override void OnActionExecuted(ActionExecutedContext context)
+        {
+            return;
+        }
+
         private bool VerifikationExists(int id)
         {
             return _context.Verifikation.Any(e => e.Verifikationsnummer == id);
         }
+
+
+
     }
 }

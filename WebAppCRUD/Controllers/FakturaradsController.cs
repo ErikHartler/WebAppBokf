@@ -44,7 +44,7 @@ namespace WebAppCRUD.Controllers
         public IActionResult Create()
         {
             ViewData["Enhet"] = new SelectList(_context.Enhet, "Enhet1", "Enhet1");
-            ViewData["Fakturanummer"] = new SelectList(_context.Faktura, "Fakturanummer", "Fakturanummer");
+            ViewData["Fakturanummer"] = _viewDataHelper.PopulateFakturanr(null);
             return View();
         }
 
@@ -62,7 +62,7 @@ namespace WebAppCRUD.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["Enhet"] = new SelectList(_context.Enhet, "Enhet1", "Enhet1", fakturarad.Enhet);
-            ViewData["Fakturanummer"] = new SelectList(_context.Faktura, "Fakturanummer", "Fakturanummer", fakturarad.Fakturanummer);
+            ViewData["Fakturanummer"] = _viewDataHelper.PopulateFakturanr(fakturarad.Fakturanummer);
             return View(fakturarad);
         }
 
@@ -80,7 +80,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
             ViewData["Enhet"] = new SelectList(_context.Enhet, "Enhet1", "Enhet1", fakturarad.Enhet);
-            ViewData["Fakturanummer"] = new SelectList(_context.Faktura, "Fakturanummer", "Fakturanummer", fakturarad.Fakturanummer);
+            ViewData["Fakturanummer"] = _viewDataHelper.PopulateFakturanr(fakturarad.Fakturanummer);
             return View(fakturarad);
         }
 
@@ -117,7 +117,7 @@ namespace WebAppCRUD.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["Enhet"] = new SelectList(_context.Enhet, "Enhet1", "Enhet1", fakturarad.Enhet);
-            ViewData["Fakturanummer"] = new SelectList(_context.Faktura, "Fakturanummer", "Fakturanummer", fakturarad.Fakturanummer);
+            ViewData["Fakturanummer"] =_viewDataHelper.PopulateFakturanr(fakturarad.Fakturanummer);
             return View(fakturarad);
         }
 

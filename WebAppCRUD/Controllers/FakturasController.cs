@@ -43,7 +43,7 @@ namespace WebAppCRUD.Controllers
         // GET: Fakturas/Create
         public IActionResult Create()
         {
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer");
+            ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(null);
             return View();
         }
 
@@ -60,7 +60,7 @@ namespace WebAppCRUD.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer", faktura.Kundnummer);
+            ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(faktura.Kundnummer);
             return View(faktura);
         }
 
@@ -227,7 +227,7 @@ namespace WebAppCRUD.Controllers
 
         private void PopulateEditViewData(Faktura faktura)
         {
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer", faktura.Kundnummer);
+            ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(faktura.Kundnummer);
             ViewData["Land"] = new SelectList(_context.Landskod, "Kod", "Land", faktura.Land);
             ViewData["ProjektId"] = new SelectList(_context.Projekt, "Projektnr", "Projektnr", faktura.ProjektId);
             ViewData["EnhetOptions"] = new SelectList(_context.Enhet.OrderBy(e => e.Kod), "Kod", "Kod");

@@ -42,7 +42,7 @@ namespace WebAppCRUD.Controllers
         // GET: KontaktpersonKunds/Create
         public IActionResult Create()
         {
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer");
+            ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(null);
             return View();
         }
 
@@ -59,7 +59,7 @@ namespace WebAppCRUD.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer", kontaktpersonKund.Kundnummer);
+            ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(kontaktpersonKund.Kundnummer);
             return View(kontaktpersonKund);
         }
 
@@ -76,7 +76,7 @@ namespace WebAppCRUD.Controllers
             {
                 return NotFound();
             }
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer", kontaktpersonKund.Kundnummer);
+            ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(kontaktpersonKund.Kundnummer);
             return View(kontaktpersonKund);
         }
 
@@ -112,7 +112,7 @@ namespace WebAppCRUD.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["Kundnummer"] = new SelectList(_context.Kund, "Kundnummer", "Kundnummer", kontaktpersonKund.Kundnummer);
+            ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(kontaktpersonKund.Kundnummer);
             return View(kontaktpersonKund);
         }
 
