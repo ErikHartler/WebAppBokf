@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>BlazorApp2</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DisableBuildCompression>true</DisableBuildCompression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="10.0.15" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+    <PackageReference Include="NuGet.Packaging" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\EFData\EFData\EFData.csproj" />
+    <ProjectReference Include="..\EfLibrary\EfLibrary.csproj" />
+    <ProjectReference Include="..\WebAppCRUD\WebAppCRUD.csproj" />
+  </ItemGroup>
+
+  <Target Name="ExcludeHotReloadBrowserAssets" BeforeTargets="GenerateJSModuleManifestBuildStaticWebAssets">
+    <ItemGroup>
+      <_HotReloadBrowserAssets Include="@(StaticWebAsset)" Condition="$([System.String]::Copy('%(StaticWebAsset.RelativePath)').Contains('HotReload'))" />
+    </ItemGroup>
+    <FilterStaticWebAssetEndpoints Endpoints="@(StaticWebAssetEndpoint)" Assets="@(_HotReloadBrowserAssets)" Filters="">
+      <Output TaskParameter="FilteredEndpoints" ItemName="_HotReloadBrowserEndpointsToRemove" />
+    </FilterStaticWebAssetEndpoints>
+    <ItemGroup>
+      <StaticWebAsset Remove="@(_HotReloadBrowserAssets)" />
+      <StaticWebAssetEndpoint Remove="@(_HotReloadBrowserEndpointsToRemove)" />
+      <_ExistingBuildJSModules Remove="@(_ExistingBuildJSModules)" Condition="$([System.String]::Copy('%(_ExistingBuildJSModules.RelativePath)').Contains('HotReload'))" />
+      <_JSModuleStaticWebAsset Remove="@(_JSModuleStaticWebAsset)" Condition="$([System.String]::Copy('%(_JSModuleStaticWebAsset.RelativePath)').Contains('HotReload'))" />
+    </ItemGroup>
+  </Target>
+
+</Project>

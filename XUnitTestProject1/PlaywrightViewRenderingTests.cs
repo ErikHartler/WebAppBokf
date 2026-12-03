@@ -24,18 +24,13 @@ using Xunit;
 
 namespace XUnitTestProject1
 {
-    public sealed class PlaywrightViewRenderingTests : IClassFixture<PlaywrightViewFixture>
+    public sealed class PlaywrightViewRenderingTests(PlaywrightViewFixture fixture) : IClassFixture<PlaywrightViewFixture>
     {
-        private readonly PlaywrightViewFixture _fixture;
-
-        public PlaywrightViewRenderingTests(PlaywrightViewFixture fixture)
-        {
-            _fixture = fixture;
-        }
+        private readonly PlaywrightViewFixture _fixture = fixture;
 
         public static IEnumerable<object[]> StandaloneViews =>
             Directory.GetFiles(PlaywrightViewFixture.ViewsDirectory, "*.cshtml", SearchOption.AllDirectories)
-                .Where(path => !Path.GetFileName(path).StartsWith("_", StringComparison.Ordinal))
+                .Where(path => !Path.GetFileName(path).StartsWith('_'))
                 .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
                 .Select(path => new object[]
                 {
@@ -47,9 +42,8 @@ namespace XUnitTestProject1
         [MemberData(nameof(StandaloneViews))]
         public async Task EveryStandaloneViewRendersInAHeadlessBrowser(string viewPath)
         {
-            var response = await _fixture.Client.GetAsync(
-                $"/__test/view?path={Uri.EscapeDataString(viewPath)}");
-            var html = await response.Content.ReadAsStringAsync();
+            var response = await _fixture.Client.GetAsync($"/__test/view?path={Uri.EscapeDataString(viewPath)}", TestContext.Current.CancellationToken);
+            string html = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.Contains("<html", html, StringComparison.OrdinalIgnoreCase);
@@ -139,23 +133,23 @@ namespace XUnitTestProject1
                 return BadRequest();
             }
 
-            var normalizedPath = path.Replace('\\', '/').TrimStart('/');
-            var fullPath = Path.GetFullPath(Path.Combine(PlaywrightViewFixture.ViewsDirectory, normalizedPath));
+            string normalizedPath = path.Replace('\\', '/').TrimStart('/');
+            string fullPath = Path.GetFullPath(Path.Combine(PlaywrightViewFixture.ViewsDirectory, normalizedPath));
             if (!fullPath.StartsWith(PlaywrightViewFixture.ViewsDirectory, StringComparison.OrdinalIgnoreCase) ||
                 !System.IO.File.Exists(fullPath) ||
-                Path.GetFileName(fullPath).StartsWith("_", StringComparison.Ordinal))
+                Path.GetFileName(fullPath).StartsWith('_'))
             {
                 return NotFound();
             }
 
-            var source = System.IO.File.ReadAllText(fullPath);
-            var model = CreateModel(source);
-            var viewFolder = Path.GetDirectoryName(fullPath)!;
+            string source = System.IO.File.ReadAllText(fullPath);
+            object model = CreateModel(source);
+            string viewFolder = Path.GetDirectoryName(fullPath)!;
             var viewBagProperties = Directory.EnumerateFiles(viewFolder, "*.cshtml")
                 .SelectMany(viewFile => ViewBagDependency.Matches(System.IO.File.ReadAllText(viewFile)))
                 .Select(match => match.Groups[1].Value)
                 .Distinct(StringComparer.Ordinal);
-            foreach (var property in viewBagProperties)
+            foreach (string property in viewBagProperties)
             {
                 ViewData[property] = new SelectList(Array.Empty<SelectListItem>());
             }
@@ -165,7 +159,7 @@ namespace XUnitTestProject1
                 .Replace('/', Path.DirectorySeparatorChar);
             return View($"~/Views/{normalizedPath}", model);
         }
-
+#nullable enable
         private static object? CreateModel(string source)
         {
             var match = ModelDirective.Match(source);
@@ -174,7 +168,7 @@ namespace XUnitTestProject1
                 return null;
             }
 
-            var modelTypeName = match.Groups[1].Value.Trim();
+            string modelTypeName = match.Groups[1].Value.Trim();
             if (modelTypeName.StartsWith("IEnumerable<", StringComparison.Ordinal) && modelTypeName.EndsWith('>'))
             {
                 var elementType = ResolveModelType(modelTypeName["IEnumerable<".Length..^1]);
@@ -183,10 +177,10 @@ namespace XUnitTestProject1
 
             return CreateSample(ResolveModelType(modelTypeName), 0);
         }
-
+#nullable restore
         private static Type ResolveModelType(string name)
         {
-            var typeName = name.Trim();
+            string typeName = name.Trim();
             if (typeName == "Verifikation")
             {
                 return typeof(Verifikation);
@@ -199,7 +193,7 @@ namespace XUnitTestProject1
 
         private static object CreateSample(Type type, int navigationDepth)
         {
-            var instance = Activator.CreateInstance(type)
+            object instance = Activator.CreateInstance(type)
                 ?? throw new InvalidOperationException($"Unable to create a sample of '{type.FullName}'.");
 
             foreach (var property in type.GetProperties(BindingFlags.Instance | BindingFlags.Public)

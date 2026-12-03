@@ -1,5 +1,7 @@
 using BlazorApp2.Data;
+using EFData;
 using Microsoft.AspNetCore.Authentication.Negotiate;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +17,13 @@ builder.Services.AddAuthorization(options =>
 
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
+builder.Services.AddControllersWithViews()
+    .AddApplicationPart(typeof(WebAppCRUD.Controllers.HomeController).Assembly);
+
+string connectionString = builder.Configuration.GetConnectionString("Bokf")
+    ?? throw new InvalidOperationException("Connection string 'Bokf' is not configured.");
+builder.Services.AddDbContext<BokforingContext>(options =>
+    options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 
@@ -36,6 +45,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapBlazorHub();
+app.MapControllerRoute(
+    name: "webappcrud",
+    pattern: "mvc/{controller=Home}/{action=Index}/{id?}");
 app.MapFallbackToPage("/_Host");
 
 app.Run();

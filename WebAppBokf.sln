@@ -17,7 +17,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Powershell commands.md = Powershell commands.md
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlazorApp2", "BlazorApp2\BlazorApp2.csproj", "{66EA75DA-F80A-4E6B-B3F7-3E9C8C297266}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlazorBokfApp", "BlazorApp2\BlazorBokfApp.csproj", "{66EA75DA-F80A-4E6B-B3F7-3E9C8C297266}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Src", "Src", "{9BA893E4-0CA2-4057-B21B-227E519A2AFB}"
 EndProject
