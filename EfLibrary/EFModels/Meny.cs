@@ -14,10 +14,12 @@ namespace EfLibrary.EFModels
         }
 
         [Display(Name = "Meny")]
+        [MaxLength(15)]
         public string Kod { get; set; } = null!;
 
 #nullable enable
         [Display(Name = "Beskrivning")]
+        [MaxLength(50)]
         public string? Beskrivning { get; set; }
         [Display(Name = "Presentationsordning")]
 #nullable restore

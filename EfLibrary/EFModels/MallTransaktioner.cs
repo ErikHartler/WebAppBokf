@@ -10,6 +10,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Id")]
         public int Id { get; set; }
         [Display(Name = "Kortkod")]
+        [MaxLength(15)]
         public string Kortkod { get; set; } = null!;
         [Display(Name = "Radnummer")]
         public int? Radnummer { get; set; }
@@ -18,9 +19,11 @@ namespace EfLibrary.EFModels
         [Display(Name = "Kredit procent")]
         public decimal? KreditProc { get; set; }
         [Display(Name = "Konto")]
+        [MaxLength(10)]
         public string Konto { get; set; }
         [Display(Name = "Kostnadsbärare")]
 #nullable enable
+        [MaxLength(15)]
         public string? Kostnadsbarare { get; set; }
 #nullable restore
         public virtual Konto KontoNavigation { get; set; }

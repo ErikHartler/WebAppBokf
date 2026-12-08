@@ -15,8 +15,10 @@ namespace EfLibrary.EFModels
         }
 
         [Display(Name = "Kod")]
+        [MaxLength(5)]
         public string Kod { get; set; } = null!;
         [Display(Name = "Land")]
+        [MaxLength(100)]
         public string Land { get; set; }
 
         public virtual ICollection<Faktura> Fakturas { get; set; }

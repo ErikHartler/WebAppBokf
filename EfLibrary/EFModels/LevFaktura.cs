@@ -37,14 +37,19 @@ namespace EfLibrary.EFModels
         [Display(Name = "Vår referens")]
 
 #nullable enable
+        [MaxLength(255)]
         public string? VarReferens { get; set; }
         [Display(Name = "Er referens före namn")]
+        [MaxLength(255)]
         public string? ErRefForN { get; set; }
         [Display(Name = "Kommentar")]
+        [MaxLength(255)]
         public string? Kommentar { get; set; }
         [Display(Name = "Er referens efter namn")]
+        [MaxLength(255)]
         public string? ErRefEfterN { get; set; }
         [Display(Name = "Villkor")]
+        [MaxLength(255)]
         public string? Villkor { get; set; }
         [Display(Name = "Momssats")]
         public double? Momssats { get; set; }

@@ -17,6 +17,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Verifikationsnummer")]
         public int Verifikationsnummer { get; set; }
         [Display(Name = "Beskrivning")]
+        [MaxLength(200)]
         public string Beskrivning { get; set; }
         [Display(Name = "Transaktionsdatum")]
 

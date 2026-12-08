@@ -8,6 +8,7 @@ namespace EfLibrary.EFModels
     public partial class Bokföringsar
     {
         [Display(Name = "Bokföringsår")]
+        [MaxLength(4)]
         public string Bokforingsar { get; set; } = null!;
 
         [Display(Name = "Start")]

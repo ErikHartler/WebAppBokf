@@ -14,8 +14,10 @@ namespace EfLibrary.EFModels
         }
 
         [Display(Name = "Funktion")]
+        [MaxLength(20)]
         public string Funktion { get; set; } = null!;
         [Display(Name = "Beskrivning")]
+        [MaxLength(50)]
         public string Beskrivning { get; set; }
 
         public virtual ICollection<MenyvalPersFunkt> MenyvalPersFunkts { get; set; }

@@ -16,14 +16,19 @@ namespace EfLibrary.EFModels
         [Display(Name = "Förnamn")]
 
 #nullable enable
+        [MaxLength(30)]
         public string? Fornamn { get; set; }
         [Display(Name = "Efternamn")]
+        [MaxLength(30)]
         public string? Efternamn { get; set; }
         [Display(Name = "Direkttelefon")]
+        [MaxLength(255)]
         public string? TelefonDirekt { get; set; }
         [Display(Name = "Hemtelefon")]
+        [MaxLength(255)]
         public string? TelefonHem { get; set; }
         [Display(Name = "Mobiltelefon")]
+        [MaxLength(255)]
         public string? TelefonMobil { get; set; }
 
         public virtual Leverantor? LeverantorsnummerNavigation { get; set; }

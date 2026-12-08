@@ -12,6 +12,7 @@ namespace EfLibrary.EFModels
         public string Kod { get; set; } = null!;
 
         [Display(Name = "Benämning")]
+        [MaxLength(450)]
         public string Benamning { get; set; } = null!;
     }
 }

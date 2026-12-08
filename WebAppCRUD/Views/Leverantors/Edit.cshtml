@@ -14,40 +14,45 @@
         <form asp-action="Edit" class="edit-form-grid">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="row">
-            <input type="hidden" asp-for="Leverantorsnummer" />
-            <div class="form-group">
+                <div class="form-group col-md-4">
+                    <label asp-for="Leverantorsnummer" class="control-label"></label>
+                    <input asp-for="Leverantorsnummer" class="form-control" />
+                    <span asp-validation-for="Leverantorsnummer" class="text-danger"></span>
+                </div>
+
+            <div class="form-group col-md-4">
                 <label asp-for="Namn" class="control-label"></label>
                 <input asp-for="Namn" class="form-control" />
                 <span asp-validation-for="Namn" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Adress" class="control-label"></label>
                 <input asp-for="Adress" class="form-control" />
                 <span asp-validation-for="Adress" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Postnummer" class="control-label"></label>
                 <input asp-for="Postnummer" class="form-control" />
                 <span asp-validation-for="Postnummer" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Ort" class="control-label"></label>
                 <input asp-for="Ort" class="form-control" />
                 <span asp-validation-for="Ort" class="text-danger"></span>
             </div>
             </div>
             <div class="row">
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Land" class="control-label"></label>
                 <select asp-for="Land" class="form-control" asp-items="ViewBag.Land"></select>
                 <span asp-validation-for="Land" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Telefonnummer" class="control-label"></label>
                 <input asp-for="Telefonnummer" class="form-control" />
                 <span asp-validation-for="Telefonnummer" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Telefax" class="control-label"></label>
                 <input asp-for="Telefax" class="form-control" />
                 <span asp-validation-for="Telefax" class="text-danger"></span>

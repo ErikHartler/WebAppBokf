@@ -14,15 +14,19 @@ namespace EfLibrary.EFModels
         }
 
         [Display(Name = "Kortkod")]
+        [MaxLength(15)]
         public string Kortkod { get; set; } = null!;
         [Display(Name = "Konto 100 procent")]
+        [MaxLength(10)]
         public string  Konto100Proc { get; set; }
         [Display(Name = "Debet 100 procent?")]
         public bool OmDebet100Proc { get; set; }
         [Display(Name = "Används")]
+        [MaxLength(255)]
         public string  Anvands { get; set; }
 #nullable enable
         [Display(Name = "Frekvens")]
+        [MaxLength(255)]
         public string? Frekvens { get; set; }
 #nullable restore
         [Display(Name = "Belopp 100 procent")]

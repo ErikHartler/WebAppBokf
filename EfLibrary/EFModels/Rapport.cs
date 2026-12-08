@@ -14,8 +14,10 @@ namespace EfLibrary.EFModels
         }
 
         [Display(Name = "Rapport")]
+        [MaxLength(10)]
         public string Rapport1 { get; set; } = null!;
         [Display(Name = "Benämning")]
+        [MaxLength(255)]
         public string Benamning { get; set; }
         [Display(Name = "Teckenvändning?")]
         public bool OmTeckenvandning { get; set; }
@@ -24,6 +26,7 @@ namespace EfLibrary.EFModels
 
 #nullable enable
         [Display(Name = "Kommentar")]
+        [MaxLength(255)]
         public string? Kommentar { get; set; }
 #nullable restore
         public virtual ICollection<RapportRad> RapportRads { get; set; }

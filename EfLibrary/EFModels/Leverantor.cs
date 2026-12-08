@@ -19,20 +19,27 @@ namespace EfLibrary.EFModels
         [Display(Name = "Leverantörsnummer")]
         public int Leverantorsnummer { get; set; }
         [Display(Name = "Namn")]
+        [MaxLength(40)]
         public string Namn { get; set; }
 
 #nullable enable
         [Display(Name = "Adress")]
+        [MaxLength(40)]
         public string? Adress { get; set; }
         [Display(Name = "Postnummer")]
+        [MaxLength(10)]
         public string? Postnummer { get; set; }
         [Display(Name = "Ort")]
+        [MaxLength(40)]
         public string? Ort { get; set; }
         [Display(Name = "Land")]
+        [MaxLength(5)]
         public string? Land { get; set; }
         [Display(Name = "Telefonnummer")]
+        [MaxLength(20)]
         public string? Telefonnummer { get; set; }
         [Display(Name = "Telefax")]
+        [MaxLength(20)]
         public string? Telefax { get; set; }
 
         public virtual Landskod? LandNavigation { get; set; }

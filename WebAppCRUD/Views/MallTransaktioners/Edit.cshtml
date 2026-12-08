@@ -14,12 +14,12 @@
         <form asp-action="Edit" class="edit-form-grid">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="row">
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Kortkod" class="control-label"></label>
                 <select asp-for="Kortkod" class="form-control" asp-items="ViewBag.Kortkod"></select>
                 <span asp-validation-for="Kortkod" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Radnummer" class="control-label"></label>
                 <input asp-for="Radnummer" class="form-control" />
                 <span asp-validation-for="Radnummer" class="text-danger"></span>
@@ -36,17 +36,22 @@
             </div>
             </div>
             <div class="row">
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Konto" class="control-label"></label>
                 <select asp-for="Konto" class="form-control" asp-items="ViewBag.Konto"></select>
                 <span asp-validation-for="Konto" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Kostnadsbarare" class="control-label"></label>
                 <select asp-for="Kostnadsbarare" class="form-control" asp-items="ViewBag.Kostnadsbarare"></select>
                 <span asp-validation-for="Kostnadsbarare" class="text-danger"></span>
             </div>
-            <input type="hidden" asp-for="Id" />
+                <div class="form-group col-md-4">
+                    <label asp-for="Id" class="control-label"></label>
+                    <input asp-for="Id" class="form-control" />
+                    <span asp-validation-for="Id" class="text-danger"></span>
+                </div>
+
             </div>
             <div class="row">
 

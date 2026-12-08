@@ -15,6 +15,7 @@ namespace EfLibrary.EFModels
         public int Radnummer { get; set; }
         [Display(Name = "Debet kr")]
 
+        [MaxLength(10)]
         public string Konto { get; set; }
         [Display(Name = "Kostnadsbärare")]
 
@@ -22,6 +23,7 @@ namespace EfLibrary.EFModels
         public decimal? DebetKr { get; set; }
         [Display(Name = "Konto")]
        
+        [MaxLength(15)]
         public string? Kostnadsbarare { get; set; }
         [Display(Name = "Kredit kr")]
         public decimal? KreditKr { get; set; }

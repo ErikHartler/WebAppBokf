@@ -7,6 +7,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Verifikation")]
         public int Verifikation { get; set; }
         [Display(Name = "Beskrivning")]
+        [MaxLength(200)]
         public string Beskrivning { get; set; }
         [Display(Name = "Transaktionsdatum")]
         public DateTime? Transaktionsdatum { get; set; }

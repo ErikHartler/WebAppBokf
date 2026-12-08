@@ -84,6 +84,10 @@ body {
   grid-column: 1 / -1;
 }
 
+.edit-form-grid > .row > .form-group:has(:is(input, textarea)[maxlength="50"], :is(input, textarea)[maxlength="100"], :is(input, textarea)[maxlength="200"], :is(input, textarea)[maxlength="255"], :is(input, textarea)[maxlength="450"]) {
+  grid-column: span 2;
+}
+
 .details-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -110,6 +114,10 @@ body {
   .edit-form-grid > .row,
   .details-row {
     grid-template-columns: 1fr;
+  }
+
+  .edit-form-grid > .row > .form-group:has(:is(input, textarea)[maxlength="50"], :is(input, textarea)[maxlength="100"], :is(input, textarea)[maxlength="200"], :is(input, textarea)[maxlength="255"], :is(input, textarea)[maxlength="450"]) {
+    grid-column: 1 / -1;
   }
 }
 

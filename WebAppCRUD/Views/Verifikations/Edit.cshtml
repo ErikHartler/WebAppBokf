@@ -16,8 +16,12 @@
         <form asp-action="Edit" class="edit-form-grid">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="row">
-                <input type="hidden" asp-for="Verifikationsnummer" />
-            <div class="form-group">
+                <div class="form-group col-md-4">
+                    <label asp-for="Verifikationsnummer" class="control-label"></label>
+                    <input asp-for="Verifikationsnummer" class="form-control" />
+                    <span asp-validation-for="Verifikationsnummer" class="text-danger"></span>
+                </div>
+            <div class="form-group col-md-10">
                 <label asp-for="Beskrivning" class="control-label"></label>
                 <input asp-for="Beskrivning" class="form-control" />
                 <span asp-validation-for="Beskrivning" class="text-danger"></span>
@@ -73,9 +77,12 @@
                     </tbody>
                 </table>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Spara" class="form-control btn btn-primary" />
+            <div class="row">
+                <div class="form-group">
+                    <input type="submit" value="Spara" class="form-control btn btn-primary" />
+                </div>
             </div>
+
         </form>
     </div>
 </div>

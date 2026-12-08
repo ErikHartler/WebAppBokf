@@ -10,6 +10,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Id")]
         public int Id { get; set; }
         [Display(Name = "Personalfunktion")]
+        [MaxLength(20)]
         public string Personalfunktion { get; set; } = null!;
         [Display(Name = "Menyvalsnummer")]
         public int Menyvalsnummer { get; set; }

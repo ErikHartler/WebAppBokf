@@ -19,6 +19,7 @@ namespace EfLibrary.EFModels
         public int? Kundnr { get; set; }
 
         [Display(Name = "Vår referens")]
+        [MaxLength(10)]
         public string VarReferens { get; set; }
         [Display(Name = "Er referens")]
         public int? ErReferens { get; set; }
@@ -27,10 +28,13 @@ namespace EfLibrary.EFModels
         [Display(Name = "Startdatum")]
         public DateTime? StartFrom { get; set; }
         [Display(Name = "Kod")]
+        [MaxLength(5)]
         public string? Kod { get; set; }
         [Display(Name = "Beskrivning")]
+        [MaxLength(50)]
         public string? Beskrivning { get; set; }
         [Display(Name = "Projektledare")]
+        [MaxLength(10)]
         public string? Projektledare { get; set; }
         [Display(Name = "Slutdatum")]
         public DateTime? TillOchMed { get; set; }

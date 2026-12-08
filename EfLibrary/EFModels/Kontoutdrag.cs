@@ -15,9 +15,11 @@ namespace EfLibrary.EFModels
         public int? Kundnummer { get; set; }
        
         [Display(Name = "Frånkontonummer")]
+        [MaxLength(10)]
         public string Frankontonummer { get; set; }
 #nullable enable
         [Display(Name = "Landskod")]
+        [MaxLength(5)]
         public string? Landskod { get; set; }
 #nullable restore
         [Display(Name = "Bokföringsdatum")]
@@ -28,41 +30,55 @@ namespace EfLibrary.EFModels
         public DateTime Valuteringsdatum { get; set; }
 #nullable enable
         [Display(Name = "Referens")]
+        [MaxLength(255)]
         public string? Referens { get; set; }
 #nullable restore
         [Display(Name = "Valuta")]
+        [MaxLength(255)]
         public string Valuta { get; set; }
 #nullable enable
         [Display(Name = "Valuta")]
+        [MaxLength(4)]
         public string? ValutaKod { get; set; }
 #nullable restore
         [Display(Name = "Belopp")]
         public decimal Belopp { get; set; }
         [Display(Name = "Tecken belopp")]
+        [MaxLength(255)]
         public string TeckenBelopp { get; set; }
         [Display(Name = "Ursprunglig valuta")]
+        [MaxLength(255)]
         public string UrsprungligValuta { get; set; }
         [Display(Name = "Ursprungligt belopp")]
         public decimal UrsprungligtBelopp { get; set; }
         [Display(Name = "Mottagande kontonummer")]
+        [MaxLength(255)]
         public string MottagandeKontonummer { get; set; }
         [Display(Name = "Egen referens ID")]
+        [MaxLength(255)]
         public string EgenReferensId { get; set; }
         [Display(Name = "Egen referens")]
+        [MaxLength(255)]
         public string EgenReferens { get; set; }
         [Display(Name = "Transaktionskod")]
+        [MaxLength(255)]
         public string Transaktionskod { get; set; }
         [Display(Name = "Transaktionskodtext")]
+        [MaxLength(255)]
         public string Transaktionskodtext { get; set; }
         [Display(Name = "Transaktionstext")]
+        [MaxLength(255)]
         public string Transaktionstext { get; set; }
         [Display(Name = "Händelsetext")]
+        [MaxLength(255)]
         public string Handelsetext { get; set; }
         [Display(Name = "Saldo")]
         public decimal Saldo { get; set; }
         [Display(Name = "Tecken saldo")]
+        [MaxLength(255)]
         public string TeckenSaldo { get; set; }
         [Display(Name = "Bankgironummer")]
+        [MaxLength(255)]
         public string Bankgironummer { get; set; }
 
 #nullable enable

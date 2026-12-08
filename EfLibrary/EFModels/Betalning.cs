@@ -9,6 +9,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Transdatum")]
         public DateTime? Transdatum { get; set; }
         [Display(Name = "Betalsätt")]
+        [MaxLength(10)]
         public string Betalsatt { get; set; } = null!;
         [Display(Name = "Gironummer")]
         public int? Gironr { get; set; }
@@ -27,6 +28,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Registreringsdatum")]
         public DateTime? Registreringsdatum { get; set; }
         [Display(Name = "Registrerad av")]
+        [MaxLength(10)]
         public string RegistreradAv { get; set; }
 
         public virtual Betalsatt BetalsattNavigation { get; set; } = null!;

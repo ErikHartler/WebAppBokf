@@ -15,10 +15,12 @@ namespace EfLibrary.EFModels
         }
 
         [Display(Name = "Kostnadsbärare")]
+        [MaxLength(15)]
         public string Id { get; set; } = null!;
 
 #nullable enable
         [Display(Name = "Beskrivning")]
+        [MaxLength(50)]
         public string? Beskrivning { get; set; }
 #nullable restore
         public virtual ICollection<MallTransaktioner> MallTransaktioners { get; set; }
