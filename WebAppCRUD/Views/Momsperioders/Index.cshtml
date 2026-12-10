@@ -1,0 +1,39 @@
+@model IEnumerable<EfLibrary.EFModels.Momsperioder>
+
+@{
+    ViewData["Title"] = "Momsperioder";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Momsperioder</h1>
+
+<p>
+    <a asp-action="Create">Lägg till</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.MomsperiodStart)</th>
+            <th>@Html.DisplayNameFor(model => model.MomsperiodSlut)</th>
+            <th>@Html.DisplayNameFor(model => model.SenasteInbetDatum)</th>
+            <th>@Html.DisplayNameFor(model => model.Verifikationsnr)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.MomsperiodStart)</td>
+                <td>@Html.DisplayFor(modelItem => item.MomsperiodSlut)</td>
+                <td>@Html.DisplayFor(modelItem => item.SenasteInbetDatum)</td>
+                <td>@Html.DisplayFor(modelItem => item.VerifikationsnrNavigation.Verifikationsnummer)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Ändra</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detaljer</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Ta bort</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

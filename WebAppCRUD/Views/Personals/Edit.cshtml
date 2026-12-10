@@ -16,7 +16,8 @@
             <div class="row">
                 <div class="form-group col-md-4">
                     <label asp-for="Signatur" class="control-label"></label>
-                    <input asp-for="Signatur" class="form-control" />
+                    <input asp-for="Signatur" class="form-control" disabled />
+                    <input type="hidden" name="Signatur" value="@Model.Signatur" />
                     <span asp-validation-for="Signatur" class="text-danger"></span>
                 </div>
 

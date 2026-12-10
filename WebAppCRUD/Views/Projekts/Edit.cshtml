@@ -31,7 +31,8 @@
             </div>
                 <div class="form-group col-md-4">
                     <label asp-for="Projektnr" class="control-label"></label>
-                    <input asp-for="Projektnr" class="form-control" />
+                    <input asp-for="Projektnr" class="form-control" disabled />
+                    <input type="hidden" name="Projektnr" value="@Model.Projektnr" />
                     <span asp-validation-for="Projektnr" class="text-danger"></span>
                 </div>
 

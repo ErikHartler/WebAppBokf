@@ -16,7 +16,8 @@
             <div class="row">
                 <div class="form-group col-md-4">
                     <label asp-for="Kortkod" class="control-label"></label>
-                    <input asp-for="Kortkod" class="form-control" />
+                    <input asp-for="Kortkod" class="form-control" disabled />
+                    <input type="hidden" name="Kortkod" value="@Model.Kortkod" />
                     <span asp-validation-for="Kortkod" class="text-danger"></span>
                 </div>
 

@@ -14,7 +14,8 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group col-md-4">
                 <label asp-for="Kod" class="control-label"></label>
-                <input asp-for="Kod" class="form-control" />
+                <input asp-for="Kod" class="form-control" disabled />
+                <input type="hidden" name="Kod" value="@Model.Kod" />
                 <span asp-validation-for="Kod" class="text-danger"></span>
             </div>
             <div class="row">

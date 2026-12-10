@@ -1,0 +1,40 @@
+@model EfLibrary.EFModels.Momsperioder
+
+@{
+    ViewData["Title"] = "Ta bort momsperiod";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Ta bort</h1>
+<h3>Vill du verkligen ta bort denna momsperiod?</h3>
+<div>
+    <h4>Momsperiod</h4>
+    <hr />
+    <div class="details-list">
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Id)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Id)</div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.MomsperiodStart)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.MomsperiodStart)</div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.MomsperiodSlut)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.MomsperiodSlut)</div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.SenasteInbetDatum)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.SenasteInbetDatum)</div>
+        </div>
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Verifikationsnr)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.VerifikationsnrNavigation.Verifikationsnummer)</div>
+        </div>
+    </div>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Ta bort" class="btn btn-danger" /> |
+        <a asp-action="Index">Tillbaka</a>
+    </form>
+</div>

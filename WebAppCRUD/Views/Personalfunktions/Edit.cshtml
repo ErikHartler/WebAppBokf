@@ -16,7 +16,8 @@
             <div class="row">
                 <div class="form-group col-md-4">
                     <label asp-for="Funktion" class="control-label"></label>
-                    <input asp-for="Funktion" class="form-control" />
+                    <input asp-for="Funktion" class="form-control" disabled />
+                    <input type="hidden" name="Funktion" value="@Model.Funktion" />
                     <span asp-validation-for="Funktion" class="text-danger"></span>
                 </div>
 

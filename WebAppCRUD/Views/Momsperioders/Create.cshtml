@@ -1,0 +1,51 @@
+@model EfLibrary.EFModels.Momsperioder
+
+@{
+    ViewData["Title"] = "Lägg till momsperiod";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Lägg till</h1>
+<h4>Momsperiod</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Create" class="edit-form-grid">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row">
+                <div class="form-group col-md-4">
+                    <label asp-for="MomsperiodStart" class="control-label"></label>
+                    <input asp-for="MomsperiodStart" class="form-control" />
+                    <span asp-validation-for="MomsperiodStart" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="MomsperiodSlut" class="control-label"></label>
+                    <input asp-for="MomsperiodSlut" class="form-control" />
+                    <span asp-validation-for="MomsperiodSlut" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="SenasteInbetDatum" class="control-label"></label>
+                    <input asp-for="SenasteInbetDatum" class="form-control" />
+                    <span asp-validation-for="SenasteInbetDatum" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="Verifikationsnr" class="control-label"></label>
+                    <select asp-for="Verifikationsnr" class="form-control" asp-items="ViewBag.Verifikationsnr">
+                        <option value="">-- Ingen verifikation --</option>
+                    </select>
+                    <span asp-validation-for="Verifikationsnr" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Lägg till" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<div>
+    <a asp-action="Index">Tillbaka</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

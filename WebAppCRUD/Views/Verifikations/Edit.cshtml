@@ -18,7 +18,8 @@
             <div class="row">
                 <div class="form-group col-md-4">
                     <label asp-for="Verifikationsnummer" class="control-label"></label>
-                    <input asp-for="Verifikationsnummer" class="form-control" />
+                    <input asp-for="Verifikationsnummer" class="form-control" disabled />
+                    <input type="hidden" name="Verifikationsnummer" value="@Model.Verifikationsnummer" />
                     <span asp-validation-for="Verifikationsnummer" class="text-danger"></span>
                 </div>
             <div class="form-group col-md-10">

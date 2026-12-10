@@ -16,7 +16,8 @@
             <div class="row">
                 <div class="form-group col-md-4">
                     <label asp-for="Bokforingsar" class="control-label"></label>
-                    <input asp-for="Bokforingsar" class="form-control" />
+                    <input asp-for="Bokforingsar" class="form-control" disabled />
+                    <input type="hidden" name="Bokforingsar" value="@Model.Bokforingsar" />
                     <span asp-validation-for="Bokforingsar" class="text-danger"></span>
                 </div>
            
