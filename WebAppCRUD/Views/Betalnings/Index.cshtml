@@ -1,0 +1,46 @@
+@model IEnumerable<EfLibrary.EFModels.Betalning>
+
+@{
+    ViewData["Title"] = "Betalningar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Betalningar</h1>
+<p><a asp-action="Create">Lägg till</a></p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Id)</th>
+            <th>@Html.DisplayNameFor(model => model.Transdatum)</th>
+            <th>@Html.DisplayNameFor(model => model.Betalsatt)</th>
+            <th>@Html.DisplayNameFor(model => model.Inbetalning)</th>
+            <th>@Html.DisplayNameFor(model => model.Utbetalning)</th>
+            <th>@Html.DisplayNameFor(model => model.Kundnr)</th>
+            <th>@Html.DisplayNameFor(model => model.Kundfakturanr)</th>
+            <th>@Html.DisplayNameFor(model => model.Leverantorsnr)</th>
+            <th>@Html.DisplayNameFor(model => model.Levfakturanr)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Id)</td>
+            <td>@Html.DisplayFor(modelItem => item.Transdatum)</td>
+            <td>@Html.DisplayFor(modelItem => item.BetalsattNavigation.Beskrivning)</td>
+            <td>@Html.DisplayFor(modelItem => item.Inbetalning)</td>
+            <td>@Html.DisplayFor(modelItem => item.Utbetalning)</td>
+            <td>@Html.DisplayFor(modelItem => item.KundnrNavigation.Kundnamn)</td>
+            <td>@Html.DisplayFor(modelItem => item.Kundfakturanr)</td>
+            <td>@Html.DisplayFor(modelItem => item.LeverantorsnrNavigation.Namn)</td>
+            <td>@Html.DisplayFor(modelItem => item.Levfakturanr)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Ändra</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Detaljer</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Ta bort</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

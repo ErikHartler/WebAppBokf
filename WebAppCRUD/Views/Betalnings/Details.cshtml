@@ -1,0 +1,36 @@
+@model EfLibrary.EFModels.Betalning
+
+@{
+    ViewData["Title"] = "Betalning";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Detaljer</h1>
+<h4>Betalning</h4>
+<hr />
+<div class="details-list">
+    @foreach (var property in new[] {
+        ("Id", (object?)Model.Id),
+        ("Transdatum", Model.Transdatum),
+        ("Betalsätt", Model.BetalsattNavigation?.Beskrivning),
+        ("Gironummer", Model.Gironr),
+        ("Inbetalning", Model.Inbetalning),
+        ("Utbetalning", Model.Utbetalning),
+        ("Kund", Model.KundnrNavigation?.Kundnamn),
+        ("Kundfakturanummer", Model.Kundfakturanr),
+        ("Leverantör", Model.LeverantorsnrNavigation?.Namn),
+        ("Leverantörsfakturanummer", Model.Levfakturanr),
+        ("Registreringsdatum", Model.Registreringsdatum),
+        ("Registrerad av", Model.RegistreradAv)
+    })
+    {
+        <div class="row details-row">
+            <div class="details-field col-sm-2">@property.Item1</div>
+            <div class="details-field col-sm-10">@property.Item2</div>
+        </div>
+    }
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Ändra</a> |
+    <a asp-action="Index">Tillbaka</a>
+</div>

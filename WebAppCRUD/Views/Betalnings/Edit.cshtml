@@ -1,0 +1,81 @@
+@model EfLibrary.EFModels.Betalning
+
+@{
+    ViewData["Title"] = "Ändra betalning";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Ändra</h1>
+<h4>Betalning</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Edit" class="edit-form-grid">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="row">
+                <div class="form-group col-md-4">
+                    <label asp-for="Transdatum" class="control-label"></label>
+                    <input asp-for="Transdatum" class="form-control" />
+                    <span asp-validation-for="Transdatum" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="Betalsatt" class="control-label"></label>
+                    <select asp-for="Betalsatt" class="form-control" asp-items="ViewBag.Betalsatt"><option value="">-- Välj betalningssätt --</option></select>
+                    <span asp-validation-for="Betalsatt" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="Gironr" class="control-label"></label>
+                    <input asp-for="Gironr" class="form-control" />
+                    <span asp-validation-for="Gironr" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="Inbetalning" class="control-label"></label>
+                    <input asp-for="Inbetalning" class="form-control" />
+                    <span asp-validation-for="Inbetalning" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="Utbetalning" class="control-label"></label>
+                    <input asp-for="Utbetalning" class="form-control" />
+                    <span asp-validation-for="Utbetalning" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="Kundnr" class="control-label"></label>
+                    <select asp-for="Kundnr" class="form-control" asp-items="ViewBag.Kundnr"><option value="">-- Välj kund --</option></select>
+                    <span asp-validation-for="Kundnr" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="Kundfakturanr" class="control-label"></label>
+                    <select asp-for="Kundfakturanr" class="form-control" asp-items="ViewBag.Kundfakturanr"><option value="">-- Ingen kundfaktura --</option></select>
+                    <span asp-validation-for="Kundfakturanr" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="Leverantorsnr" class="control-label"></label>
+                    <select asp-for="Leverantorsnr" class="form-control" asp-items="ViewBag.Leverantorsnr"><option value="">-- Ingen leverantör --</option></select>
+                    <span asp-validation-for="Leverantorsnr" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="Levfakturanr" class="control-label"></label>
+                    <select asp-for="Levfakturanr" class="form-control" asp-items="ViewBag.Levfakturanr"><option value="">-- Ingen leverantörsfaktura --</option></select>
+                    <span asp-validation-for="Levfakturanr" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="Registreringsdatum" class="control-label"></label>
+                    <input asp-for="Registreringsdatum" class="form-control" />
+                    <span asp-validation-for="Registreringsdatum" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="RegistreradAv" class="control-label"></label>
+                    <input asp-for="RegistreradAv" class="form-control" />
+                    <span asp-validation-for="RegistreradAv" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group"><input type="submit" value="Spara" class="btn btn-primary" /></div>
+        </form>
+    </div>
+</div>
+<div><a asp-action="Index">Tillbaka</a></div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
