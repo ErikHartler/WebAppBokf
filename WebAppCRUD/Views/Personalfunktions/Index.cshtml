@@ -14,6 +14,9 @@
     <thead>
         <tr>
             <th>
+                @Html.DisplayNameFor(model => model.Funktion)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.Beskrivning)
             </th>
             <th></th>
@@ -22,6 +25,9 @@
     <tbody>
 @foreach (var item in Model) {
         <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Funktion)
+            </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Beskrivning)
             </td>

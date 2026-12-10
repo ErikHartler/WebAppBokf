@@ -1,0 +1,28 @@
+@model WebAppCRUD.ViewModels.MomsperioderReportViewModel
+
+@{
+    ViewData["Title"] = "Momsrapport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Momsrapport</h1>
+<p>Period: @Model.Startdatum.ToString("yyyy-MM-dd") – @Model.Slutdatum.ToString("yyyy-MM-dd")</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Kontonummer</th>
+            <th>Benämning</th>
+            <th>Summa (debet - kredit)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Model.Kontonummer</td>
+            <td>@Model.Benamning</td>
+            <td>@Model.NettoBelopp.ToString("N2")</td>
+        </tr>
+    </tbody>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.PeriodId" class="btn btn-secondary">Tillbaka</a>

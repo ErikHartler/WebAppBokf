@@ -5,6 +5,7 @@ using EfLibrary.EFModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using WebAppCRUD.ViewModels;
 
 namespace WebAppCRUD.Controllers
 {
@@ -75,6 +76,58 @@ namespace WebAppCRUD.Controllers
 
             await PopulateVerifikationOptions(period.Verifikationsnr);
             return View(period);
+        }
+
+        public async Task<IActionResult> Report(int? id)
+        {
+            if (!id.HasValue)
+            {
+                return NotFound();
+            }
+
+            var period = await _context.Momsperioder.AsNoTracking()
+                .FirstOrDefaultAsync(item => item.Id == id.Value);
+            if (period == null)
+            {
+                return NotFound();
+            }
+
+            if (!period.MomsperiodStart.HasValue || !period.MomsperiodSlut.HasValue)
+            {
+                return BadRequest("Momsperioden måste ha både start- och slutdatum för att skapa rapporten.");
+            }
+
+            var startDate = period.MomsperiodStart.Value.Date;
+            var endDate = period.MomsperiodSlut.Value.Date;
+            if (endDate < startDate)
+            {
+                return BadRequest("Momsperiodens slutdatum kan inte vara före startdatumet.");
+            }
+
+            var endExclusive = endDate.AddDays(1);
+            var reportRow = await _context.Konto.AsNoTracking()
+                .Where(konto => konto.Kontonummer == "3001")
+                .Select(konto => new MomsperioderReportViewModel
+                {
+                    PeriodId = period.Id,
+                    Startdatum = startDate,
+                    Slutdatum = endDate,
+                    Kontonummer = konto.Kontonummer,
+                    Benamning = konto.Benamning,
+                    NettoBelopp = _context.Transaktion
+                        .Where(transaktion => transaktion.Konto == konto.Kontonummer &&
+                            transaktion.VerifikationNavigation.Transaktionsdatum >= startDate &&
+                            transaktion.VerifikationNavigation.Transaktionsdatum < endExclusive)
+                        .Sum(transaktion => (decimal?)((transaktion.DebetKr ?? 0m) - (transaktion.KreditKr ?? 0m))) ?? 0m
+                })
+                .SingleOrDefaultAsync();
+
+            if (reportRow == null)
+            {
+                return NotFound("Konto 3001 hittades inte.");
+            }
+
+            return View(reportRow);
         }
 
         [HttpPost]

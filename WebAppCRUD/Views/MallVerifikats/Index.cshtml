@@ -14,6 +14,9 @@
     <thead>
         <tr>
             <th>
+                @Html.DisplayNameFor(model => model.Kortkod)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.Konto100Proc)
             </th>
             <th>
@@ -37,6 +40,9 @@
     <tbody>
 @foreach (var item in Model) {
         <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Kortkod)
+            </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Konto100Proc)
             </td>

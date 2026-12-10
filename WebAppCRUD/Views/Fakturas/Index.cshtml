@@ -14,6 +14,9 @@
     <thead>
         <tr>
             <th>
+                @Html.DisplayNameFor(model => model.Fakturanummer)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.Fakturadatum)
             </th>
             <th>
@@ -103,6 +106,9 @@
     <tbody>
 @foreach (var item in Model) {
         <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fakturanummer)
+            </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Fakturadatum)
             </td>
