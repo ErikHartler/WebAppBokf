@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using EFData;
@@ -35,7 +37,20 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            return View(period);
+            var report = new MomsperioderReportViewModel { Period = period };
+            if (period.MomsperiodStart.HasValue && period.MomsperiodSlut.HasValue &&
+                period.MomsperiodSlut.Value.Date >= period.MomsperiodStart.Value.Date)
+            {
+                report.Accounts = await GetAccountReportRows(
+                    period.MomsperiodStart.Value.Date,
+                    period.MomsperiodSlut.Value.Date);
+                if (!HasAllReportAccounts(report.Accounts))
+                {
+                    return NotFound("Ett eller flera konton som rapporten kräver hittades inte.");
+                }
+            }
+
+            return View(report);
         }
 
         public async Task<IActionResult> Create()
@@ -104,30 +119,18 @@ namespace WebAppCRUD.Controllers
                 return BadRequest("Momsperiodens slutdatum kan inte vara före startdatumet.");
             }
 
-            var endExclusive = endDate.AddDays(1);
-            var reportRow = await _context.Konto.AsNoTracking()
-                .Where(konto => konto.Kontonummer == "3001")
-                .Select(konto => new MomsperioderReportViewModel
-                {
-                    PeriodId = period.Id,
-                    Startdatum = startDate,
-                    Slutdatum = endDate,
-                    Kontonummer = konto.Kontonummer,
-                    Benamning = konto.Benamning,
-                    NettoBelopp = _context.Transaktion
-                        .Where(transaktion => transaktion.Konto == konto.Kontonummer &&
-                            transaktion.VerifikationNavigation.Transaktionsdatum >= startDate &&
-                            transaktion.VerifikationNavigation.Transaktionsdatum < endExclusive)
-                        .Sum(transaktion => (decimal?)((transaktion.DebetKr ?? 0m) - (transaktion.KreditKr ?? 0m))) ?? 0m
-                })
-                .SingleOrDefaultAsync();
-
-            if (reportRow == null)
+            var accounts = await GetAccountReportRows(startDate, endDate);
+            var missingAccounts = ReportAccountNumbers.Except(accounts.Select(account => account.Kontonummer)).ToArray();
+            if (missingAccounts.Length > 0)
             {
-                return NotFound("Konto 3001 hittades inte.");
+                return NotFound($"Följande konton hittades inte: {string.Join(", ", missingAccounts)}.");
             }
 
-            return View(reportRow);
+            return View(new MomsperioderReportViewModel
+            {
+                Period = period,
+                Accounts = accounts
+            });
         }
 
         [HttpPost]
@@ -193,6 +196,36 @@ namespace WebAppCRUD.Controllers
             _context.Momsperioder.Remove(period);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        private static readonly string[] ReportAccountNumbers = { "3001", "3004", "2611", "2641" };
+
+        private async Task<List<MomsperioderAccountReportRow>> GetAccountReportRows(DateTime startDate, DateTime endDate)
+        {
+            var endExclusive = endDate.AddDays(1);
+            var accounts = await _context.Konto.AsNoTracking()
+                .Where(konto => ReportAccountNumbers.Contains(konto.Kontonummer))
+                .Select(konto => new MomsperioderAccountReportRow
+                {
+                    Kontonummer = konto.Kontonummer,
+                    Benamning = konto.Benamning,
+                    Summa = (konto.Kontonummer == "3001" || konto.Kontonummer == "3004" ? -1m : 1m) *
+                        (_context.Transaktion
+                            .Where(transaktion => transaktion.Konto == konto.Kontonummer &&
+                                transaktion.VerifikationNavigation.Transaktionsdatum >= startDate &&
+                                transaktion.VerifikationNavigation.Transaktionsdatum < endExclusive)
+                            .Sum(transaktion => (decimal?)((transaktion.DebetKr ?? 0m) - (transaktion.KreditKr ?? 0m))) ?? 0m)
+                })
+                .ToListAsync();
+            return accounts
+                .OrderBy(account => Array.IndexOf(ReportAccountNumbers, account.Kontonummer))
+                .ToList();
+        }
+
+        private static bool HasAllReportAccounts(IEnumerable<MomsperioderAccountReportRow> accounts)
+        {
+            var accountNumbers = accounts.Select(account => account.Kontonummer).ToHashSet();
+            return ReportAccountNumbers.All(accountNumbers.Contains);
         }
 
         private async Task ValidatePeriod(Momsperioder period, int? currentId = null)

@@ -1,0 +1,25 @@
+@model WebAppCRUD.ViewModels.MomsperioderReportViewModel
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Kontonummer</th>
+            <th>Benämning</th>
+            <th>Summa (debet - kredit)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var account in Model.Accounts)
+        {
+            <tr>
+                <td>@account.Kontonummer</td>
+                <td>@account.Benamning</td>
+                <td>@account.Summa.ToString("N2")</td>
+            </tr>
+        }
+        <tr>
+            <td colspan="2">Att betala</td>
+            <td>@Model.AttBetala.ToString("N2")</td>
+        </tr>
+    </tbody>
+</table>

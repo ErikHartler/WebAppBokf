@@ -1,4 +1,4 @@
-@model EfLibrary.EFModels.Momsperioder
+@model WebAppCRUD.ViewModels.MomsperioderReportViewModel
 
 @{
     ViewData["Title"] = "Momsperiod";
@@ -11,28 +11,37 @@
     <hr />
     <div class="details-list">
         <div class="row details-row">
-            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Id)</div>
-            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Id)</div>
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Period.Id)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Period.Id)</div>
         </div>
         <div class="row details-row">
-            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.MomsperiodStart)</div>
-            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.MomsperiodStart)</div>
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Period.MomsperiodStart)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Period.MomsperiodStart)</div>
         </div>
         <div class="row details-row">
-            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.MomsperiodSlut)</div>
-            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.MomsperiodSlut)</div>
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Period.MomsperiodSlut)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Period.MomsperiodSlut)</div>
         </div>
         <div class="row details-row">
-            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.SenasteInbetDatum)</div>
-            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.SenasteInbetDatum)</div>
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Period.SenasteInbetDatum)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Period.SenasteInbetDatum)</div>
         </div>
         <div class="row details-row">
-            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Verifikationsnr)</div>
-            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.VerifikationsnrNavigation.Verifikationsnummer)</div>
+            <div class="details-field col-sm-2">@Html.DisplayNameFor(model => model.Period.Verifikationsnr)</div>
+            <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Period.VerifikationsnrNavigation.Verifikationsnummer)</div>
         </div>
     </div>
 </div>
+@if (Model.Accounts.Count > 0)
+{
+    <h4>Momsrapport</h4>
+    <partial name="_ReportTable" model="Model" />
+}
+else
+{
+    <p class="text-warning">Rapporten kan inte visas eftersom momsperioden saknar ett giltigt datumintervall.</p>
+}
 <div>
-    <a asp-action="Edit" asp-route-id="@Model.Id">Ändra</a> |
+    <a asp-action="Edit" asp-route-id="@Model.Period.Id">Ändra</a> |
     <a asp-action="Index">Tillbaka</a>
 </div>
