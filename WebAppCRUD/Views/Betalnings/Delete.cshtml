@@ -12,8 +12,8 @@
     <div class="row details-row"><div class="details-field col-sm-2">Id</div><div class="details-field col-sm-10">@Model.Id</div></div>
     <div class="row details-row"><div class="details-field col-sm-2">Transdatum</div><div class="details-field col-sm-10">@Model.Transdatum</div></div>
     <div class="row details-row"><div class="details-field col-sm-2">Betalsätt</div><div class="details-field col-sm-10">@Model.BetalsattNavigation?.Beskrivning</div></div>
-    <div class="row details-row"><div class="details-field col-sm-2">Inbetalning</div><div class="details-field col-sm-10">@Model.Inbetalning</div></div>
-    <div class="row details-row"><div class="details-field col-sm-2">Utbetalning</div><div class="details-field col-sm-10">@Model.Utbetalning</div></div>
+    <div class="row details-row"><div class="details-field col-sm-2">Inbetalning</div><div class="details-field col-sm-10">@Model.Inbetalning?.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)</div></div>
+    <div class="row details-row"><div class="details-field col-sm-2">Utbetalning</div><div class="details-field col-sm-10">@Model.Utbetalning?.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)</div></div>
     <div class="row details-row"><div class="details-field col-sm-2">Kund</div><div class="details-field col-sm-10">@Model.KundnrNavigation?.Kundnamn</div></div>
 </div>
 <form asp-action="Delete">

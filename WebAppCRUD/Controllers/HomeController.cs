@@ -29,8 +29,10 @@ namespace WebAppCRUD.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+#nullable enable
         public async Task<IActionResult> RunAccessImport(string? accessDatabasePath)
         {
+#nullable restore
             if (string.IsNullOrWhiteSpace(accessDatabasePath)
                 || !Path.IsPathFullyQualified(accessDatabasePath)
                 || !System.IO.File.Exists(accessDatabasePath))
@@ -115,11 +117,12 @@ namespace WebAppCRUD.Controllers
 
             return RedirectToAction(nameof(Settings));
         }
-
+#nullable enable
         private async Task<(int ExitCode, string StandardOutput, string StandardError)> ExecuteSsisPackageAsync(
             string packagePath,
             string? accessDatabasePath = null)
         {
+#nullable restore
             var processStartInfo = new ProcessStartInfo
             {
                 FileName = configuration["Ssis:DtexecPath"] ?? "dtexec.exe",

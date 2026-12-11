@@ -19,12 +19,12 @@ namespace XUnitTestProject1
 
         public async ValueTask InitializeAsync()
         {
-            await _connection.OpenAsync();
+            await _connection.OpenAsync(TestContext.Current.CancellationToken);
             var options = new DbContextOptionsBuilder<BokforingContext>()
                 .UseSqlite(_connection)
                 .Options;
             _context = new BokforingContext(options);
-            await _context.Database.EnsureCreatedAsync();
+            await _context.Database.EnsureCreatedAsync(TestContext.Current.CancellationToken);
             _controller = new ValutasController(_context);
         }
 
@@ -40,12 +40,12 @@ namespace XUnitTestProject1
             _context.Valuta.AddRange(
                 new Valuta { Kod = "ZZZ", Benamning = "Last" },
                 new Valuta { Kod = "AAA", Benamning = "First" });
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(TestContext.Current.CancellationToken);
 
             var result = Assert.IsType<ViewResult>(await _controller.Index());
-            var currencies = Assert.IsAssignableFrom<System.Collections.Generic.IEnumerable<Valuta>>(result.Model);
+            var currencies = Assert.IsType<System.Collections.Generic.IEnumerable<Valuta>>(result.Model, exactMatch: false);
 
-            Assert.Equal(new[] { "AAA", "EUR", "SEK", "ZZZ" }, currencies.Select(currency => currency.Kod));
+            Assert.Equal(["AAA", "EUR", "SEK", "ZZZ"], currencies.Select(currency => currency.Kod));
         }
 
         [Fact]
@@ -72,7 +72,7 @@ namespace XUnitTestProject1
 
             var redirect = Assert.IsType<RedirectToActionResult>(result);
             Assert.Equal(nameof(ValutasController.Index), redirect.ActionName);
-            var savedCurrency = await _context.Valuta.SingleAsync(currency => currency.Kod == "NOK");
+            var savedCurrency = await _context.Valuta.SingleAsync(currency => currency.Kod == "NOK", TestContext.Current.CancellationToken);
             Assert.Equal("Norwegian kroner", savedCurrency.Benamning);
         }
 
@@ -80,13 +80,13 @@ namespace XUnitTestProject1
         public async Task CreateReturnsViewAndModelErrorWhenNameIsAlreadyUsed()
         {
             _context.Valuta.Add(new Valuta { Kod = "NOK", Benamning = "Norwegian kroner" });
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(TestContext.Current.CancellationToken);
 
             var result = await _controller.Create(new Valuta { Kod = "DKK", Benamning = "Norwegian kroner" });
 
             Assert.IsType<ViewResult>(result);
             Assert.Contains(nameof(Valuta.Benamning), _controller.ModelState.Keys);
-            Assert.False(await _context.Valuta.AnyAsync(currency => currency.Kod == "DKK"));
+            Assert.False(await _context.Valuta.AnyAsync(currency => currency.Kod == "DKK", TestContext.Current.CancellationToken));
         }
 
         [Fact]
@@ -104,7 +104,7 @@ namespace XUnitTestProject1
 
             Assert.IsType<ViewResult>(result);
             Assert.Contains(nameof(Valuta.Benamning), _controller.ModelState.Keys);
-            Assert.Equal("Euros", (await _context.Valuta.FindAsync("EUR"))!.Benamning);
+            Assert.Equal("Euros", (await _context.Valuta.FindAsync(["EUR", TestContext.Current.CancellationToken], TestContext.Current.CancellationToken))!.Benamning);
         }
 
         [Fact]
@@ -114,7 +114,7 @@ namespace XUnitTestProject1
 
             var redirect = Assert.IsType<RedirectToActionResult>(result);
             Assert.Equal(nameof(ValutasController.Index), redirect.ActionName);
-            var savedCurrency = await _context.Valuta.FindAsync("EUR");
+            var savedCurrency = await _context.Valuta.FindAsync(["EUR", TestContext.Current.CancellationToken], TestContext.Current.CancellationToken);
             Assert.Equal("EUR", savedCurrency!.Kod);
             Assert.Equal("Euro", savedCurrency.Benamning);
         }
@@ -126,7 +126,7 @@ namespace XUnitTestProject1
 
             var redirect = Assert.IsType<RedirectToActionResult>(result);
             Assert.Equal(nameof(ValutasController.Index), redirect.ActionName);
-            Assert.False(await _context.Valuta.AnyAsync(currency => currency.Kod == "EUR"));
+            Assert.False(await _context.Valuta.AnyAsync(currency => currency.Kod == "EUR", TestContext.Current.CancellationToken));
         }
 
         [Fact]

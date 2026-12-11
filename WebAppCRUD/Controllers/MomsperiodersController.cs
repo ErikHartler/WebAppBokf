@@ -120,7 +120,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var accounts = await GetAccountReportRows(startDate, endDate);
-            string[] missingAccounts = ReportAccountNumbers.Except(accounts.Select(account => account.Kontonummer)).ToArray();
+            string[] missingAccounts = [.. ReportAccountNumbers.Except(accounts.Select(account => account.Kontonummer))];
             if (missingAccounts.Length > 0)
             {
                 return NotFound($"Följande konton hittades inte: {string.Join(", ", missingAccounts)}.");
@@ -198,7 +198,7 @@ namespace WebAppCRUD.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private static readonly string[] ReportAccountNumbers = { "3001", "3004", "2611", "2641" };
+        private static readonly string[] ReportAccountNumbers = ["3001", "3004", "2611", "2641"];
 
         private async Task<List<MomsperioderAccountReportRow>> GetAccountReportRows(DateTime startDate, DateTime endDate)
         {
@@ -217,9 +217,7 @@ namespace WebAppCRUD.Controllers
                             .Sum(transaktion => (decimal?)((transaktion.DebetKr ?? 0m) - (transaktion.KreditKr ?? 0m))) ?? 0m)
                 })
                 .ToListAsync();
-            return accounts
-                .OrderBy(account => Array.IndexOf(ReportAccountNumbers, account.Kontonummer))
-                .ToList();
+            return [.. accounts.OrderBy(account => Array.IndexOf(ReportAccountNumbers, account.Kontonummer))];
         }
 
         private static bool HasAllReportAccounts(IEnumerable<MomsperioderAccountReportRow> accounts)

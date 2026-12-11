@@ -28,15 +28,23 @@ namespace XUnitTestProject1
     {
         private readonly PlaywrightViewFixture _fixture = fixture;
 
-        public static IEnumerable<object[]> StandaloneViews =>
-            Directory.GetFiles(PlaywrightViewFixture.ViewsDirectory, "*.cshtml", SearchOption.AllDirectories)
-                .Where(path => !Path.GetFileName(path).StartsWith('_'))
-                .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
-                .Select(path => new object[]
+        public static TheoryData<string> StandaloneViews
+        {
+            get
+            {
+                var data = new TheoryData<string>();
+
+                foreach (string path in Directory.GetFiles(PlaywrightViewFixture.ViewsDirectory, "*.cshtml", SearchOption.AllDirectories)
+                    .Where(path => !Path.GetFileName(path).StartsWith('_'))
+                    .OrderBy(path => path, StringComparer.OrdinalIgnoreCase))
                 {
-                    Path.GetRelativePath(PlaywrightViewFixture.ViewsDirectory, path)
-                        .Replace(Path.DirectorySeparatorChar, '/')
-                });
+                    data.Add(Path.GetRelativePath(PlaywrightViewFixture.ViewsDirectory, path)
+                        .Replace(Path.DirectorySeparatorChar, '/'));
+                }
+
+                return data;
+            }
+        }
 
         [Theory]
         [MemberData(nameof(StandaloneViews))]
@@ -122,10 +130,14 @@ namespace XUnitTestProject1
     }
 
     [Route("__test/view")]
-    public sealed class ViewRenderingController : Controller
+    public sealed partial class ViewRenderingController : Controller
     {
-        private static readonly Regex ModelDirective = new("(?m)^@model\\s+(.+)$", RegexOptions.Compiled);
-        private static readonly Regex ViewBagDependency = new("ViewBag\\.(\\w+)", RegexOptions.Compiled);
+        [GeneratedRegex("^@model\\s+(.+)$", RegexOptions.Multiline)]
+        private static partial Regex ModelDirective();
+
+        [GeneratedRegex("ViewBag\\.(\\w+)")]
+        private static partial Regex ViewBagDependency();
+
         private static readonly Assembly ModelAssembly = typeof(Konto).Assembly;
 
         [HttpGet]
@@ -149,7 +161,7 @@ namespace XUnitTestProject1
             object model = CreateModel(source);
             string viewFolder = Path.GetDirectoryName(fullPath)!;
             var viewBagProperties = Directory.EnumerateFiles(viewFolder, "*.cshtml")
-                .SelectMany(viewFile => ViewBagDependency.Matches(System.IO.File.ReadAllText(viewFile)))
+                .SelectMany(viewFile => ViewBagDependency().Matches(System.IO.File.ReadAllText(viewFile)))
                 .Select(match => match.Groups[1].Value)
                 .Distinct(StringComparer.Ordinal);
             foreach (string property in viewBagProperties)
@@ -165,7 +177,7 @@ namespace XUnitTestProject1
 #nullable enable
         private static object? CreateModel(string source)
         {
-            var match = ModelDirective.Match(source);
+            var match = ModelDirective().Match(source);
             if (!match.Success)
             {
                 return null;

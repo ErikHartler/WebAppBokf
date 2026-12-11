@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Linq;
 using System.Net;
-using System.Threading;
 using System.Threading.Tasks;
 using WebAppCRUD.Controllers;
 using Xunit;
@@ -58,7 +57,7 @@ namespace XUnitTestProject1
                         FirstOrDefault();
                 ctrl = new FakturasController(context);
                 var resultAsync = ctrl.Index();
-                await resultAsync.WaitAsync(CancellationToken.None);
+                await resultAsync.WaitAsync(TestContext.Current.CancellationToken);
                 Assert.True(resultAsync.Status == TaskStatus.RanToCompletion, $"Task Status:{resultAsync.Status}");
             }
             catch (Exception)
@@ -92,7 +91,7 @@ namespace XUnitTestProject1
                         FirstOrDefault();
                 ctrl = new FakturasController(context);
                 var resultAsync = ctrl.Details(1);
-                await resultAsync.WaitAsync(CancellationToken.None);
+                await resultAsync.WaitAsync(TestContext.Current.CancellationToken);
                 Assert.True(resultAsync.Status == TaskStatus.RanToCompletion, $"Task Status:{resultAsync.Status}");
             }
             catch (Exception)

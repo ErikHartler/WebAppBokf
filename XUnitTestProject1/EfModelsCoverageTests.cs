@@ -12,15 +12,26 @@ namespace XUnitTestProject1
 {
     public class EfModelsCoverageTests
     {
-        public static IEnumerable<object[]> ModelTypes =>
-            typeof(Betalsatt).Assembly
-                .GetTypes()
-                .Where(type => type.Namespace == typeof(Betalsatt).Namespace && type.IsClass && !type.IsAbstract)
-                .OrderBy(type => type.Name)
-                .Select(type => new object[] { type });
+        public static TheoryData<Type> ModelTypes
+        {
+            get
+            {
+                var data = new TheoryData<Type>();
+
+                foreach (var type in typeof(Betalsatt).Assembly
+                    .GetTypes()
+                    .Where(type => type.Namespace == typeof(Betalsatt).Namespace && type.IsClass && !type.IsAbstract)
+                    .OrderBy(type => type.Name))
+                {
+                    data.Add(type);
+                }
+
+                return data;
+            }
+        }
 
 
-       
+
         [Theory]
         [MemberData(nameof(ModelTypes))]
         public void PublicPropertiesCanBeSetAndRead(Type modelType)

@@ -10,12 +10,12 @@
 <hr />
 <div class="details-list">
     @foreach (var property in new[] {
-        ("Id", (object?)Model.Id),
+        ("Id", (object)Model.Id),
         ("Transdatum", Model.Transdatum),
         ("Betalsätt", Model.BetalsattNavigation?.Beskrivning),
         ("Gironummer", Model.Gironr),
-        ("Inbetalning", Model.Inbetalning),
-        ("Utbetalning", Model.Utbetalning),
+        ("Inbetalning", Model.Inbetalning?.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)),
+        ("Utbetalning", Model.Utbetalning?.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)),
         ("Kund", Model.KundnrNavigation?.Kundnamn),
         ("Kundfakturanummer", Model.Kundfakturanr),
         ("Leverantör", Model.LeverantorsnrNavigation?.Namn),
