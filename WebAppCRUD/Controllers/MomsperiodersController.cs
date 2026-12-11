@@ -120,7 +120,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var accounts = await GetAccountReportRows(startDate, endDate);
-            var missingAccounts = ReportAccountNumbers.Except(accounts.Select(account => account.Kontonummer)).ToArray();
+            string[] missingAccounts = ReportAccountNumbers.Except(accounts.Select(account => account.Kontonummer)).ToArray();
             if (missingAccounts.Length > 0)
             {
                 return NotFound($"Följande konton hittades inte: {string.Join(", ", missingAccounts)}.");

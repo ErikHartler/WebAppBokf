@@ -26,16 +26,16 @@ namespace EfLibrary.EFModels
         public int? Kundnummer { get; set; }
         [Display(Name = "Kundnamn")]
         [MaxLength(50)]
-        public string Kundnamn { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string Kundnamn { get; set; }
         [Display(Name = "Box")]
         [MaxLength(50)]
-        public string Box { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string Box { get; set; }
         [Display(Name = "Postnummer")]
         [MaxLength(20)]
-        public string Postnummer { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(20)")] public string Postnummer { get; set; }
         [Display(Name = "Ort")]
         [MaxLength(50)]
-        public string Ort { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string Ort { get; set; }
         [Display(Name = "Belopp exkl. moms")]
         public decimal? BeloppExklMoms { get; set; }
         [Display(Name = "Moms kr")]
@@ -48,46 +48,46 @@ namespace EfLibrary.EFModels
         public DateTime? Betaldatum { get; set; }
         [Display(Name = "Vår referens")]
         [MaxLength(255)]
-        public string    VarReferens { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string    VarReferens { get; set; }
         [Display(Name = "Er referens före namn")]
         [MaxLength(255)]
-        public string    ErRefForN { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string    ErRefForN { get; set; }
         [Display(Name = "Kommentar")]
         [MaxLength(255)]
-        public string Kommentar { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string Kommentar { get; set; }
         [Display(Name = "Er referens efter namn")]
         [MaxLength(255)]
-        public string ErRefEfterN { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string ErRefEfterN { get; set; }
         [Display(Name = "Villkor")]
         [MaxLength(255)]
-        public string Villkor { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string Villkor { get; set; }
         [Display(Name = "Momssats")]
         public double? Momssats { get; set; }
         [Display(Name = "Verifikationsnummer")]
         public double? VerNr { get; set; }
         [Display(Name = "Påminnelse 1")]
         [MaxLength(255)]
-        public string Paminnelse1 { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string Paminnelse1 { get; set; }
         [Display(Name = "Påminnelse 2")]
         [MaxLength(255)]
-        public string Paminnelse2 { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string Paminnelse2 { get; set; }
         [Display(Name = "Inkasso")]
         [MaxLength(255)]
-        public string Inkasso { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string Inkasso { get; set; }
         [Display(Name = "Utestående fordran")]
         public decimal? UtestaendeFordr { get; set; }
         [Display(Name = "C/o-adress")]
         [MaxLength(255)]
-        public string Coadress { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string Coadress { get; set; }
         [Display(Name = "Land")]
         [MaxLength(5)]
-        public string Land { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(5)")] public string Land { get; set; }
         [Display(Name = "Godkänd")]
         public bool Godkann { get; set; }
 
         [Display(Name = "Projekt")]
         [MaxLength(5)]
-        public string Projekt { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(5)")] public string Projekt { get; set; }
         [Display(Name = "Projekt-id")]
         public int? ProjektId { get; set; }
 

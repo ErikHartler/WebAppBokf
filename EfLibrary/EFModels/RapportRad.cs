@@ -11,22 +11,22 @@ namespace EfLibrary.EFModels
         public int Id { get; set; }
         [Display(Name = "Rapport")]
         [MaxLength(10)]
-        public string Rapport { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string Rapport { get; set; } = null!;
         [Display(Name = "Radnummer")]
         public double Radnummer { get; set; }
         [Display(Name = "Konto från")]
 #nullable enable
         [MaxLength(10)]
-        public string? KontoFrom { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string? KontoFrom { get; set; }
         [Display(Name = "Konto till")]
         [MaxLength(10)]
-        public string? KontoTom { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string? KontoTom { get; set; }
         [Display(Name = "Rad från/till")]
         [MaxLength(255)]
-        public string? RadFromTom { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? RadFromTom { get; set; }
         [Display(Name = "Radbenämning")]
         [MaxLength(255)]
-        public string? Radbenamning { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Radbenamning { get; set; }
 
 #nullable restore
         [Display(Name = "Addera ingående balans?")]

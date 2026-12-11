@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
 
 namespace EfLibrary.EFModels
@@ -9,10 +9,10 @@ namespace EfLibrary.EFModels
         [Key]
         [StringLength(4, MinimumLength = 4)]
         [Display(Name = "Kod")]
-        public string Kod { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(4)")] public string Kod { get; set; } = null!;
 
         [Display(Name = "Benämning")]
         [MaxLength(450)]
-        public string Benamning { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(450)")] public string Benamning { get; set; } = null!;
     }
 }

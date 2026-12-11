@@ -16,7 +16,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Debet kr")]
 
         [MaxLength(10)]
-        public string Konto { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string Konto { get; set; }
         [Display(Name = "Kostnadsbärare")]
 
 #nullable enable
@@ -24,7 +24,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Konto")]
        
         [MaxLength(15)]
-        public string? Kostnadsbarare { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")] public string? Kostnadsbarare { get; set; }
         [Display(Name = "Kredit kr")]
         public decimal? KreditKr { get; set; }
 #nullable restore

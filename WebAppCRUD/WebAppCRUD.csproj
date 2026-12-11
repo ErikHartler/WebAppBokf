@@ -49,6 +49,25 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="..\SSISImport\CreateStagingTables.dtsx"
+             Link="SSISImport\CreateStagingTables.dtsx"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\SSISImport\TruncateStagingTables.dtsx"
+             Link="SSISImport\TruncateStagingTables.dtsx"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\SSISImport\FromAccess2026.dtsx"
+             Link="SSISImport\FromAccess2026.dtsx"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\SSISImport\MergeImportedReferenceData.dtsx"
+             Link="SSISImport\MergeImportedReferenceData.dtsx"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="10.0.15" />
     <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.6.0">
       <PrivateAssets>all</PrivateAssets>

@@ -8,13 +8,13 @@ namespace EfLibrary.EFModels
     {
         [Display(Name = "Produkt/tjänst")]
         [MaxLength(50)]
-        public string ProduktTjanst { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string ProduktTjanst { get; set; } = null!;
         [Display(Name = "Beskrivning")]
         [MaxLength(50)]
-        public string Beskrivning { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string Beskrivning { get; set; }
         [Display(Name = "Enhet")]
         [MaxLength(15)]
-        public string Enhet { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")] public string Enhet { get; set; } = null!;
         [Display(Name = "Enhetspris")]
         public decimal Enhetspris { get; set; }
 

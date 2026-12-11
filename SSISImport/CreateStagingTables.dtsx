@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MSI"
+  DTS:CreatorName="MSI\erik_"
+  DTS:Description="Creates the BokforingStaging tables required by the Access import."
+  DTS:DTSID="{A73D6ADD-C37F-4FD1-8578-B0B626E954AB}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1053"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="CreateStagingTables"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{D3935A98-98BA-41C8-9A91-13C4A753CBED}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+<DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[DestinationConnectionOLEDB]" DTS:CreationName="OLEDB" DTS:DTSID="{C4358473-4C0E-4040-89DA-899DF3678B5E}" DTS:ObjectName="DestinationConnectionOLEDB" xmlns:DTS="www.microsoft.com/SqlServer/Dts"><DTS:ObjectData><DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=MSI;Initial Catalog=BokforingStaging;Provider=SQLOLEDB;Integrated Security=SSPI;Auto Translate=false;" /></DTS:ObjectData></DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+<DTS:Executable DTS:refId="Package\Preparation SQL Task 1" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{A5373468-9235-4490-8D46-1E3031878476}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:FailPackageOnFailure="True" DTS:LocaleID="-1" DTS:ObjectName="Preparation SQL Task 1" DTS:ThreadHint="0" xmlns:DTS="www.microsoft.com/SqlServer/Dts"><DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}" SQLTask:SqlStatementSource="CREATE TABLE [dbo].[Betalning] (&#xA;[Transdatum] datetime,&#xA;[Betalsatt] nvarchar(10),&#xA;[Gironr] int,&#xA;[Inbetalning] money,&#xA;[Utbetalning] money,&#xA;[Kundnr] int,&#xA;[Kundfakturanr] int,&#xA;[Leverantorsnr] int,&#xA;[Levfakturanr] int,&#xA;[Registreringsdatum] datetime,&#xA;[RegistreradAv] nvarchar(10)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Betalsatt] (&#xA;[Betalsatt] nvarchar(10),&#xA;[Beskrivning] nvarchar(50)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Bokföringsar] (&#xA;[Bokforingsar] nvarchar(4),&#xA;[Start] datetime,&#xA;[Slut] datetime,&#xA;[OmStangt] bit NOT NULL&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Enhet] (&#xA;[Enhet] nvarchar(15),&#xA;[Beskrivning] nvarchar(50)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Faktura] (&#xA;[Fakturanummer] int,&#xA;[Fakturadatum] datetime,&#xA;[Forfallodatum] datetime,&#xA;[Utskriftsdatum] datetime,&#xA;[Kundnummer] int,&#xA;[Kundnamn] nvarchar(50),&#xA;[Box] nvarchar(50),&#xA;[Postnummer] nvarchar(20),&#xA;[Ort] nvarchar(50),&#xA;[Belopp Exkl moms] money,&#xA;[Moms Kr] money,&#xA;[Belopp Inkl Moms Kr] money,&#xA;[Betalt Kr] money,&#xA;[Betaldatum] datetime,&#xA;[VarReferens] nvarchar(255),&#xA;[ErRefForN] nvarchar(255),&#xA;[Kommentar] nvarchar(255),&#xA;[ErRefEfterN] nvarchar(255),&#xA;[Villkor] nvarchar(255),&#xA;[Momssats] float,&#xA;[VerNr] float,&#xA;[Paminnelse1] nvarchar(255),&#xA;[Paminnelse2] nvarchar(255),&#xA;[Inkasso] nvarchar(255),&#xA;[UtestaendeFordr] money,&#xA;[COAdress] nvarchar(255),&#xA;[Land] nvarchar(255),&#xA;[Godkann] bit NOT NULL,&#xA;[Projekt] nvarchar(5)&#xA;)&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" /></DTS:ObjectData></DTS:Executable>
+<DTS:Executable DTS:refId="Package\Preparation SQL Task 2" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{95043759-3176-4491-9BE1-B13B6752C215}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:FailPackageOnFailure="True" DTS:LocaleID="-1" DTS:ObjectName="Preparation SQL Task 2" DTS:ThreadHint="0" xmlns:DTS="www.microsoft.com/SqlServer/Dts"><DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}" SQLTask:SqlStatementSource="CREATE TABLE [dbo].[Fakturarad] (&#xA;[Fakturanummer] int,&#xA;[Radnummer] int,&#xA;[Produkt/Tjanst] nvarchar(50),&#xA;[Enhetspris] money,&#xA;[Enhet] nvarchar(15),&#xA;[Summa Kr] money,&#xA;[Antal] float&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Installningar] (&#xA;[Bokforingsar from] datetime,&#xA;[Bokforingsar tom] datetime,&#xA;[Bolagsnamn] nvarchar(50),&#xA;[Organisationsnr] nvarchar(50),&#xA;[KontoIngMoms] nvarchar(10),&#xA;[KontoUtgMoms] nvarchar(10),&#xA;[KontoMomsAvstamning] nvarchar(10),&#xA;[KontoIntakterFrom] nvarchar(10),&#xA;[KontoIntakterTom] nvarchar(10),&#xA;[KontoIntakterKund] nvarchar(10),&#xA;[KontoFordranFrom] nvarchar(10),&#xA;[KontoFordranTom] nvarchar(10),&#xA;[KontoFordranKund] nvarchar(10)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Kontaktperson_Kund] (&#xA;[Kundnummer] int,&#xA;[Radnummer] int,&#xA;[Fornamn] nvarchar(30),&#xA;[Efternamn] nvarchar(30),&#xA;[TelefonDirekt] nvarchar(255),&#xA;[TelefonHem] nvarchar(255),&#xA;[TelefonMobil] nvarchar(255)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Kontaktperson_Leverantor] (&#xA;[Leverantorsnummer] int,&#xA;[Radnummer] int,&#xA;[Fornamn] nvarchar(30),&#xA;[Efternamn] nvarchar(30),&#xA;[TelefonDirekt] nvarchar(255),&#xA;[TelefonHem] nvarchar(255),&#xA;[TelefonMobil] nvarchar(255)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Konto] (&#xA;[Konto] nvarchar(10),&#xA;[arsredovisningsrad] nvarchar(255),&#xA;[Benamning] nvarchar(255),&#xA;[IB Debet Kr] money,&#xA;[IB Kredit Kr] money,&#xA;[OmDebet] bit NOT NULL,&#xA;[Skattekonto] nvarchar(255)&#xA;)&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" /></DTS:ObjectData></DTS:Executable>
+<DTS:Executable DTS:refId="Package\Preparation SQL Task 3" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{CDD7A4E1-6DE3-445C-99E0-080BE3EC3110}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:FailPackageOnFailure="True" DTS:LocaleID="-1" DTS:ObjectName="Preparation SQL Task 3" DTS:ThreadHint="0" xmlns:DTS="www.microsoft.com/SqlServer/Dts"><DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}" SQLTask:SqlStatementSource="CREATE TABLE [dbo].[Kostnadsbarare] (&#xA;[Kostnadsbarare] nvarchar(15),&#xA;[Beskrivning] nvarchar(50)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Kund] (&#xA;[Kundnummer] int,&#xA;[Kundnamn] nvarchar(50),&#xA;[Box] nvarchar(50),&#xA;[Postnummer] nvarchar(20),&#xA;[Ort] nvarchar(50),&#xA;[Kont Pers Fornamn] nvarchar(30),&#xA;[Kont PersEfternamn] nvarchar(30),&#xA;[Forfallodagar] int,&#xA;[Telefon] nvarchar(255),&#xA;[Telefax] nvarchar(255),&#xA;[Kommentar] nvarchar(255),&#xA;[Villkor] nvarchar(255),&#xA;[IBKredit] money&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Landskod] (&#xA;[Landskod] nvarchar(5),&#xA;[Land] nvarchar(50)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Leverantor] (&#xA;[Leverantorsnummer] int,&#xA;[Namn] nvarchar(40),&#xA;[Adress] nvarchar(40),&#xA;[Postnummer] nvarchar(10),&#xA;[Ort] nvarchar(40),&#xA;[Land] nvarchar(5),&#xA;[Telefonnummer] nvarchar(20),&#xA;[Telefax] nvarchar(20)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[LevFaktura] (&#xA;[LevFakturanummer] int,&#xA;[Fakturadatum] datetime,&#xA;[Forfallodatum] datetime,&#xA;[Utskriftsdatum] datetime,&#xA;[Leverantörsnummer] int,&#xA;[Belopp Exkl moms] money,&#xA;[Moms Kr] money,&#xA;[Belopp Inkl Moms Kr] money,&#xA;[Betalt Kr] money,&#xA;[Betaldatum] datetime,&#xA;[VarReferens] nvarchar(255),&#xA;[ErRefForN] nvarchar(255),&#xA;[Kommentar] nvarchar(255),&#xA;[ErRefEfterN] nvarchar(255),&#xA;[Villkor] nvarchar(255),&#xA;[Momssats] float,&#xA;[VerNr] float,&#xA;[Godkann] bit NOT NULL&#xA;)&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" /></DTS:ObjectData></DTS:Executable>
+<DTS:Executable DTS:refId="Package\Preparation SQL Task 4" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{3A953F36-D175-468A-A6AE-4BD9A779A030}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:FailPackageOnFailure="True" DTS:LocaleID="-1" DTS:ObjectName="Preparation SQL Task 4" DTS:ThreadHint="0" xmlns:DTS="www.microsoft.com/SqlServer/Dts"><DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}" SQLTask:SqlStatementSource="CREATE TABLE [dbo].[LevFakturaRad] (&#xA;[LevFakturanummer] int,&#xA;[Radnummer] int,&#xA;[Produkt/Tjanst] nvarchar(50),&#xA;[Enhetspris] money,&#xA;[Enhet] nvarchar(15),&#xA;[Summa Kr] money,&#xA;[Antal] int&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[MallTransaktioner] (&#xA;[Kortkod] nvarchar(15),&#xA;[Radnr] int,&#xA;[DebetProc] money,&#xA;[KreditProc] money,&#xA;[Konto] nvarchar(10),&#xA;[Kostnadsbarare] nvarchar(15)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[MallVerifikat] (&#xA;[Kortkod] nvarchar(15),&#xA;[Konto100Proc] nvarchar(10),&#xA;[OmDebet100Proc] bit NOT NULL,&#xA;[Anvands] nvarchar(255),&#xA;[Frekvens] nvarchar(255),&#xA;[Belopp100Proc] money,&#xA;[OmKundnrSpec] bit NOT NULL&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Meny] (&#xA;[Meny] nvarchar(15),&#xA;[Beskrivning] nvarchar(50),&#xA;[presentationsordning] int&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Menyval] (&#xA;[Menyvalsnr] int,&#xA;[Menyval] nvarchar(20),&#xA;[Meny] nvarchar(20),&#xA;[Beskrivning] nvarchar(100),&#xA;[form] nvarchar(50),&#xA;[report] nvarchar(50),&#xA;[query] nvarchar(50),&#xA;[ShellFunction] nvarchar(50)&#xA;)&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" /></DTS:ObjectData></DTS:Executable>
+<DTS:Executable DTS:refId="Package\Preparation SQL Task 5" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{49801853-750A-4926-ABF4-DDF185F4B755}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:FailPackageOnFailure="True" DTS:LocaleID="-1" DTS:ObjectName="Preparation SQL Task 5" DTS:ThreadHint="0" xmlns:DTS="www.microsoft.com/SqlServer/Dts"><DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}" SQLTask:SqlStatementSource="CREATE TABLE [dbo].[Menyval_Pers_funkt] (&#xA;[Personalfunktion] nvarchar(20),&#xA;[Menyvalsnummer] int&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Menyval_Person] (&#xA;[Anvandare] nvarchar(10),&#xA;[Menyvalsnummer] int,&#xA;[AnvandAntal] int,&#xA;[AnvandSenast] datetime,&#xA;[MakeCmd] bit NOT NULL&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Momsperioder] (&#xA;[MomsperiodStart] datetime,&#xA;[MomsperiodSlut] datetime,&#xA;[SenasteInbetDatum] datetime,&#xA;[Verifikationsnr] int&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Personal] (&#xA;[Signatur] nvarchar(10),&#xA;[Fornamn] nvarchar(50),&#xA;[Efternamn] nvarchar(50),&#xA;[Telefonnummer] nvarchar(20),&#xA;[Mobiltelefon] nvarchar(20),&#xA;[Personalfunktion] nvarchar(20),&#xA;[IntroViaknappar] bit NOT NULL&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Personalfunktion] (&#xA;[Personalfunktion] nvarchar(20),&#xA;[Beskrivning] nvarchar(50)&#xA;)&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" /></DTS:ObjectData></DTS:Executable>
+<DTS:Executable DTS:refId="Package\Preparation SQL Task 6" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{CA40AFAE-21CB-456A-ADF9-54005CEA8A61}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:FailPackageOnFailure="True" DTS:LocaleID="-1" DTS:ObjectName="Preparation SQL Task 6" DTS:ThreadHint="0" xmlns:DTS="www.microsoft.com/SqlServer/Dts"><DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}" SQLTask:SqlStatementSource="CREATE TABLE [dbo].[Produkt] (&#xA;[Produkt/Tjanst] nvarchar(50),&#xA;[Beskrivning] nvarchar(50),&#xA;[Enhet] nvarchar(15),&#xA;[Enhetspris] money&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Projekt] (&#xA;[Kundnr] int,&#xA;[StartFrom] datetime,&#xA;[Kod] nvarchar(5),&#xA;[Projektnr] int,&#xA;[Beskrivning] nvarchar(50),&#xA;[Projektledare] nvarchar(10),&#xA;[TillOchMed] datetime,&#xA;[Timpris] money,&#xA;[VarReferens] nvarchar(10),&#xA;[ErReferens] int&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[ProjektAktivitet] (&#xA;[Projektnummer] int,&#xA;[Aktivitetsnummer] int,&#xA;[Leverantorsnummer] int,&#xA;[StartFrom] datetime,&#xA;[TillOchMed] datetime&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Rapport] (&#xA;[Rapport] nvarchar(15),&#xA;[Benamning] nvarchar(255),&#xA;[OmTeckenvandning] bit NOT NULL,&#xA;[OmKol2IB] bit NOT NULL,&#xA;[Kommentar] nvarchar(255)&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[RapportRad] (&#xA;[Rapport] nvarchar(15),&#xA;[Radnr] float,&#xA;[KontoFrom] nvarchar(10),&#xA;[KontoTom] nvarchar(10),&#xA;[RadFromTom] nvarchar(255),&#xA;[Radbenamning] nvarchar(255),&#xA;[OmAdderaIB] bit NOT NULL&#xA;)&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" /></DTS:ObjectData></DTS:Executable>
+<DTS:Executable DTS:refId="Package\Preparation SQL Task 7" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{38E49995-1EE8-4578-B029-8340C7F31766}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:FailPackageOnFailure="True" DTS:LocaleID="-1" DTS:ObjectName="Preparation SQL Task 7" DTS:ThreadHint="0" xmlns:DTS="www.microsoft.com/SqlServer/Dts"><DTS:Variables /><DTS:ObjectData><SQLTask:SqlTaskData SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}" SQLTask:SqlStatementSource="CREATE TABLE [dbo].[Transaktion] (&#xA;[Verifikation] int,&#xA;[Radnummer] int,&#xA;[DebetKr] money,&#xA;[Konto] nvarchar(10),&#xA;[Kostnadsbarare] nvarchar(15),&#xA;[KreditKr] money&#xA;)&#xA;GO&#xA;CREATE TABLE [dbo].[Verifikation] (&#xA;[Verifikation] int,&#xA;[Beskrivning] nvarchar(200),&#xA;[Transaktionsdatum] datetime,&#xA;[DebetKr] money,&#xA;[KreditKr] money,&#xA;[Bokforingsdatum] datetime,&#xA;[Kundnummer] float,&#xA;[Fakturanr] float&#xA;)&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" /></DTS:ObjectData></DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{B0ADF2AF-E9BD-44A8-A7B1-CB02B6D062B7}]"
+      DTS:CreationName=""
+      DTS:DTSID="{B0ADF2AF-E9BD-44A8-A7B1-CB02B6D062B7}"
+      DTS:From="Package\Preparation SQL Task 1"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{B0ADF2AF-E9BD-44A8-A7B1-CB02B6D062B7}"
+      DTS:To="Package\Preparation SQL Task 2" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{1D4D1985-1099-4495-B7A2-117DDD8B4D0C}]"
+      DTS:CreationName=""
+      DTS:DTSID="{1D4D1985-1099-4495-B7A2-117DDD8B4D0C}"
+      DTS:From="Package\Preparation SQL Task 2"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{1D4D1985-1099-4495-B7A2-117DDD8B4D0C}"
+      DTS:To="Package\Preparation SQL Task 3" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{BAC36C1C-3062-41F3-836B-C37A75BEEA58}]"
+      DTS:CreationName=""
+      DTS:DTSID="{BAC36C1C-3062-41F3-836B-C37A75BEEA58}"
+      DTS:From="Package\Preparation SQL Task 3"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{BAC36C1C-3062-41F3-836B-C37A75BEEA58}"
+      DTS:To="Package\Preparation SQL Task 4" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{6EABFF02-EC67-4354-840D-E502E0699CAC}]"
+      DTS:CreationName=""
+      DTS:DTSID="{6EABFF02-EC67-4354-840D-E502E0699CAC}"
+      DTS:From="Package\Preparation SQL Task 4"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{6EABFF02-EC67-4354-840D-E502E0699CAC}"
+      DTS:To="Package\Preparation SQL Task 5" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{9B8CB7AF-492C-4D35-8482-BE9F5001EB3D}]"
+      DTS:CreationName=""
+      DTS:DTSID="{9B8CB7AF-492C-4D35-8482-BE9F5001EB3D}"
+      DTS:From="Package\Preparation SQL Task 5"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{9B8CB7AF-492C-4D35-8482-BE9F5001EB3D}"
+      DTS:To="Package\Preparation SQL Task 6" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{6B5AE84F-1274-43AF-8AD6-D1E8FBB2E303}]"
+      DTS:CreationName=""
+      DTS:DTSID="{6B5AE84F-1274-43AF-8AD6-D1E8FBB2E303}"
+      DTS:From="Package\Preparation SQL Task 6"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{6B5AE84F-1274-43AF-8AD6-D1E8FBB2E303}"
+      DTS:To="Package\Preparation SQL Task 7" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

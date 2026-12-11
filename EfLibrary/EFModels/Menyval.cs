@@ -18,27 +18,27 @@ namespace EfLibrary.EFModels
         public int Menyvalsnr { get; set; }
         [Display(Name = "Menyval")]
         [MaxLength(20)]
-        public string Kod { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(20)")] public string Kod { get; set; }
         [Display(Name = "Meny")]
         [MaxLength(15)]
-        public string Meny { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")] public string Meny { get; set; }
 
 #nullable enable
         [Display(Name = "Beskrivning")]
         [MaxLength(100)]
-        public string? Beskrivning { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(100)")] public string? Beskrivning { get; set; }
         [Display(Name = "Formulär")]
         [MaxLength(50)]
-        public string? Form { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string? Form { get; set; }
         [Display(Name = "Rapport")]
         [MaxLength(50)]
-        public string? Report { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string? Report { get; set; }
         [Display(Name = "Fråga")]
         [MaxLength(50)]
-        public string? Query { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string? Query { get; set; }
         [Display(Name = "Shell-funktion")]
         [MaxLength(50)]
-        public string? ShellFunction { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string? ShellFunction { get; set; }
 
         public virtual Meny? MenyNavigation { get; set; }
 #nullable restore

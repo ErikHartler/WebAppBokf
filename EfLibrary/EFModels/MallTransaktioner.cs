@@ -11,7 +11,7 @@ namespace EfLibrary.EFModels
         public int Id { get; set; }
         [Display(Name = "Kortkod")]
         [MaxLength(15)]
-        public string Kortkod { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")] public string Kortkod { get; set; } = null!;
         [Display(Name = "Radnummer")]
         public int? Radnummer { get; set; }
         [Display(Name = "Debet procent")]
@@ -20,11 +20,11 @@ namespace EfLibrary.EFModels
         public decimal? KreditProc { get; set; }
         [Display(Name = "Konto")]
         [MaxLength(10)]
-        public string Konto { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string Konto { get; set; }
         [Display(Name = "Kostnadsbärare")]
 #nullable enable
         [MaxLength(15)]
-        public string? Kostnadsbarare { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")] public string? Kostnadsbarare { get; set; }
 #nullable restore
         public virtual Konto KontoNavigation { get; set; }
         public virtual MallVerifikat KortkodNavigation { get; set; } = null!;

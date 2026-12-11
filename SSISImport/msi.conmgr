@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="msi"
+  DTS:DTSID="{3F0042B2-8E86-44D8-B9B2-1449F1E785CC}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=msi;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-SSISImport-{3F0042B2-8E86-44D8-B9B2-1449F1E785CC}msi;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

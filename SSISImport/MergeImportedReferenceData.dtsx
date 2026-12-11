@@ -1,0 +1,834 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/10/2026 5:14:30 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MSI"
+  DTS:CreatorName="MSI\erik_"
+  DTS:Description="Updates and inserts imported data for all BokforingStaging tables into Bokforing."
+  DTS:DTSID="{7193894B-110B-4A82-A45A-1BE84F68AA4B}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1053"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="MergeImportedReferenceData"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{98E68A01-81F2-40F0-964A-1F150EF8C496}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+      DTS:ObjectName="DestinationConnectionOLEDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=MSI;Initial Catalog=BokforingStaging;Provider=SQLOLEDB;Integrated Security=SSPI;Auto Translate=false;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Merge Betalsatt"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{D12B9784-FD0D-40ED-90B8-001B248BF8E4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Betalsatt"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Betalsatt] AS target USING [BokforingStaging].[dbo].[Betalsatt] AS source ON target.[Betalsatt]=source.[Betalsatt] WHEN MATCHED THEN UPDATE SET [Beskrivning]=source.[Beskrivning] WHEN NOT MATCHED BY TARGET THEN INSERT ([Betalsatt],[Beskrivning]) VALUES (source.[Betalsatt],source.[Beskrivning]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Bokf_ringsar"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{81EE2C5C-D648-4F06-AF69-EBB3D15361BA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Bokf_ringsar"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Bokföringsar] AS target USING [BokforingStaging].[dbo].[Bokföringsar] AS source ON target.[Bokforingsar]=source.[Bokforingsar] WHEN MATCHED THEN UPDATE SET [Start]=source.[Start],[Slut]=source.[Slut],[OmStangt]=source.[OmStangt] WHEN NOT MATCHED BY TARGET THEN INSERT ([Bokforingsar],[Start],[Slut],[OmStangt]) VALUES (source.[Bokforingsar],source.[Start],source.[Slut],source.[OmStangt]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Enhet"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{AC6A63F3-8604-4F81-8E1F-9C14FD0F49AD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Enhet"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Enhet] AS target USING [BokforingStaging].[dbo].[Enhet] AS source ON target.[Enhet]=source.[Enhet] WHEN MATCHED THEN UPDATE SET [Beskrivning]=source.[Beskrivning] WHEN NOT MATCHED BY TARGET THEN INSERT ([Enhet],[Beskrivning]) VALUES (source.[Enhet],source.[Beskrivning]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Landskod"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{E2279948-0E06-4DDC-A481-1857037B704F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Landskod"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Landskod] AS target USING [BokforingStaging].[dbo].[Landskod] AS source ON target.[Landskod]=source.[Landskod] WHEN MATCHED THEN UPDATE SET [Land]=source.[Land] WHEN NOT MATCHED BY TARGET THEN INSERT ([Landskod],[Land]) VALUES (source.[Landskod],source.[Land]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Personalfunktion"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{FD38E1B4-81E5-4EBD-B920-F1BCA4E22D73}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Personalfunktion"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Personalfunktion] AS target USING [BokforingStaging].[dbo].[Personalfunktion] AS source ON target.[Personalfunktion]=source.[Personalfunktion] WHEN MATCHED THEN UPDATE SET [Beskrivning]=source.[Beskrivning] WHEN NOT MATCHED BY TARGET THEN INSERT ([Personalfunktion],[Beskrivning]) VALUES (source.[Personalfunktion],source.[Beskrivning]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Konto"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{5B1D2133-1A00-4CB9-AEF2-B95B9EC314EA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Konto"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Konto] AS target USING [BokforingStaging].[dbo].[Konto] AS source ON target.[Konto]=source.[Konto] WHEN MATCHED THEN UPDATE SET [arsredovisningsrad]=source.[arsredovisningsrad],[Benamning]=source.[Benamning],[IB Debet Kr]=source.[IB Debet Kr],[IB Kredit Kr]=source.[IB Kredit Kr],[OmDebet]=source.[OmDebet],[Skattekonto]=source.[Skattekonto] WHEN NOT MATCHED BY TARGET THEN INSERT ([Konto],[arsredovisningsrad],[Benamning],[IB Debet Kr],[IB Kredit Kr],[OmDebet],[Skattekonto]) VALUES (source.[Konto],source.[arsredovisningsrad],source.[Benamning],source.[IB Debet Kr],source.[IB Kredit Kr],source.[OmDebet],source.[Skattekonto]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Kostnadsbarare"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{4FF84F90-7113-416C-90A0-3135F4C06FAA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Kostnadsbarare"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Kostnadsbarare] AS target USING [BokforingStaging].[dbo].[Kostnadsbarare] AS source ON target.[Kostnadsbarare]=source.[Kostnadsbarare] WHEN MATCHED THEN UPDATE SET [Beskrivning]=source.[Beskrivning] WHEN NOT MATCHED BY TARGET THEN INSERT ([Kostnadsbarare],[Beskrivning]) VALUES (source.[Kostnadsbarare],source.[Beskrivning]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Meny"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{2A9716F6-C751-4866-A317-63793C8DF009}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Meny"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Meny] AS target USING [BokforingStaging].[dbo].[Meny] AS source ON target.[Meny]=source.[Meny] WHEN MATCHED THEN UPDATE SET [Beskrivning]=source.[Beskrivning],[presentationsordning]=source.[presentationsordning] WHEN NOT MATCHED BY TARGET THEN INSERT ([Meny],[Beskrivning],[presentationsordning]) VALUES (source.[Meny],source.[Beskrivning],source.[presentationsordning]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Rapport"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{7D56BC94-1249-4C6E-916E-B8AFFE9A2838}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Rapport"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Rapport] AS target USING [BokforingStaging].[dbo].[Rapport] AS source ON target.[Rapport]=source.[Rapport] WHEN MATCHED THEN UPDATE SET [Benamning]=source.[Benamning],[OmTeckenvandning]=source.[OmTeckenvandning],[OmKol2IB]=source.[OmKol2IB],[Kommentar]=source.[Kommentar] WHEN NOT MATCHED BY TARGET THEN INSERT ([Rapport],[Benamning],[OmTeckenvandning],[OmKol2IB],[Kommentar]) VALUES (source.[Rapport],source.[Benamning],source.[OmTeckenvandning],source.[OmKol2IB],source.[Kommentar]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Kund"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{AC4628A4-488A-41E3-B306-9FA7A3CEB247}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Kund"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Kund] AS target USING [BokforingStaging].[dbo].[Kund] AS source ON target.[Kundnummer]=source.[Kundnummer] WHEN MATCHED THEN UPDATE SET [Kundnamn]=source.[Kundnamn],[Box]=source.[Box],[Postnummer]=source.[Postnummer],[Ort]=source.[Ort],[Kont Pers Fornamn]=source.[Kont Pers Fornamn],[Kont PersEfternamn]=source.[Kont PersEfternamn],[Forfallodagar]=source.[Forfallodagar],[Telefon]=source.[Telefon],[Telefax]=source.[Telefax],[Kommentar]=source.[Kommentar],[Villkor]=source.[Villkor],[IBKredit]=source.[IBKredit] WHEN NOT MATCHED BY TARGET THEN INSERT ([Kundnummer],[Kundnamn],[Box],[Postnummer],[Ort],[Kont Pers Fornamn],[Kont PersEfternamn],[Forfallodagar],[Telefon],[Telefax],[Kommentar],[Villkor],[IBKredit]) VALUES (source.[Kundnummer],source.[Kundnamn],source.[Box],source.[Postnummer],source.[Ort],source.[Kont Pers Fornamn],source.[Kont PersEfternamn],source.[Forfallodagar],source.[Telefon],source.[Telefax],source.[Kommentar],source.[Villkor],source.[IBKredit]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Leverantor"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{D44CB168-5FD5-4068-A2C2-5966955A8BDB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Leverantor"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Leverantor] AS target USING [BokforingStaging].[dbo].[Leverantor] AS source ON target.[Leverantorsnummer]=source.[Leverantorsnummer] WHEN MATCHED THEN UPDATE SET [Namn]=source.[Namn],[Adress]=source.[Adress],[Postnummer]=source.[Postnummer],[Ort]=source.[Ort],[Land]=source.[Land],[Telefonnummer]=source.[Telefonnummer],[Telefax]=source.[Telefax] WHEN NOT MATCHED BY TARGET THEN INSERT ([Leverantorsnummer],[Namn],[Adress],[Postnummer],[Ort],[Land],[Telefonnummer],[Telefax]) VALUES (source.[Leverantorsnummer],source.[Namn],source.[Adress],source.[Postnummer],source.[Ort],source.[Land],source.[Telefonnummer],source.[Telefax]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Personal"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{AAF79CD0-B10D-449D-A397-D66EB4A68001}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Personal"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Personal] AS target USING [BokforingStaging].[dbo].[Personal] AS source ON target.[Signatur]=source.[Signatur] WHEN MATCHED THEN UPDATE SET [Fornamn]=source.[Fornamn],[Efternamn]=source.[Efternamn],[Telefonnummer]=source.[Telefonnummer],[Mobiltelefon]=source.[Mobiltelefon],[Personalfunktion]=source.[Personalfunktion],[IntroViaknappar]=source.[IntroViaknappar] WHEN NOT MATCHED BY TARGET THEN INSERT ([Signatur],[Fornamn],[Efternamn],[Telefonnummer],[Mobiltelefon],[Personalfunktion],[IntroViaknappar]) VALUES (source.[Signatur],source.[Fornamn],source.[Efternamn],source.[Telefonnummer],source.[Mobiltelefon],source.[Personalfunktion],source.[IntroViaknappar]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Produkt"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{B89783AF-DC4A-4FE4-9DB9-E99375E84BEF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Produkt"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Produkt] AS target USING [BokforingStaging].[dbo].[Produkt] AS source ON target.[Produkt/Tjanst]=source.[Produkt/Tjanst] WHEN MATCHED THEN UPDATE SET [Beskrivning]=source.[Beskrivning],[Enhet]=source.[Enhet],[Enhetspris]=source.[Enhetspris] WHEN NOT MATCHED BY TARGET THEN INSERT ([Produkt/Tjanst],[Beskrivning],[Enhet],[Enhetspris]) VALUES (source.[Produkt/Tjanst],source.[Beskrivning],source.[Enhet],source.[Enhetspris]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Projekt"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{49EB9ECD-9D36-4988-BADC-7AD9031D84B7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Projekt"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Projekt] AS target USING [BokforingStaging].[dbo].[Projekt] AS source ON target.[Projektnr]=source.[Projektnr] WHEN MATCHED THEN UPDATE SET [Kundnr]=source.[Kundnr],[StartFrom]=source.[StartFrom],[Kod]=source.[Kod],[Beskrivning]=source.[Beskrivning],[Projektledare]=source.[Projektledare],[TillOchMed]=source.[TillOchMed],[Timpris]=source.[Timpris],[VarReferens]=source.[VarReferens],[ErReferens]=source.[ErReferens] WHEN NOT MATCHED BY TARGET THEN INSERT ([Kundnr],[StartFrom],[Kod],[Projektnr],[Beskrivning],[Projektledare],[TillOchMed],[Timpris],[VarReferens],[ErReferens]) VALUES (source.[Kundnr],source.[StartFrom],source.[Kod],source.[Projektnr],source.[Beskrivning],source.[Projektledare],source.[TillOchMed],source.[Timpris],source.[VarReferens],source.[ErReferens]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Menyval"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{A9D59C81-37C9-4A25-B33F-F4A83E6BA677}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Menyval"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Menyval] AS target USING [BokforingStaging].[dbo].[Menyval] AS source ON target.[Menyvalsnr]=source.[Menyvalsnr] WHEN MATCHED THEN UPDATE SET [Menyval]=source.[Menyval],[Meny]=source.[Meny],[Beskrivning]=source.[Beskrivning],[form]=source.[form],[report]=source.[report],[query]=source.[query],[ShellFunction]=source.[ShellFunction] WHEN NOT MATCHED BY TARGET THEN INSERT ([Menyvalsnr],[Menyval],[Meny],[Beskrivning],[form],[report],[query],[ShellFunction]) VALUES (source.[Menyvalsnr],source.[Menyval],source.[Meny],source.[Beskrivning],source.[form],source.[report],source.[query],source.[ShellFunction]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Menyval_Pers_funkt"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{C95DF14B-220D-40C5-9A8C-9964350A27B5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Menyval_Pers_funkt"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Menyval_Pers_funkt] AS target USING [BokforingStaging].[dbo].[Menyval_Pers_funkt] AS source ON target.[Personalfunktion]=source.[Personalfunktion] AND target.[Menyvalsnummer]=source.[Menyvalsnummer] WHEN MATCHED THEN UPDATE SET [Personalfunktion]=source.[Personalfunktion] WHEN NOT MATCHED BY TARGET THEN INSERT ([Personalfunktion],[Menyvalsnummer]) VALUES (source.[Personalfunktion],source.[Menyvalsnummer]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Menyval_Person"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{DBFA4C4C-E26B-431D-8859-8F0733D35B8A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Menyval_Person"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Menyval_Person] AS target USING [BokforingStaging].[dbo].[Menyval_Person] AS source ON target.[Anvandare]=source.[Anvandare] AND target.[Menyvalsnummer]=source.[Menyvalsnummer] WHEN MATCHED THEN UPDATE SET [AnvandAntal]=source.[AnvandAntal],[AnvandSenast]=source.[AnvandSenast],[MakeCmd]=source.[MakeCmd] WHEN NOT MATCHED BY TARGET THEN INSERT ([Anvandare],[Menyvalsnummer],[AnvandAntal],[AnvandSenast],[MakeCmd]) VALUES (source.[Anvandare],source.[Menyvalsnummer],source.[AnvandAntal],source.[AnvandSenast],source.[MakeCmd]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge MallVerifikat"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{B354B3D9-96D1-4FBF-8EF3-669940621756}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge MallVerifikat"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[MallVerifikat] AS target USING [BokforingStaging].[dbo].[MallVerifikat] AS source ON target.[Kortkod]=source.[Kortkod] WHEN MATCHED THEN UPDATE SET [Konto100Proc]=source.[Konto100Proc],[OmDebet100Proc]=source.[OmDebet100Proc],[Anvands]=source.[Anvands],[Frekvens]=source.[Frekvens],[Belopp100Proc]=source.[Belopp100Proc],[OmKundnrSpec]=source.[OmKundnrSpec] WHEN NOT MATCHED BY TARGET THEN INSERT ([Kortkod],[Konto100Proc],[OmDebet100Proc],[Anvands],[Frekvens],[Belopp100Proc],[OmKundnrSpec]) VALUES (source.[Kortkod],source.[Konto100Proc],source.[OmDebet100Proc],source.[Anvands],source.[Frekvens],source.[Belopp100Proc],source.[OmKundnrSpec]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge MallTransaktioner"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{5C1D8864-3987-42A5-8B6F-D64BB05EC438}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge MallTransaktioner"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[MallTransaktioner] AS target USING 
+[BokforingStaging].[dbo].[MallTransaktioner] AS source ON target.[Kortkod]=source.[Kortkod] AND target.[Radnummer]=source.[Radnr] WHEN MATCHED THEN UPDATE SET [DebetProc]=source.[DebetProc],[KreditProc]=source.[KreditProc],[Konto]=source.[Konto],[Kostnadsbarare]=source.[Kostnadsbarare] WHEN NOT MATCHED BY TARGET THEN INSERT ([Kortkod],[Radnummer],[DebetProc],[KreditProc],[Konto],[Kostnadsbarare]) 
+VALUES (source.[Kortkod],source.[Radnr],source.[DebetProc],source.[KreditProc],source.[Konto],source.[Kostnadsbarare]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Installningar"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{8AAAF165-FA34-4CED-B48A-EB9F8D97161E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Installningar"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="UPDATE target SET [Bokforingsar from]=source.[Bokforingsar from],[Bokforingsar tom]=source.[Bokforingsar tom],[Bolagsnamn]=source.[Bolagsnamn],[Organisationsnr]=source.[Organisationsnr],[KontoIngMoms]=source.[KontoIngMoms],[KontoUtgMoms]=source.[KontoUtgMoms],[KontoMomsAvstamning]=source.[KontoMomsAvstamning],[KontoIntakterFrom]=source.[KontoIntakterFrom],[KontoIntakterTom]=source.[KontoIntakterTom],[KontoIntakterKund]=source.[KontoIntakterKund],[KontoFordranFrom]=source.[KontoFordranFrom],[KontoFordranTom]=source.[KontoFordranTom],[KontoFordranKund]=source.[KontoFordranKund] FROM [Bokforing].[dbo].[Installningar] AS target CROSS JOIN [BokforingStaging].[dbo].[Installningar] AS source WHERE target.[Id]=(SELECT MIN([Id]) FROM [Bokforing].[dbo].[Installningar]); INSERT INTO [Bokforing].[dbo].[Installningar] ([Bokforingsar from],[Bokforingsar tom],[Bolagsnamn],[Organisationsnr],[KontoIngMoms],[KontoUtgMoms],[KontoMomsAvstamning],[KontoIntakterFrom],[KontoIntakterTom],[KontoIntakterKund],[KontoFordranFrom],[KontoFordranTom],[KontoFordranKund]) SELECT [Bokforingsar from],[Bokforingsar tom],[Bolagsnamn],[Organisationsnr],[KontoIngMoms],[KontoUtgMoms],[KontoMomsAvstamning],[KontoIntakterFrom],[KontoIntakterTom],[KontoIntakterKund],[KontoFordranFrom],[KontoFordranTom],[KontoFordranKund] FROM [BokforingStaging].[dbo].[Installningar] WHERE NOT EXISTS (SELECT 1 FROM [Bokforing].[dbo].[Installningar]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Faktura"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{F0EC2FFA-8C1A-45F5-9AFF-23623B84E7A4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Faktura"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Faktura] AS target USING [BokforingStaging].[dbo].[Faktura] AS source ON target.[Fakturanummer]=source.[Fakturanummer] WHEN MATCHED THEN UPDATE SET [Fakturadatum]=source.[Fakturadatum],[Forfallodatum]=source.[Forfallodatum],[Utskriftsdatum]=source.[Utskriftsdatum],[Kundnummer]=source.[Kundnummer],[Kundnamn]=source.[Kundnamn],[Box]=source.[Box],[Postnummer]=source.[Postnummer],[Ort]=source.[Ort],[Belopp Exkl moms]=source.[Belopp Exkl moms],[Moms Kr]=source.[Moms Kr],[Belopp Inkl Moms Kr]=source.[Belopp Inkl Moms Kr],[Betalt Kr]=source.[Betalt Kr],[Betaldatum]=source.[Betaldatum],[VarReferens]=source.[VarReferens],[ErRefForN]=source.[ErRefForN],[Kommentar]=source.[Kommentar],[ErRefEfterN]=source.[ErRefEfterN],[Villkor]=source.[Villkor],[Momssats]=source.[Momssats],[VerNr]=source.[VerNr],[Paminnelse1]=source.[Paminnelse1],[Paminnelse2]=source.[Paminnelse2],[Inkasso]=source.[Inkasso],[UtestaendeFordr]=source.[UtestaendeFordr],[COAdress]=source.[COAdress],[Land]=source.[Land],[Godkann]=source.[Godkann],[Projekt]=source.[Projekt] WHEN NOT MATCHED BY TARGET THEN INSERT ([Fakturanummer],[Fakturadatum],[Forfallodatum],[Utskriftsdatum],[Kundnummer],[Kundnamn],[Box],[Postnummer],[Ort],[Belopp Exkl moms],[Moms Kr],[Belopp Inkl Moms Kr],[Betalt Kr],[Betaldatum],[VarReferens],[ErRefForN],[Kommentar],[ErRefEfterN],[Villkor],[Momssats],[VerNr],[Paminnelse1],[Paminnelse2],[Inkasso],[UtestaendeFordr],[COAdress],[Land],[Godkann],[Projekt]) VALUES (source.[Fakturanummer],source.[Fakturadatum],source.[Forfallodatum],source.[Utskriftsdatum],source.[Kundnummer],source.[Kundnamn],source.[Box],source.[Postnummer],source.[Ort],source.[Belopp Exkl moms],source.[Moms Kr],source.[Belopp Inkl Moms Kr],source.[Betalt Kr],source.[Betaldatum],source.[VarReferens],source.[ErRefForN],source.[Kommentar],source.[ErRefEfterN],source.[Villkor],source.[Momssats],source.[VerNr],source.[Paminnelse1],source.[Paminnelse2],source.[Inkasso],source.[UtestaendeFordr],source.[COAdress],source.[Land],source.[Godkann],source.[Projekt]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Fakturarad"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{20DBF8DA-A530-4E1B-9847-5E562C2C3A8C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Fakturarad"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Fakturarad] AS target USING [BokforingStaging].[dbo].[Fakturarad] AS source ON target.[Fakturanummer]=source.[Fakturanummer] AND target.[Radnummer]=source.[Radnummer] WHEN MATCHED THEN UPDATE SET [Produkt/Tjanst]=source.[Produkt/Tjanst],[Enhetspris]=source.[Enhetspris],[Enhet]=source.[Enhet],[Summa Kr]=source.[Summa Kr],[Antal]=source.[Antal] WHEN NOT MATCHED BY TARGET THEN INSERT ([Fakturanummer],[Radnummer],[Produkt/Tjanst],[Enhetspris],[Enhet],[Summa Kr],[Antal]) VALUES (source.[Fakturanummer],source.[Radnummer],source.[Produkt/Tjanst],source.[Enhetspris],source.[Enhet],source.[Summa Kr],source.[Antal]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge LevFaktura"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{7ADB7F65-CB0B-403F-B15C-836CCD88396A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge LevFaktura"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[LevFaktura] AS target USING [BokforingStaging].[dbo].[LevFaktura] AS source ON target.[LevFakturanummer]=source.[LevFakturanummer] WHEN MATCHED THEN UPDATE SET [Fakturadatum]=source.[Fakturadatum],[Forfallodatum]=source.[Forfallodatum],[Utskriftsdatum]=source.[Utskriftsdatum],[Leverantörsnummer]=source.[Leverantörsnummer],[Belopp Exkl moms]=source.[Belopp Exkl moms],[Moms Kr]=source.[Moms Kr],[Belopp Inkl Moms Kr]=source.[Belopp Inkl Moms Kr],[Betalt Kr]=source.[Betalt Kr],[Betaldatum]=source.[Betaldatum],[VarReferens]=source.[VarReferens],[ErRefForN]=source.[ErRefForN],[Kommentar]=source.[Kommentar],[ErRefEfterN]=source.[ErRefEfterN],[Villkor]=source.[Villkor],[Momssats]=source.[Momssats],[VerNr]=source.[VerNr],[Godkann]=source.[Godkann] WHEN NOT MATCHED BY TARGET THEN INSERT ([LevFakturanummer],[Fakturadatum],[Forfallodatum],[Utskriftsdatum],[Leverantörsnummer],[Belopp Exkl moms],[Moms Kr],[Belopp Inkl Moms Kr],[Betalt Kr],[Betaldatum],[VarReferens],[ErRefForN],[Kommentar],[ErRefEfterN],[Villkor],[Momssats],[VerNr],[Godkann]) VALUES (source.[LevFakturanummer],source.[Fakturadatum],source.[Forfallodatum],source.[Utskriftsdatum],source.[Leverantörsnummer],source.[Belopp Exkl moms],source.[Moms Kr],source.[Belopp Inkl Moms Kr],source.[Betalt Kr],source.[Betaldatum],source.[VarReferens],source.[ErRefForN],source.[Kommentar],source.[ErRefEfterN],source.[Villkor],source.[Momssats],source.[VerNr],source.[Godkann]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge LevFakturaRad"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{D1A80814-3F72-4F57-B746-035E12A9FB7F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge LevFakturaRad"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[LevFakturaRad] AS target USING [BokforingStaging].[dbo].[LevFakturaRad] AS source ON target.[LevFakturanummer]=source.[LevFakturanummer] AND target.[Radnummer]=source.[Radnummer] WHEN MATCHED THEN UPDATE SET [Produkt/Tjanst]=source.[Produkt/Tjanst],[Enhetspris]=source.[Enhetspris],[Enhet]=source.[Enhet],[Summa Kr]=source.[Summa Kr],[Antal]=source.[Antal] WHEN NOT MATCHED BY TARGET THEN INSERT ([LevFakturanummer],[Radnummer],[Produkt/Tjanst],[Enhetspris],[Enhet],[Summa Kr],[Antal]) VALUES (source.[LevFakturanummer],source.[Radnummer],source.[Produkt/Tjanst],source.[Enhetspris],source.[Enhet],source.[Summa Kr],source.[Antal]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Verifikation"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{6BD917C0-A032-49D1-AF35-C233321CF628}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Verifikation"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Verifikation] AS target USING [BokforingStaging].[dbo].[Verifikation] AS source ON target.[Verifikation]=source.[Verifikation] WHEN MATCHED THEN UPDATE SET [Beskrivning]=source.[Beskrivning],[Transaktionsdatum]=source.[Transaktionsdatum],[DebetKr]=source.[DebetKr],[KreditKr]=source.[KreditKr],[Bokforingsdatum]=source.[Bokforingsdatum],[Kundnummer]=source.[Kundnummer],[Fakturanr]=source.[Fakturanr] WHEN NOT MATCHED BY TARGET THEN INSERT ([Verifikation],[Beskrivning],[Transaktionsdatum],[DebetKr],[KreditKr],[Bokforingsdatum],[Kundnummer],[Fakturanr]) VALUES (source.[Verifikation],source.[Beskrivning],source.[Transaktionsdatum],source.[DebetKr],source.[KreditKr],source.[Bokforingsdatum],source.[Kundnummer],source.[Fakturanr]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Momsperioder"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{24EF0382-95A5-437B-8068-D7C24B3E5BF5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Momsperioder"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Momsperioder] AS target USING [BokforingStaging].[dbo].[Momsperioder] AS source ON target.[MomsperiodStart]=source.[MomsperiodStart] WHEN MATCHED THEN UPDATE SET [MomsperiodSlut]=source.[MomsperiodSlut],[SenasteInbetDatum]=source.[SenasteInbetDatum],[Verifikationsnr]=NULL WHEN NOT MATCHED BY TARGET THEN INSERT ([MomsperiodStart],[MomsperiodSlut],[SenasteInbetDatum],[Verifikationsnr]) VALUES (source.[MomsperiodStart],source.[MomsperiodSlut],source.[SenasteInbetDatum],NULL);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Transaktion"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{2B9598C6-B6A9-4EC5-82B9-07023A7A01D4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Transaktion"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Transaktion] AS target USING [BokforingStaging].[dbo].[Transaktion] AS source ON target.[Verifikation]=source.[Verifikation] AND target.[Radnummer]=source.[Radnummer] WHEN MATCHED THEN UPDATE SET [DebetKr]=source.[DebetKr],[Konto]=source.[Konto],[Kostnadsbarare]=source.[Kostnadsbarare],[KreditKr]=source.[KreditKr] WHEN NOT MATCHED BY TARGET THEN INSERT ([Verifikation],[Radnummer],[DebetKr],[Konto],[Kostnadsbarare],[KreditKr]) VALUES (source.[Verifikation],source.[Radnummer],source.[DebetKr],source.[Konto],source.[Kostnadsbarare],source.[KreditKr]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge RapportRad"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{78B91899-CAB1-4A0F-BC17-37BE93C7C513}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge RapportRad"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="
+MERGE [Bokforing].[dbo].[RapportRad] AS target 
+USING [BokforingStaging].[dbo].[RapportRad] AS source 
+ON target.[Rapport]=source.[Rapport] AND target.[Radnummer]=source.[Radnr] WHEN MATCHED THEN UPDATE SET [KontoFrom]=source.[KontoFrom],[KontoTom]=source.[KontoTom],[RadFromTom]=source.[RadFromTom],[Radbenamning]=source.[Radbenamning],[OmAdderaIB]=source.[OmAdderaIB] WHEN NOT MATCHED BY TARGET THEN INSERT ([Rapport],[Radnummer],[KontoFrom],[KontoTom],[RadFromTom],[Radbenamning],[OmAdderaIB]) VALUES (source.[Rapport],source.[Radnr],source.[KontoFrom],source.[KontoTom],source.[RadFromTom],source.[Radbenamning],source.[OmAdderaIB]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge ProjektAktivitet"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{E647CA83-EAD5-4631-88CD-BFD96D50E8B6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge ProjektAktivitet"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[ProjektAktivitet] AS target USING [BokforingStaging].[dbo].[ProjektAktivitet] AS source ON target.[Projektnummer]=source.[Projektnummer] AND target.[Aktivitetsnummer]=source.[Aktivitetsnummer] WHEN MATCHED THEN UPDATE SET [Leverantorsnummer]=source.[Leverantorsnummer],[StartFrom]=source.[StartFrom],[TillOchMed]=source.[TillOchMed] WHEN NOT MATCHED BY TARGET THEN INSERT ([Projektnummer],[Aktivitetsnummer],[Leverantorsnummer],[StartFrom],[TillOchMed]) VALUES (source.[Projektnummer],source.[Aktivitetsnummer],source.[Leverantorsnummer],source.[StartFrom],source.[TillOchMed]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Kontaktperson_Kund"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{985EA753-C3AC-4BCE-909E-02833E3C1040}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Kontaktperson_Kund"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Kontaktperson_Kund] AS target USING [BokforingStaging].[dbo].[Kontaktperson_Kund] AS source ON target.[Kundnummer]=source.[Kundnummer] AND target.[Radnummer]=source.[Radnummer] WHEN MATCHED THEN UPDATE SET [Fornamn]=source.[Fornamn],[Efternamn]=source.[Efternamn],[TelefonDirekt]=source.[TelefonDirekt],[TelefonHem]=source.[TelefonHem],[TelefonMobil]=source.[TelefonMobil] WHEN NOT MATCHED BY TARGET THEN INSERT ([Kundnummer],[Radnummer],[Fornamn],[Efternamn],[TelefonDirekt],[TelefonHem],[TelefonMobil]) VALUES (source.[Kundnummer],source.[Radnummer],source.[Fornamn],source.[Efternamn],source.[TelefonDirekt],source.[TelefonHem],source.[TelefonMobil]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Kontaktperson_Leverantor"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{704B9774-0BEA-4D6D-9E68-A6FA522957CF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Kontaktperson_Leverantor"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Kontaktperson_Leverantor] AS target USING [BokforingStaging].[dbo].[Kontaktperson_Leverantor] AS source ON target.[Leverantorsnummer]=source.[Leverantorsnummer] AND target.[Radnummer]=source.[Radnummer] WHEN MATCHED THEN UPDATE SET [Fornamn]=source.[Fornamn],[Efternamn]=source.[Efternamn],[TelefonDirekt]=source.[TelefonDirekt],[TelefonHem]=source.[TelefonHem],[TelefonMobil]=source.[TelefonMobil] WHEN NOT MATCHED BY TARGET THEN INSERT ([Leverantorsnummer],[Radnummer],[Fornamn],[Efternamn],[TelefonDirekt],[TelefonHem],[TelefonMobil]) VALUES (source.[Leverantorsnummer],source.[Radnummer],source.[Fornamn],source.[Efternamn],source.[TelefonDirekt],source.[TelefonHem],source.[TelefonMobil]);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Betalning"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{AB862D8A-4D3B-4D70-972D-5D6183AC02D7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Betalning"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
+          SQLTask:SqlStatementSource="INSERT INTO [Bokforing].[dbo].[Betalning] ([Transdatum],[Betalsatt],[Gironr],[Inbetalning],[Utbetalning],[Kundnr],[Kundfakturanr],[Leverantorsnr],[Levfakturanr],[Registreringsdatum],[RegistreradAv]) SELECT DISTINCT source.[Transdatum],source.[Betalsatt],source.[Gironr],source.[Inbetalning],source.[Utbetalning],source.[Kundnr],source.[Kundfakturanr],source.[Leverantorsnr],source.[Levfakturanr],source.[Registreringsdatum],source.[RegistreradAv] FROM [BokforingStaging].[dbo].[Betalning] AS source WHERE NOT EXISTS (SELECT source.[Transdatum],source.[Betalsatt],source.[Gironr],source.[Inbetalning],source.[Utbetalning],source.[Kundnr],source.[Kundfakturanr],source.[Leverantorsnr],source.[Levfakturanr],source.[Registreringsdatum],source.[RegistreradAv] EXCEPT SELECT target.[Transdatum],target.[Betalsatt],target.[Gironr],target.[Inbetalning],target.[Utbetalning],target.[Kundnr],target.[Kundfakturanr],target.[Leverantorsnr],target.[Levfakturanr],target.[Registreringsdatum],target.[RegistreradAv] FROM [Bokforing].[dbo].[Betalning] AS target);"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{1B494ED2-811A-45D6-A6AE-A9171619FDEE}]"
+      DTS:CreationName=""
+      DTS:DTSID="{1B494ED2-811A-45D6-A6AE-A9171619FDEE}"
+      DTS:From="Package\Merge Betalsatt"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{1B494ED2-811A-45D6-A6AE-A9171619FDEE}"
+      DTS:To="Package\Merge Bokf_ringsar" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{7F4FB94B-8DF0-4D56-8661-59426392446E}]"
+      DTS:CreationName=""
+      DTS:DTSID="{7F4FB94B-8DF0-4D56-8661-59426392446E}"
+      DTS:From="Package\Merge Bokf_ringsar"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{7F4FB94B-8DF0-4D56-8661-59426392446E}"
+      DTS:To="Package\Merge Enhet" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{2A5748A4-D829-47DB-AD3B-820DBC72BC94}]"
+      DTS:CreationName=""
+      DTS:DTSID="{2A5748A4-D829-47DB-AD3B-820DBC72BC94}"
+      DTS:From="Package\Merge Enhet"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{2A5748A4-D829-47DB-AD3B-820DBC72BC94}"
+      DTS:To="Package\Merge Landskod" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{A31EDC0B-56F4-438D-8243-D9AE947C8F86}]"
+      DTS:CreationName=""
+      DTS:DTSID="{A31EDC0B-56F4-438D-8243-D9AE947C8F86}"
+      DTS:From="Package\Merge Landskod"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{A31EDC0B-56F4-438D-8243-D9AE947C8F86}"
+      DTS:To="Package\Merge Personalfunktion" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{B907587B-8602-444A-A20E-4D65DCA06B7D}]"
+      DTS:CreationName=""
+      DTS:DTSID="{B907587B-8602-444A-A20E-4D65DCA06B7D}"
+      DTS:From="Package\Merge Personalfunktion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{B907587B-8602-444A-A20E-4D65DCA06B7D}"
+      DTS:To="Package\Merge Konto" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{37DDF115-FE97-415F-A4DE-A8E9C1E5D647}]"
+      DTS:CreationName=""
+      DTS:DTSID="{37DDF115-FE97-415F-A4DE-A8E9C1E5D647}"
+      DTS:From="Package\Merge Konto"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{37DDF115-FE97-415F-A4DE-A8E9C1E5D647}"
+      DTS:To="Package\Merge Kostnadsbarare" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{AB545F96-16ED-417F-9B9D-5DFBDE0DCF13}]"
+      DTS:CreationName=""
+      DTS:DTSID="{AB545F96-16ED-417F-9B9D-5DFBDE0DCF13}"
+      DTS:From="Package\Merge Kostnadsbarare"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{AB545F96-16ED-417F-9B9D-5DFBDE0DCF13}"
+      DTS:To="Package\Merge Meny" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{37C3CFC1-8956-44C4-A804-2A9A81FC5F5D}]"
+      DTS:CreationName=""
+      DTS:DTSID="{37C3CFC1-8956-44C4-A804-2A9A81FC5F5D}"
+      DTS:From="Package\Merge Meny"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{37C3CFC1-8956-44C4-A804-2A9A81FC5F5D}"
+      DTS:To="Package\Merge Rapport" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{9C45CD38-938C-4C32-81FF-E009F8ED1FFB}]"
+      DTS:CreationName=""
+      DTS:DTSID="{9C45CD38-938C-4C32-81FF-E009F8ED1FFB}"
+      DTS:From="Package\Merge Rapport"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{9C45CD38-938C-4C32-81FF-E009F8ED1FFB}"
+      DTS:To="Package\Merge Kund" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{FEF1299F-D2AD-4E84-B123-3DCDC81835B8}]"
+      DTS:CreationName=""
+      DTS:DTSID="{FEF1299F-D2AD-4E84-B123-3DCDC81835B8}"
+      DTS:From="Package\Merge Kund"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{FEF1299F-D2AD-4E84-B123-3DCDC81835B8}"
+      DTS:To="Package\Merge Leverantor" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{769D5077-AFB6-4FC5-9854-FED374304AA2}]"
+      DTS:CreationName=""
+      DTS:DTSID="{769D5077-AFB6-4FC5-9854-FED374304AA2}"
+      DTS:From="Package\Merge Leverantor"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{769D5077-AFB6-4FC5-9854-FED374304AA2}"
+      DTS:To="Package\Merge Personal" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{825EC5EC-7D37-4919-8DC8-9C192A25F12A}]"
+      DTS:CreationName=""
+      DTS:DTSID="{825EC5EC-7D37-4919-8DC8-9C192A25F12A}"
+      DTS:From="Package\Merge Personal"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{825EC5EC-7D37-4919-8DC8-9C192A25F12A}"
+      DTS:To="Package\Merge Produkt" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{452C6CBC-118D-4F5F-B90F-2A2E64727D22}]"
+      DTS:CreationName=""
+      DTS:DTSID="{452C6CBC-118D-4F5F-B90F-2A2E64727D22}"
+      DTS:From="Package\Merge Produkt"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{452C6CBC-118D-4F5F-B90F-2A2E64727D22}"
+      DTS:To="Package\Merge Projekt" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{150032C0-A30C-4235-9B32-B701259D1925}]"
+      DTS:CreationName=""
+      DTS:DTSID="{150032C0-A30C-4235-9B32-B701259D1925}"
+      DTS:From="Package\Merge Projekt"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{150032C0-A30C-4235-9B32-B701259D1925}"
+      DTS:To="Package\Merge Menyval" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{414DDF3C-22AB-4062-ADD1-7FC5D63C3597}]"
+      DTS:CreationName=""
+      DTS:DTSID="{414DDF3C-22AB-4062-ADD1-7FC5D63C3597}"
+      DTS:From="Package\Merge Menyval"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{414DDF3C-22AB-4062-ADD1-7FC5D63C3597}"
+      DTS:To="Package\Merge Menyval_Pers_funkt" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{674379C7-DCF8-48EE-A90A-0F8F7F4D0177}]"
+      DTS:CreationName=""
+      DTS:DTSID="{674379C7-DCF8-48EE-A90A-0F8F7F4D0177}"
+      DTS:From="Package\Merge Menyval_Pers_funkt"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{674379C7-DCF8-48EE-A90A-0F8F7F4D0177}"
+      DTS:To="Package\Merge Menyval_Person" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{8DE95380-6ECC-4ADB-B440-F1B08C79F6EB}]"
+      DTS:CreationName=""
+      DTS:DTSID="{8DE95380-6ECC-4ADB-B440-F1B08C79F6EB}"
+      DTS:From="Package\Merge Menyval_Person"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{8DE95380-6ECC-4ADB-B440-F1B08C79F6EB}"
+      DTS:To="Package\Merge MallVerifikat" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{BD4FFDF1-E93D-4ECB-8470-22194CD8428F}]"
+      DTS:CreationName=""
+      DTS:DTSID="{BD4FFDF1-E93D-4ECB-8470-22194CD8428F}"
+      DTS:From="Package\Merge MallVerifikat"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{BD4FFDF1-E93D-4ECB-8470-22194CD8428F}"
+      DTS:To="Package\Merge MallTransaktioner" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{DEAC6333-33BB-417B-A230-B873F046DFCC}]"
+      DTS:CreationName=""
+      DTS:DTSID="{DEAC6333-33BB-417B-A230-B873F046DFCC}"
+      DTS:From="Package\Merge MallTransaktioner"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{DEAC6333-33BB-417B-A230-B873F046DFCC}"
+      DTS:To="Package\Merge Installningar" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{733E1E4B-38FE-4E57-9A9E-666D1B637086}]"
+      DTS:CreationName=""
+      DTS:DTSID="{733E1E4B-38FE-4E57-9A9E-666D1B637086}"
+      DTS:From="Package\Merge Installningar"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{733E1E4B-38FE-4E57-9A9E-666D1B637086}"
+      DTS:To="Package\Merge Faktura" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{69593D8A-42DD-4381-882D-8D3520D8AD07}]"
+      DTS:CreationName=""
+      DTS:DTSID="{69593D8A-42DD-4381-882D-8D3520D8AD07}"
+      DTS:From="Package\Merge Faktura"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{69593D8A-42DD-4381-882D-8D3520D8AD07}"
+      DTS:To="Package\Merge Fakturarad" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{49458DA0-350D-45B7-BD6D-1A85D044FDC1}]"
+      DTS:CreationName=""
+      DTS:DTSID="{49458DA0-350D-45B7-BD6D-1A85D044FDC1}"
+      DTS:From="Package\Merge Fakturarad"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{49458DA0-350D-45B7-BD6D-1A85D044FDC1}"
+      DTS:To="Package\Merge LevFaktura" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{C64658B8-B493-4B59-AF66-423F8771C089}]"
+      DTS:CreationName=""
+      DTS:DTSID="{C64658B8-B493-4B59-AF66-423F8771C089}"
+      DTS:From="Package\Merge LevFaktura"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{C64658B8-B493-4B59-AF66-423F8771C089}"
+      DTS:To="Package\Merge LevFakturaRad" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{05DE167A-9553-4DFF-A110-826E9269BA13}]"
+      DTS:CreationName=""
+      DTS:DTSID="{05DE167A-9553-4DFF-A110-826E9269BA13}"
+      DTS:From="Package\Merge LevFakturaRad"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{05DE167A-9553-4DFF-A110-826E9269BA13}"
+      DTS:To="Package\Merge Verifikation" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{F8FFE4F4-6A31-4381-82A9-B66B991DE9FD}]"
+      DTS:CreationName=""
+      DTS:DTSID="{F8FFE4F4-6A31-4381-82A9-B66B991DE9FD}"
+      DTS:From="Package\Merge Verifikation"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{F8FFE4F4-6A31-4381-82A9-B66B991DE9FD}"
+      DTS:To="Package\Merge Momsperioder" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{DD9570A5-4900-475F-AFAB-06F56B874953}]"
+      DTS:CreationName=""
+      DTS:DTSID="{DD9570A5-4900-475F-AFAB-06F56B874953}"
+      DTS:From="Package\Merge Momsperioder"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{DD9570A5-4900-475F-AFAB-06F56B874953}"
+      DTS:To="Package\Merge Transaktion" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{92B22E55-3547-43B6-8800-0D4899CDBEC0}]"
+      DTS:CreationName=""
+      DTS:DTSID="{92B22E55-3547-43B6-8800-0D4899CDBEC0}"
+      DTS:From="Package\Merge Transaktion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{92B22E55-3547-43B6-8800-0D4899CDBEC0}"
+      DTS:To="Package\Merge RapportRad" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{BAFCE34A-6189-4B81-81DB-B57400F144CD}]"
+      DTS:CreationName=""
+      DTS:DTSID="{BAFCE34A-6189-4B81-81DB-B57400F144CD}"
+      DTS:From="Package\Merge RapportRad"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{BAFCE34A-6189-4B81-81DB-B57400F144CD}"
+      DTS:To="Package\Merge ProjektAktivitet" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{31A16483-9CA2-4797-B66A-D5246DFE5145}]"
+      DTS:CreationName=""
+      DTS:DTSID="{31A16483-9CA2-4797-B66A-D5246DFE5145}"
+      DTS:From="Package\Merge ProjektAktivitet"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{31A16483-9CA2-4797-B66A-D5246DFE5145}"
+      DTS:To="Package\Merge Kontaktperson_Kund" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{628187C0-EA68-4F42-8C4B-899ECA3B31DB}]"
+      DTS:CreationName=""
+      DTS:DTSID="{628187C0-EA68-4F42-8C4B-899ECA3B31DB}"
+      DTS:From="Package\Merge Kontaktperson_Kund"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{628187C0-EA68-4F42-8C4B-899ECA3B31DB}"
+      DTS:To="Package\Merge Kontaktperson_Leverantor" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{8B4B88B9-742E-41B4-8663-0DA3896E7906}]"
+      DTS:CreationName=""
+      DTS:DTSID="{8B4B88B9-742E-41B4-8663-0DA3896E7906}"
+      DTS:From="Package\Merge Kontaktperson_Leverantor"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{8B4B88B9-742E-41B4-8663-0DA3896E7906}"
+      DTS:To="Package\Merge Betalning" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

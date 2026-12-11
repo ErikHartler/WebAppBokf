@@ -11,7 +11,7 @@ namespace EfLibrary.EFModels
         public int Id { get; set; }
         [Display(Name = "Personalfunktion")]
         [MaxLength(20)]
-        public string Personalfunktion { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(20)")] public string Personalfunktion { get; set; } = null!;
         [Display(Name = "Menyvalsnummer")]
         public int Menyvalsnummer { get; set; }
 

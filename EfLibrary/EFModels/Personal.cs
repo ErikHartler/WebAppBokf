@@ -15,28 +15,28 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Signatur")]
         [MaxLength(10)]
-        public string Signatur { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string Signatur { get; set; } = null!;
 
 
         [Display(Name = "Förnamn")]
         [MaxLength(50)]
-        public string Fornamn { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string Fornamn { get; set; }
         [Display(Name = "Efternamn")]
         [MaxLength(50)]
-        public string Efternamn { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string Efternamn { get; set; }
 
 #nullable enable
 
         [Display(Name = "Telefonnummer")]
 
         [MaxLength(20)]
-        public string? Telefonnummer { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(20)")] public string? Telefonnummer { get; set; }
         [Display(Name = "Mobiltelefon")]
         [MaxLength(20)]
-        public string? Mobiltelefon { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(20)")] public string? Mobiltelefon { get; set; }
         [Display(Name = "Personalfunktion")]
         [MaxLength(20)]
-        public string? Personalfunktion { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(20)")] public string? Personalfunktion { get; set; }
         [Display(Name = "Introduktion via knappar")]
         public bool IntroViaknappar { get; set; }
 

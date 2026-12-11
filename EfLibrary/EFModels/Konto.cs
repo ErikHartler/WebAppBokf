@@ -26,7 +26,7 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Kontonummer")]
         [MaxLength(10)]
-        public string Kontonummer { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string Kontonummer { get; set; } = null!;
 
         [Display(Name = "Debetkonto?")]
         public bool OmDebet { get; set; }
@@ -35,10 +35,10 @@ namespace EfLibrary.EFModels
 #nullable enable
         [Display(Name = "Årsredovisningsrad")]
         [MaxLength(255)]
-        public string? Arsredovisningsrad { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Arsredovisningsrad { get; set; }
         [Display(Name = "Benämning")]
         [MaxLength(255)]
-        public string? Benamning { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Benamning { get; set; }
         [Display(Name = "Ingående debet kr")]
         public decimal? IbDebetKr { get; set; }
         [Display(Name = "Ingående kredit kr")]
@@ -46,10 +46,10 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Skattekonto")]
         [MaxLength(255)]
-        public string? Skattekonto { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Skattekonto { get; set; }
         [Display(Name = "Skattekod")]
         [MaxLength(4)]
-        public string? Skattekod { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(4)")] public string? Skattekod { get; set; }
 
         public virtual Skattekod? SkattekodNavigation { get; set; }
 #nullable restore

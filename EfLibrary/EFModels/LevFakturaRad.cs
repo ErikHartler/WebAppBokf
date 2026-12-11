@@ -15,12 +15,12 @@ namespace EfLibrary.EFModels
         public int? Radnummer { get; set; }
         [Display(Name = "Produkt/tjänst")]
         [MaxLength(50)]
-        public string ProduktTjanst { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string ProduktTjanst { get; set; }
         [Display(Name = "Enhetspris")]
         public decimal Enhetspris { get; set; }
         [Display(Name = "Enhet")]
         [MaxLength(15)]
-        public string Enhet { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")] public string Enhet { get; set; }
         [Display(Name = "Summa kr")]
         public decimal SummaKr { get; set; }
         [Display(Name = "Antal")]

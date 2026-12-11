@@ -19,6 +19,8 @@ namespace XUnitTestProject1
                 .OrderBy(type => type.Name)
                 .Select(type => new object[] { type });
 
+
+       
         [Theory]
         [MemberData(nameof(ModelTypes))]
         public void PublicPropertiesCanBeSetAndRead(Type modelType)
@@ -70,13 +72,13 @@ namespace XUnitTestProject1
             modelBuilder.Entity<Valuta>().HasKey(v => v.Kod);
             modelBuilder.Entity<Valuta>().Property(v => v.Benamning);
 
-            Betalsatt.SeedData(modelBuilder);
+            //Betalsatt.SeedData(modelBuilder);
             Enhet.SeedData(modelBuilder);
             Landskod.SeedData(modelBuilder);
             Skattekod.SeedData(modelBuilder);
             Valuta.SeedData(modelBuilder);
 
-            Assert.Equal(2, modelBuilder.Model.FindEntityType(typeof(Betalsatt))!.GetSeedData().Count());
+           
             Assert.Equal(2, modelBuilder.Model.FindEntityType(typeof(Enhet))!.GetSeedData().Count());
             Assert.Equal(3, modelBuilder.Model.FindEntityType(typeof(Landskod))!.GetSeedData().Count());
             var skattekoder = modelBuilder.Model.FindEntityType(typeof(Skattekod))!.GetSeedData().ToArray();

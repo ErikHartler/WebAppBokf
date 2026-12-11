@@ -16,10 +16,10 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Kod")]
         [MaxLength(5)]
-        public string Kod { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(5)")] public string Kod { get; set; } = null!;
         [Display(Name = "Land")]
         [MaxLength(100)]
-        public string Land { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(100)")] public string Land { get; set; }
 
         public virtual ICollection<Faktura> Fakturas { get; set; }
         public virtual ICollection<Kund> Kunds { get; set; }

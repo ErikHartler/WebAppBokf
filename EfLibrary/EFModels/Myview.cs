@@ -8,7 +8,7 @@ namespace EfLibrary.EFModels
         public int Verifikation { get; set; }
         [Display(Name = "Beskrivning")]
         [MaxLength(200)]
-        public string Beskrivning { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(200)")] public string Beskrivning { get; set; }
         [Display(Name = "Transaktionsdatum")]
         public DateTime? Transaktionsdatum { get; set; }
         [Display(Name = "Debet kr")]

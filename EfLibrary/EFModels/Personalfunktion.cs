@@ -15,10 +15,10 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Funktion")]
         [MaxLength(20)]
-        public string Funktion { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(20)")] public string Funktion { get; set; } = null!;
         [Display(Name = "Beskrivning")]
         [MaxLength(50)]
-        public string Beskrivning { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string Beskrivning { get; set; }
 
         public virtual ICollection<MenyvalPersFunkt> MenyvalPersFunkts { get; set; }
         public virtual ICollection<Personal> Personals { get; set; }

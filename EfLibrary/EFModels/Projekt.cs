@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 namespace EfLibrary.EFModels
 {
-    [Index(nameof(Beskrivning), IsUnique = true)]
+    [Index(nameof(Beskrivning), IsUnique = false)]
     public partial class Projekt
     {
         public Projekt()
@@ -20,7 +20,7 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Vår referens")]
         [MaxLength(10)]
-        public string VarReferens { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string VarReferens { get; set; }
         [Display(Name = "Er referens")]
         public int? ErReferens { get; set; }
 
@@ -29,13 +29,13 @@ namespace EfLibrary.EFModels
         public DateTime? StartFrom { get; set; }
         [Display(Name = "Kod")]
         [MaxLength(5)]
-        public string? Kod { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(5)")] public string? Kod { get; set; }
         [Display(Name = "Beskrivning")]
         [MaxLength(50)]
-        public string? Beskrivning { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string? Beskrivning { get; set; }
         [Display(Name = "Projektledare")]
         [MaxLength(10)]
-        public string? Projektledare { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string? Projektledare { get; set; }
         [Display(Name = "Slutdatum")]
         public DateTime? TillOchMed { get; set; }
         [Display(Name = "Timpris")]

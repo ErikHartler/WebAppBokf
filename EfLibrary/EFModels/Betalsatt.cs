@@ -14,10 +14,10 @@ namespace EfLibrary.EFModels
         }
         [Display(Name = "Kod")]
         [MaxLength(10)]
-        public string Kod { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string Kod { get; set; } = null!;
         [Display(Name = "Beskrivning")]
         [MaxLength(50)]
-        public string Beskrivning { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string Beskrivning { get; set; }
 
         public virtual ICollection<Betalning> Betalnings { get; set; }
     }

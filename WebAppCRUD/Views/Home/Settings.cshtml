@@ -28,6 +28,15 @@
     <p>Välj en del av systemet:</p>
 </div>
 
+@if (TempData["SettingsProcessSuccess"] is string successMessage)
+{
+    <div class="alert alert-success" role="status">@successMessage</div>
+}
+@if (TempData["SettingsProcessError"] is string errorMessage)
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
     @foreach (var menu in menues)
     {
@@ -39,4 +48,13 @@
     }
     <a asp-action="Index">Tillbaka</a>
 </div>
+
+<hr />
+<h2>Databasimport</h2>
+<p>Importera data från Access till BokforingStaging med SSIS.</p>
+<form asp-controller="Home" asp-action="RunAccessImport" method="post"
+      onsubmit="return confirm('Starta importen från Access till BokforingStaging?');">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-warning">Importera från Access</button>
+</form>
 

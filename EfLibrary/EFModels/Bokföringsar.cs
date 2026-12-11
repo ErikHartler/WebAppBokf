@@ -9,7 +9,7 @@ namespace EfLibrary.EFModels
     {
         [Display(Name = "Bokföringsår")]
         [MaxLength(4)]
-        public string Bokforingsar { get; set; } = null!;
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(4)")] public string Bokforingsar { get; set; } = null!;
 
         [Display(Name = "Start")]
         public DateTime? Start { get; set; }
