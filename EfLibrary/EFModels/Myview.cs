@@ -12,8 +12,10 @@ namespace EfLibrary.EFModels
         [Display(Name = "Transaktionsdatum")]
         public DateTime? Transaktionsdatum { get; set; }
         [Display(Name = "Debet kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? DebetKr { get; set; }
         [Display(Name = "Kredit kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? KreditKr { get; set; }
         [Display(Name = "Bokföringsdatum")]
         public DateTime? Bokforingsdatum { get; set; }

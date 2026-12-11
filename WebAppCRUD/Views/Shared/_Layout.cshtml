@@ -1,11 +1,10 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Bokföringsapp</title>
+    <title class="text-center display-4">@ViewData["Title"] - Bokföringsapp</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" />
 </head>
@@ -20,9 +19,16 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
                     <ul class="navbar-nav flex-grow-1">
- @*                       @{
-                           
-                            using (var db = new BokforingContext(new DbContext))
+                  @*       @{
+                            string connString = new ConfigurationBuilder()
+                                .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+                                .AddEnvironmentVariables()
+                                .Build().GetConnectionString("Bokf");
+
+                            var options = new DbContextOptionsBuilder<BokforingContext>()
+                            .UseSqlServer(connString)
+                            .Options;
+                            using (var db = new BokforingContext(options))
                             {
                                 List<MenyvalModel> menues = db.
                                     Menyval
@@ -32,23 +38,22 @@
                                       {
                                           MenyBeskrivning = menyval.Meny ,
                                           Controller = menyval.Form,
-                                          AspAction = menyval.Menyval1,
+                                          AspAction = menyval.Meny,
                                           Beskrivning=menyval.Beskrivning,
 
                                       })
                                       .OrderBy(m => m.Beskrivning)
                                       .ToList();
 
-                                string beskrivning = "";
+                                
                                 foreach (var meny in menues.Where(mv=>!string.IsNullOrEmpty(mv.Beskrivning)))
                                 {
                                     <li class="nav-item dropdown">
-                                        @if (!meny.Beskrivning.Equals(beskrivning))
-                                        {
+                                        
                                             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 @meny.Beskrivning
                                             </a>
-                                        }
+                                        
                                         <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                             <a class="dropdown-item" asp-area="" asp-controller="@meny.Controller" asp-action="@meny.AspAction">@meny.Beskrivning</a>
                                         </div>
@@ -70,7 +75,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2021 - Bokföringsapp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - Bokföringsapp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

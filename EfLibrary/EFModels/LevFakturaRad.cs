@@ -17,11 +17,13 @@ namespace EfLibrary.EFModels
         [MaxLength(50)]
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(50)")] public string ProduktTjanst { get; set; }
         [Display(Name = "Enhetspris")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal Enhetspris { get; set; }
         [Display(Name = "Enhet")]
         [MaxLength(15)]
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")] public string Enhet { get; set; }
         [Display(Name = "Summa kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal SummaKr { get; set; }
         [Display(Name = "Antal")]
         public int Antal { get; set; }

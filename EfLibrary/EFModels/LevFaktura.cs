@@ -17,22 +17,32 @@ namespace EfLibrary.EFModels
         [Display(Name = "Leverantörsfakturanummer")]
         public int LevFakturanummer { get; set; }
         [Display(Name = "Fakturadatum")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? Fakturadatum { get; set; }
         [Display(Name = "Förfallodatum")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? Forfallodatum { get; set; }
         [Display(Name = "Utskriftsdatum")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? Utskriftsdatum { get; set; }
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
+
         [Display(Name = "Leverantörsnummer")]
         public int? Leverantörsnummer { get; set; }
         [Display(Name = "Belopp exkl. moms")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? BeloppExklMoms { get; set; }
         [Display(Name = "Moms kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? MomsKr { get; set; }
         [Display(Name = "Belopp inkl. moms kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? BeloppInklMomsKr { get; set; }
         [Display(Name = "Betalt kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? BetaltKr { get; set; }
         [Display(Name = "Betaldatum")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? Betaldatum { get; set; }
         [Display(Name = "Vår referens")]
 

@@ -39,6 +39,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Slutdatum")]
         public DateTime? TillOchMed { get; set; }
         [Display(Name = "Timpris")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? Timpris { get; set; }
 #nullable enable
         public virtual Kund KundnrNavigation { get; set; }

@@ -23,10 +23,16 @@ namespace EfLibrary.EFModels
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(5)")] public string? Landskod { get; set; }
 #nullable restore
         [Display(Name = "Bokföringsdatum")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
+
         public DateTime Bokforingsdatum { get; set; }
         [Display(Name = "Transaktionsdatum")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime Transaktionsdatum { get; set; }
+
         [Display(Name = "Valuteringsdatum")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
+
         public DateTime Valuteringsdatum { get; set; }
 #nullable enable
         [Display(Name = "Referens")]
@@ -42,6 +48,7 @@ namespace EfLibrary.EFModels
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(4)")] public string? ValutaKod { get; set; }
 #nullable restore
         [Display(Name = "Belopp")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal Belopp { get; set; }
         [Display(Name = "Tecken belopp")]
         [MaxLength(255)]
@@ -50,6 +57,7 @@ namespace EfLibrary.EFModels
         [MaxLength(255)]
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string UrsprungligValuta { get; set; }
         [Display(Name = "Ursprungligt belopp")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal UrsprungligtBelopp { get; set; }
         [Display(Name = "Mottagande kontonummer")]
         [MaxLength(255)]
@@ -73,6 +81,7 @@ namespace EfLibrary.EFModels
         [MaxLength(255)]
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string Handelsetext { get; set; }
         [Display(Name = "Saldo")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal Saldo { get; set; }
         [Display(Name = "Tecken saldo")]
         [MaxLength(255)]

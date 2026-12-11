@@ -12,8 +12,12 @@ namespace EfLibrary.EFModels
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(4)")] public string Bokforingsar { get; set; } = null!;
 
         [Display(Name = "Start")]
+
+        
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? Start { get; set; }
         [Display(Name = "Slut")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? Slut { get; set; }
         [Display(Name = "Stängt?")]
         public bool OmStangt { get; set; }

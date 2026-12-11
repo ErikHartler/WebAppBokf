@@ -16,6 +16,7 @@ namespace EfLibrary.EFModels
         [MaxLength(15)]
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")] public string Enhet { get; set; } = null!;
         [Display(Name = "Enhetspris")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]  
         public decimal Enhetspris { get; set; }
 
         public virtual Enhet EnhetNavigation { get; set; } = null!;

@@ -11,8 +11,10 @@ namespace EfLibrary.EFModels
 
 
         [Display(Name = "Bokföringår fr o m")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]  
         public DateTime? BokforingsarFrom { get; set; }
         [Display(Name = "Bokföringår t o m")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? BokforingsarTom { get; set; }
         [Display(Name = "Bolagsnamn")]
         [Required]

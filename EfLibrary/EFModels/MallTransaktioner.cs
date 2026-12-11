@@ -15,8 +15,10 @@ namespace EfLibrary.EFModels
         [Display(Name = "Radnummer")]
         public int? Radnummer { get; set; }
         [Display(Name = "Debet procent")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? DebetProc { get; set; }
         [Display(Name = "Kredit procent")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? KreditProc { get; set; }
         [Display(Name = "Konto")]
         [MaxLength(10)]

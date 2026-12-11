@@ -30,6 +30,7 @@ namespace EfLibrary.EFModels
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Frekvens { get; set; }
 #nullable restore
         [Display(Name = "Belopp 100 procent")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal Belopp100Proc { get; set; }
         [Display(Name = "Specificera kundnummer?")]
         public bool OmKundnrSpec { get; set; }

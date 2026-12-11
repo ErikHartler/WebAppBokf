@@ -7,6 +7,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Id")]
         public int Id { get; set; }
         [Display(Name = "Transdatum")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? Transdatum { get; set; }
         [Display(Name = "Betalsätt")]
         [MaxLength(10)]
@@ -15,8 +16,10 @@ namespace EfLibrary.EFModels
         [Display(Name = "Gironummer")]
         public int? Gironr { get; set; }
         [Display(Name = "Inbetalning")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? Inbetalning { get; set; }
         [Display(Name = "Utbetalning")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? Utbetalning { get; set; }
         [Display(Name = "Kundnummer")]
         public int Kundnr { get; set; }
@@ -27,6 +30,7 @@ namespace EfLibrary.EFModels
         [Display(Name = "Leverantörsfakturanummer")]
         public int? Levfakturanr { get; set; }
         [Display(Name = "Registreringsdatum")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? Registreringsdatum { get; set; }
         [Display(Name = "Registrerad av")]
         [MaxLength(10)]

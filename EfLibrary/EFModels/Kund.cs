@@ -53,6 +53,7 @@ namespace EfLibrary.EFModels
         [MaxLength(255)]
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Villkor { get; set; }
         [Display(Name = "Ingående kredit")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? Ibkredit { get; set; }
         [Display(Name = "Landskod")]
         [MaxLength(5)]

@@ -40,8 +40,10 @@ namespace EfLibrary.EFModels
         [MaxLength(255)]
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Benamning { get; set; }
         [Display(Name = "Ingående debet kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? IbDebetKr { get; set; }
         [Display(Name = "Ingående kredit kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? IbKreditKr { get; set; }
 
         [Display(Name = "Skattekonto")]

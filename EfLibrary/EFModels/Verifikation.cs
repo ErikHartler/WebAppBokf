@@ -26,11 +26,13 @@ namespace EfLibrary.EFModels
 
 #nullable enable
         [Display(Name = "Debet kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? DebetKr { get; set; }
         [Display(Name = "Kredit kr")]
-
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? KreditKr { get; set; }
         [Display(Name = "Bokföringsdatum")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? Bokforingsdatum { get; set; }
         [Display(Name = "Kundnummer")]
         public int? Kundnummer { get; set; }

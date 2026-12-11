@@ -10,9 +10,12 @@ namespace EfLibrary.EFModels
         [Display(Name = "Id")]
         public int Id { get; set; }
         [Display(Name = "Momsperiod start")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime? MomsperiodStart { get; set; }
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         [Display(Name = "Momsperiod slut")]
         public DateTime? MomsperiodSlut { get; set; }
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         [Display(Name = "Senaste inbetalningsdatum")]
         public DateTime? SenasteInbetDatum { get; set; }
         [Display(Name = "Verifikationsnummer")]

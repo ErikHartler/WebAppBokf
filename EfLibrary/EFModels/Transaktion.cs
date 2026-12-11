@@ -13,19 +13,24 @@ namespace EfLibrary.EFModels
         public int? Verifikation { get; set; }
         [Display(Name = "Radnummer")]
         public int Radnummer { get; set; }
-        [Display(Name = "Debet kr")]
 
         [MaxLength(10)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string Konto { get; set; }
-        [Display(Name = "Kostnadsbärare")]
-
-#nullable enable
-        public decimal? DebetKr { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")]
         [Display(Name = "Konto")]
-       
+        public string Konto { get; set; }
+#nullable enable
+
         [MaxLength(15)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")] public string? Kostnadsbarare { get; set; }
+        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")]
+        [Display(Name = "Kostnadsbärare")]
+        public string? Kostnadsbarare { get; set; }
+
+        [Display(Name = "Debet kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
+        public decimal? DebetKr { get; set; }
+       
         [Display(Name = "Kredit kr")]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? KreditKr { get; set; }
 #nullable restore
         public virtual Konto KontoNavigation { get; set; }

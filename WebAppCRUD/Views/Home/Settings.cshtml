@@ -37,7 +37,7 @@
     <div class="alert alert-danger" role="alert">@errorMessage</div>
 }
 
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+<div class="row row-cols-12 row-cols-sm-12 row-cols-md-12 text-center">
     @foreach (var menu in menues)
     {
         <div class="col mb-3">
@@ -49,21 +49,26 @@
     
 </div>
 
-<hr />
-<h2>Databasimport</h2>
-<p>Importera data från Access till BokforingStaging med SSIS.</p>
-<form asp-controller="Home" asp-action="RunAccessImport" method="post"
-      onsubmit="return confirm('Starta importen från Access till BokforingStaging?');">
-    @Html.AntiForgeryToken()
-    <div class="mb-3">
-        <label for="accessDatabasePath" class="form-label">Access-databasfil</label>
-        <input id="accessDatabasePath" name="accessDatabasePath" type="text" class="form-control"
-               value="@(ViewData["AccessDatabasePath"])" required />
-    </div>
-    <button type="submit" class="btn btn-warning">Importera från Access</button>
 
-</form>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+<div class="text-center">
+    <h2 class="display-4">Databasimport</h2>
+    <p>Importera data från Access via BokforingStaging med SSIS.</p>
+</div>
+
+ 
+<div class="text-center">
+    <form asp-controller="Home" asp-action="RunAccessImport" method="post"
+          onsubmit="return confirm('Starta importen från Access till BokforingStaging?');">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label for="accessDatabasePath" class="form-label">Access-databasfil</label>
+            <input id="accessDatabasePath" name="accessDatabasePath" type="text" class="form-control"
+                   value="@(ViewData["AccessDatabasePath"])" required />
+        </div>
+        <button type="submit" class="btn btn-warning">Importera från Access</button>
+    </form>
+</div>
+<div class="text-center">
     <a asp-action="Index">Tillbaka</a>
 </div>
 
