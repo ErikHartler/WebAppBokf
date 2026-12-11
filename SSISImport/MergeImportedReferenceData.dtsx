@@ -542,7 +542,13 @@ ON target.[Rapport]=source.[Rapport] AND target.[Radnummer]=source.[Radnr] WHEN 
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{C4358473-4C0E-4040-89DA-899DF3678B5E}"
-          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Kontaktperson_Kund] AS target USING [BokforingStaging].[dbo].[Kontaktperson_Kund] AS source ON target.[Kundnummer]=source.[Kundnummer] AND target.[Radnummer]=source.[Radnummer] WHEN MATCHED THEN UPDATE SET [Fornamn]=source.[Fornamn],[Efternamn]=source.[Efternamn],[TelefonDirekt]=source.[TelefonDirekt],[TelefonHem]=source.[TelefonHem],[TelefonMobil]=source.[TelefonMobil] WHEN NOT MATCHED BY TARGET THEN INSERT ([Kundnummer],[Radnummer],[Fornamn],[Efternamn],[TelefonDirekt],[TelefonHem],[TelefonMobil]) VALUES (source.[Kundnummer],source.[Radnummer],source.[Fornamn],source.[Efternamn],source.[TelefonDirekt],source.[TelefonHem],source.[TelefonMobil]);"
+          SQLTask:SqlStatementSource="MERGE [Bokforing].[dbo].[Kontaktperson_Kund] AS target 
+USING [BokforingStaging].[dbo].[Kontaktperson_Kund] AS source 
+ON target.[Kundnummer]=source.[Kundnummer] AND target.[Radnummer]=source.[Radnummer] 
+	WHEN MATCHED and source.Kundnummer>0 THEN 
+		UPDATE SET [Fornamn]=source.[Fornamn],[Efternamn]=source.[Efternamn],[TelefonDirekt]=source.[TelefonDirekt],[TelefonHem]=source.[TelefonHem],[TelefonMobil]=source.[TelefonMobil] 
+	WHEN NOT MATCHED BY TARGET and source.Kundnummer>0  THEN 
+		INSERT ([Kundnummer],[Radnummer],[Fornamn],[Efternamn],[TelefonDirekt],[TelefonHem],[TelefonMobil]) VALUES (source.[Kundnummer],source.[Radnummer],source.[Fornamn],source.[Efternamn],source.[TelefonDirekt],source.[TelefonHem],source.[TelefonMobil]);"
           xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>

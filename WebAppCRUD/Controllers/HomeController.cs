@@ -23,13 +23,23 @@ namespace WebAppCRUD.Controllers
         }
         public IActionResult Settings()
         {
+            ViewData["AccessDatabasePath"] = configuration["Ssis:AccessDatabasePath"] ?? string.Empty;
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> RunAccessImport()
+        public async Task<IActionResult> RunAccessImport(string? accessDatabasePath)
         {
+            if (string.IsNullOrWhiteSpace(accessDatabasePath)
+                || !Path.IsPathFullyQualified(accessDatabasePath)
+                || !System.IO.File.Exists(accessDatabasePath))
+            {
+                logger.LogWarning("Access import was requested with an invalid or missing database file.");
+                TempData["SettingsProcessError"] = "Ange en giltig fullständig sökväg till Access-databasfilen.";
+                return RedirectToAction(nameof(Settings));
+            }
+
             if (!await SsisExecutionLock.WaitAsync(0))
             {
                 TempData["SettingsProcessError"] = "Importen körs redan. Vänta tills den är klar.";
@@ -61,7 +71,9 @@ namespace WebAppCRUD.Controllers
                     (int ExitCode, string StandardOutput, string StandardError) result;
                     try
                     {
-                        result = await ExecuteSsisPackageAsync(packagePath);
+                        result = await ExecuteSsisPackageAsync(
+                            packagePath,
+                            packageName == "FromAccess2026.dtsx" ? accessDatabasePath : null);
                     }
                     catch (Win32Exception exception)
                     {
@@ -104,7 +116,9 @@ namespace WebAppCRUD.Controllers
             return RedirectToAction(nameof(Settings));
         }
 
-        private async Task<(int ExitCode, string StandardOutput, string StandardError)> ExecuteSsisPackageAsync(string packagePath)
+        private async Task<(int ExitCode, string StandardOutput, string StandardError)> ExecuteSsisPackageAsync(
+            string packagePath,
+            string? accessDatabasePath = null)
         {
             var processStartInfo = new ProcessStartInfo
             {
@@ -117,6 +131,11 @@ namespace WebAppCRUD.Controllers
             };
             processStartInfo.ArgumentList.Add("/F");
             processStartInfo.ArgumentList.Add(packagePath);
+            if (accessDatabasePath is not null)
+            {
+                processStartInfo.ArgumentList.Add("/SET");
+                processStartInfo.ArgumentList.Add($"\\Package.Variables[User::AccessDatabasePath].Value;{accessDatabasePath}");
+            }
 
             using var process = new Process { StartInfo = processStartInfo };
             if (!process.Start())

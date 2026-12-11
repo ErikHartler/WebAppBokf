@@ -1,4 +1,4 @@
-﻿<?xml version="1.0"?>
+<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/10/2026 3:57:48 PM"
@@ -34,6 +34,7 @@
       DTS:CreationName="OLEDB"
       DTS:DTSID="{AD5BDD9A-94FD-41F1-A419-D300C38DEE5F}"
       DTS:ObjectName="SourceConnectionOLEDB">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">"Data Source=" + @[User::AccessDatabasePath] + ";OLE DB SERVICES=0;Provider=Microsoft.ACE.OLEDB.12.0;Persist Security Info=False;"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
@@ -42,7 +43,12 @@
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
-  <DTS:Variables />
+  <DTS:Variables>
+  <DTS:Variable DTS:CreationName="" DTS:Description="Path to the Access database imported by this package." DTS:DTSID="{DF4E33CA-4B42-4B36-9856-1348DA23B436}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="AccessDatabasePath">
+    <DTS:VariableValue DTS:DataType="8">C:\erikAdm\bokföring\AB2025\AdminDBProd.mdb</DTS:VariableValue>
+  </DTS:Variable>
+
+  </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
       DTS:refId="Package\Data Flow Task 1"

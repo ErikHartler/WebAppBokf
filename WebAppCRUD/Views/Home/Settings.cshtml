@@ -46,7 +46,7 @@
             </a>
         </div>
     }
-    <a asp-action="Index">Tillbaka</a>
+    
 </div>
 
 <hr />
@@ -55,6 +55,15 @@
 <form asp-controller="Home" asp-action="RunAccessImport" method="post"
       onsubmit="return confirm('Starta importen från Access till BokforingStaging?');">
     @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label for="accessDatabasePath" class="form-label">Access-databasfil</label>
+        <input id="accessDatabasePath" name="accessDatabasePath" type="text" class="form-control"
+               value="@(ViewData["AccessDatabasePath"])" required />
+    </div>
     <button type="submit" class="btn btn-warning">Importera från Access</button>
+
 </form>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+    <a asp-action="Index">Tillbaka</a>
+</div>
 
