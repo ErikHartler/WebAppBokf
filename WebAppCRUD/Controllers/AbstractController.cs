@@ -80,17 +80,17 @@ namespace WebAppCRUD.Controllers
                 string selectedText = Convert.ToString(selectedValue, CultureInfo.InvariantCulture);
                 var options = new List<SelectListItem>();
 
-                if (isDetails)
-                {
-                    options.Add(new SelectListItem
-                    {
-                        Text = selectedText ?? "(ingen)",
-                        Value = selectedText ?? string.Empty,
-                        Selected = true
-                    });
-                }
-                else
-                {
+                //if (isDetails)
+                //{
+                //    options.Add(new SelectListItem
+                //    {
+                //        Text = selectedText ?? "(ingen)",
+                //        Value = selectedText ?? string.Empty,
+                //        Selected = true
+                //    });
+                //}
+                //else
+                //{
                     options.Add(new SelectListItem { Text = "-- Välj --", Value = string.Empty });
 
                     var setMethod = typeof(DbContext)
@@ -129,7 +129,7 @@ namespace WebAppCRUD.Controllers
                     }
 
                     options[0].Selected = selectedValue == null;
-                }
+                //}
 
                 viewResult.ViewData[foreignKeyProperty.Name] = options;
                 foreignKeyOptions[foreignKeyProperty.Name] = options;

@@ -212,8 +212,8 @@ namespace WebAppCRUD.Controllers
         {
             ViewData["Fakturanr"] = _viewDataHelper.PopulateFakturanr(verifikation.Fakturanr);
             ViewData["Kundnummer"] = _viewDataHelper.PopulateKundnr(verifikation.Kundnummer);
-            ViewData["KontoOptions"] = new SelectList(_context.Konto.OrderBy(k => k.Kontonummer), "Kontonummer", "Kontonummer");
-            ViewData["KostnadsbarareOptions"] = new SelectList(_context.Kostnadsbarare.OrderBy(k => k.Id), "Id", "Id");
+            ViewData["KontoOptions"] = _viewDataHelper.PopulateKontonr();//  new SelectList(_context.Konto.OrderBy(k => k.Kontonummer), "Kontonummer", "Benamning");
+            ViewData["KostnadsbarareOptions"] = new SelectList(_context.Kostnadsbarare.OrderBy(k => k.Id), "Id", "Beskrivning");
         }
 
         // GET: Verifikations/Delete/5
