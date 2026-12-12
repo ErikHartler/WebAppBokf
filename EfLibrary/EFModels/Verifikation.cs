@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 namespace EfLibrary.EFModels
 {
     [Index(nameof(Verifikationsnummer), nameof(Beskrivning), IsUnique = true)]
@@ -18,7 +19,7 @@ namespace EfLibrary.EFModels
         public int Verifikationsnummer { get; set; }
         [Display(Name = "Beskrivning")]
         [MaxLength(200)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(200)")] public string Beskrivning { get; set; }
+        [Column(TypeName = "varchar(200)")] public string Beskrivning { get; set; }
         [Display(Name = "Transaktionsdatum")]
 
         public DateTime  Transaktionsdatum { get; set; }

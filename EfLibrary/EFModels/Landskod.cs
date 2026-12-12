@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 namespace EfLibrary.EFModels
 {
     [Index(nameof(Land), IsUnique = true)]
@@ -16,10 +17,10 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Kod")]
         [MaxLength(5)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(5)")] public string Kod { get; set; } = null!;
+        [Column(TypeName = "varchar(5)")] public string Kod { get; set; } = null!;
         [Display(Name = "Land")]
         [MaxLength(100)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(100)")] public string Land { get; set; }
+        [Column(TypeName = "varchar(100)")] public string Land { get; set; }
 
         public virtual ICollection<Faktura> Fakturas { get; set; }
         public virtual ICollection<Kund> Kunds { get; set; }

@@ -37,7 +37,7 @@ namespace WebAppCRUD.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Kod,Benamning")] Skattedeklarationskod skattekod)
+        public async Task<IActionResult> Create([Bind("Kod,Benamning,FaltKod")] Skattedeklarationskod skattekod)
         {
             if (await _context.Skattedeklarationskod.AnyAsync(s => s.Benamning == skattekod.Benamning))
             {
@@ -72,7 +72,7 @@ namespace WebAppCRUD.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, [Bind("Kod,Benamning")] Skattedeklarationskod skattekod)
+        public async Task<IActionResult> Edit(string id, [Bind("Kod,Benamning,FaltKod")] Skattedeklarationskod skattekod)
         {
             if (id != skattekod.Kod)
             {

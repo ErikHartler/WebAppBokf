@@ -233,8 +233,9 @@
                 @Html.DisplayFor(model => model.KundnummerNavigation.Kundnummer)
             </div>
         </div>
-@await Html.PartialAsync("_ForeignKeyDetails", Model)
-<div>
-    <a asp-action="Edit" asp-route-id="@Model.Fakturanummer">Ändra</a> |
-    <a asp-action="Index">Tillbaka</a>
+    @await Html.PartialAsync("_ForeignKeyDetails", Model)
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Fakturanummer">Ändra</a> |
+        <a asp-action="Index">Tillbaka</a>
+    </div>
 </div>

@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EfLibrary.EFModels
 {
@@ -17,19 +18,19 @@ namespace EfLibrary.EFModels
         [Display(Name = "Förnamn")]
 
         [MaxLength(30)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(30)")] public string? Fornamn { get; set; }
+        [Column(TypeName = "varchar(30)")] public string? Fornamn { get; set; }
         [Display(Name = "Efternamn")]
         [MaxLength(30)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(30)")] public string? Efternamn { get; set; }
+        [Column(TypeName = "varchar(30)")] public string? Efternamn { get; set; }
         [Display(Name = "Direkttelefon")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? TelefonDirekt { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? TelefonDirekt { get; set; }
         [Display(Name = "Hemtelefon")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? TelefonHem { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? TelefonHem { get; set; }
         [Display(Name = "Mobiltelefon")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? TelefonMobil { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? TelefonMobil { get; set; }
 
         public virtual Kund? KundnummerNavigation { get; set; }
 #nullable restore

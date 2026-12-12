@@ -78,20 +78,20 @@ namespace WebAppCRUD.Controllers
                 var foreignKeyProperty = foreignKey.Properties[0];
                 object selectedValue = model == null ? null : foreignKeyProperty.PropertyInfo?.GetValue(model);
                 string selectedText = Convert.ToString(selectedValue, CultureInfo.InvariantCulture);
-                var options = new List<SelectListItem>();
-
-                //if (isDetails)
-                //{
-                //    options.Add(new SelectListItem
-                //    {
-                //        Text = selectedText ?? "(ingen)",
-                //        Value = selectedText ?? string.Empty,
-                //        Selected = true
-                //    });
-                //}
-                //else
-                //{
-                    options.Add(new SelectListItem { Text = "-- Välj --", Value = string.Empty });
+                var options = new List<SelectListItem> {
+                    //if (isDetails)
+                    //{
+                    //    options.Add(new SelectListItem
+                    //    {
+                    //        Text = selectedText ?? "(ingen)",
+                    //        Value = selectedText ?? string.Empty,
+                    //        Selected = true
+                    //    });
+                    //}
+                    //else
+                    //{
+                    new() { Text = "-- Välj --", Value = string.Empty }
+                };
 
                     var setMethod = typeof(DbContext)
                         .GetMethod(nameof(DbContext.Set), Type.EmptyTypes)?

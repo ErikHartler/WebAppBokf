@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EfLibrary.EFModels
 {
@@ -26,7 +27,7 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Kontonummer")]
         [MaxLength(10)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string Kontonummer { get; set; } = null!;
+        [Column(TypeName = "varchar(10)")] public string Kontonummer { get; set; } = null!;
 
         [Display(Name = "Debetkonto?")]
         public bool OmDebet { get; set; }
@@ -35,10 +36,10 @@ namespace EfLibrary.EFModels
 #nullable enable
         [Display(Name = "Årsredovisningsrad")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Arsredovisningsrad { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? Arsredovisningsrad { get; set; }
         [Display(Name = "Benämning")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Benamning { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? Benamning { get; set; }
         [Display(Name = "Ingående debet kr")]
         [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal? IbDebetKr { get; set; }
@@ -48,10 +49,10 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Skattekonto")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Skattekonto { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? Skattekonto { get; set; }
         [Display(Name = "Skattedeklarationskod")]
         [MaxLength(4)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(4)")] public string? Skattekod { get; set; }
+        [Column(TypeName = "varchar(4)")] public string? Skattekod { get; set; }
 
         public virtual Skattedeklarationskod? SkattekodNavigation { get; set; }
 #nullable restore

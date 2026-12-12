@@ -27,12 +27,10 @@ namespace XUnitTestProject1
                         Betalsatt.
                         AsNoTracking().
                         ToList();
-                    foreach(var faktura in betalsattList)
-                    {
-                        i++;
-                    }
+                   
+                    Assert.True(betalsattList.Any());
                 }
-                Assert.True(i>0);
+               
                 Console.WriteLine($"{ItTook(start)}");
             }
         }

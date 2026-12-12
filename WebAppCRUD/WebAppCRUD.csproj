@@ -8,9 +8,13 @@
 
   <ItemGroup>
     <Compile Remove="Migrations\**" />
+    <Compile Remove="Views\Skattekods\**" />
     <Content Remove="Migrations\**" />
+    <Content Remove="Views\Skattekods\**" />
     <EmbeddedResource Remove="Migrations\**" />
+    <EmbeddedResource Remove="Views\Skattekods\**" />
     <None Remove="Migrations\**" />
+    <None Remove="Views\Skattekods\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -49,22 +53,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\SSISImport\CreateStagingTables.dtsx"
-             Link="SSISImport\CreateStagingTables.dtsx"
-             CopyToOutputDirectory="PreserveNewest"
-             CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="..\SSISImport\TruncateStagingTables.dtsx"
-             Link="SSISImport\TruncateStagingTables.dtsx"
-             CopyToOutputDirectory="PreserveNewest"
-             CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="..\SSISImport\FromAccess2026.dtsx"
-             Link="SSISImport\FromAccess2026.dtsx"
-             CopyToOutputDirectory="PreserveNewest"
-             CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="..\SSISImport\MergeImportedReferenceData.dtsx"
-             Link="SSISImport\MergeImportedReferenceData.dtsx"
-             CopyToOutputDirectory="PreserveNewest"
-             CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\SSISImport\CreateStagingTables.dtsx" Link="SSISImport\CreateStagingTables.dtsx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\SSISImport\TruncateStagingTables.dtsx" Link="SSISImport\TruncateStagingTables.dtsx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\SSISImport\FromAccess2026.dtsx" Link="SSISImport\FromAccess2026.dtsx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\SSISImport\MergeImportedReferenceData.dtsx" Link="SSISImport\MergeImportedReferenceData.dtsx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

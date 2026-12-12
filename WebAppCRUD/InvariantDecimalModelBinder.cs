@@ -59,8 +59,10 @@ namespace WebAppCRUD
 
     public sealed class InvariantDecimalModelBinderProvider : IModelBinderProvider
     {
+#nullable enable
         public IModelBinder? GetBinder(ModelBinderProviderContext context)
         {
+#nullable restore
             ArgumentNullException.ThrowIfNull(context);
 
             var modelType = context.Metadata.ModelType;

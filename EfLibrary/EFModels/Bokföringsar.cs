@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace EfLibrary.EFModels
@@ -9,7 +10,7 @@ namespace EfLibrary.EFModels
     {
         [Display(Name = "Bokföringsår")]
         [MaxLength(4)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(4)")] public string Bokforingsar { get; set; } = null!;
+        [Column(TypeName = "varchar(4)")] public string Bokforingsar { get; set; } = null!;
 
         [Display(Name = "Start")]
 

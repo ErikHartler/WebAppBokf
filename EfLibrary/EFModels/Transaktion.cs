@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EfLibrary.EFModels
 {
@@ -15,13 +16,13 @@ namespace EfLibrary.EFModels
         public int Radnummer { get; set; }
 
         [MaxLength(10)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")]
+        [Column(TypeName = "varchar(10)")]
         [Display(Name = "Konto")]
         public string Konto { get; set; }
 #nullable enable
 
         [MaxLength(15)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(15)")]
+        [Column(TypeName = "varchar(15)")]
         [Display(Name = "Kostnadsbärare")]
         public string? Kostnadsbarare { get; set; }
 

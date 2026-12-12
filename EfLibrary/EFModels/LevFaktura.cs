@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EfLibrary.EFModels
 {
@@ -48,19 +49,19 @@ namespace EfLibrary.EFModels
 
 #nullable enable
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? VarReferens { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? VarReferens { get; set; }
         [Display(Name = "Er referens före namn")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? ErRefForN { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? ErRefForN { get; set; }
         [Display(Name = "Kommentar")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Kommentar { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? Kommentar { get; set; }
         [Display(Name = "Er referens efter namn")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? ErRefEfterN { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? ErRefEfterN { get; set; }
         [Display(Name = "Villkor")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Villkor { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? Villkor { get; set; }
         [Display(Name = "Momssats")]
         public double? Momssats { get; set; }
         [Display(Name = "Verifikationsnummer")]

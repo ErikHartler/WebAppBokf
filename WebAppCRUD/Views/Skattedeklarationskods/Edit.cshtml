@@ -15,14 +15,14 @@
             <div class="form-group col-md-4">
                 <label asp-for="Kod" class="control-label"></label>
                 <input asp-for="Kod" class="form-control" disabled />
-                <input type="hidden" name="Kod" value="@Model.Kod" />
                 <span asp-validation-for="Kod" class="text-danger"></span>
             </div>
+            <div class="form-group">
+                <label asp-for="FaltKod" class="control-label"></label>
+                <input value="@Model.FaltKod" class="form-control" />
+            </div>
             <div class="row">
-                <div class="form-group">
-                    <label asp-for="Kod" class="control-label"></label>
-                    <input value="@Model.Kod" class="form-control" disabled />
-                </div>
+               
                 <div class="form-group col-md-10">
                     <label asp-for="Benamning" class="control-label"></label>
                     <input asp-for="Benamning" class="form-control" />

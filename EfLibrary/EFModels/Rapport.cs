@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EfLibrary.EFModels
 {
@@ -15,10 +16,10 @@ namespace EfLibrary.EFModels
 
         [Display(Name = "Rapport")]
         [MaxLength(10)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(10)")] public string Rapport1 { get; set; } = null!;
+        [Column(TypeName = "varchar(10)")] public string Rapport1 { get; set; } = null!;
         [Display(Name = "Benämning")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string Benamning { get; set; }
+        [Column(TypeName = "varchar(255)")] public string Benamning { get; set; }
         [Display(Name = "Teckenvändning?")]
         public bool OmTeckenvandning { get; set; }
         [Display(Name = "Kolumn 2 ingående balans")]
@@ -27,7 +28,7 @@ namespace EfLibrary.EFModels
 #nullable enable
         [Display(Name = "Kommentar")]
         [MaxLength(255)]
-        [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Kommentar { get; set; }
+        [Column(TypeName = "varchar(255)")] public string? Kommentar { get; set; }
 #nullable restore
         public virtual ICollection<RapportRad> RapportRads { get; set; }
     }
