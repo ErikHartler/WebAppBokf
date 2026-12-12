@@ -29,6 +29,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var verifikation = await _context.Verifikation
+                .AsNoTracking()
                 .Include(v => v.FakturanrNavigation)
                 .Include(v => v.KundnummerNavigation)
                 .Include(v => v.Transaktions)

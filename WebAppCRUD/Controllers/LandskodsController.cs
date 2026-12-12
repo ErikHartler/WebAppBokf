@@ -26,6 +26,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var landskod = await _context.Landskod
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Kod == id);
             if (landskod == null)
             {

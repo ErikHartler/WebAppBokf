@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var menyvalPerson = await _context.MenyvalPerson
+                .AsNoTracking()
                 .Include(m => m.MenyvalsnummerNavigation)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (menyvalPerson == null)

@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var menyvalPersFunkt = await _context.MenyvalPersFunkt
+                .AsNoTracking()
                 .Include(m => m.MenyvalsnummerNavigation)
                 .Include(m => m.PersonalfunktionNavigation)
                 .FirstOrDefaultAsync(m => m.Id == id);

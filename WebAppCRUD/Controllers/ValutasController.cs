@@ -21,7 +21,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            var valuta = await _context.Valuta.FirstOrDefaultAsync(v => v.Kod == id);
+            var valuta = await _context.Valuta.AsNoTracking().FirstOrDefaultAsync(v => v.Kod == id);
             if (valuta == null)
             {
                 return NotFound();

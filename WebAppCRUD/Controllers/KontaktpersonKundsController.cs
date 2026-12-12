@@ -29,6 +29,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var kontaktpersonKund = await _context.KontaktpersonKund
+                .AsNoTracking()
                 .Include(k => k.KundnummerNavigation)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (kontaktpersonKund == null)

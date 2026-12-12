@@ -27,6 +27,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var meny = await _context.Meny
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Kod == id);
             if (meny == null)
             {

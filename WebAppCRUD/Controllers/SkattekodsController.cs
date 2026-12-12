@@ -21,7 +21,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            var skattekod = await _context.Skattekod.FirstOrDefaultAsync(s => s.Kod == id);
+            var skattekod = await _context.Skattekod.AsNoTracking().FirstOrDefaultAsync(s => s.Kod == id);
             if (skattekod == null)
             {
                 return NotFound();

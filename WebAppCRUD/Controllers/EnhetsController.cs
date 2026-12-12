@@ -27,6 +27,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var enhet = await _context.Enhet
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Kod == id);
             if (enhet == null)
             {

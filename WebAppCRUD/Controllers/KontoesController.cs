@@ -29,6 +29,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var konto = await _context.Konto
+                .AsNoTracking()
                 .Include(k => k.SkattekodNavigation)
                 .FirstOrDefaultAsync(m => m.Kontonummer == id);
             if (konto == null)

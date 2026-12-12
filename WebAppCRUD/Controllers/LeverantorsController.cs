@@ -29,6 +29,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var leverantor = await _context.Leverantor
+                .AsNoTracking()
                 .Include(l => l.LandNavigation)
                 .FirstOrDefaultAsync(m => m.Leverantorsnummer == id);
             if (leverantor == null)

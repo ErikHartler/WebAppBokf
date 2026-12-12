@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var mallTransaktioner = await _context.MallTransaktioner
+                .AsNoTracking()
                 .Include(m => m.KortkodNavigation)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (mallTransaktioner == null)

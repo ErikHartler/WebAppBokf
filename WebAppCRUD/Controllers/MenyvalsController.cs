@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var menyval = await _context.Menyval
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Menyvalsnr == id);
             if (menyval == null)
             {

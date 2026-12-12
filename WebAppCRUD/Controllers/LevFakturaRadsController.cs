@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var levFakturaRad = await _context.LevFakturaRad
+                .AsNoTracking()
                 .Include(l => l.LevFakturanummerNavigation)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (levFakturaRad == null)

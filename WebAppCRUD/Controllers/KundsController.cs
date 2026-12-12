@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var kund = await _context.Kund
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Kundnummer == id);
             if (kund == null)
             {

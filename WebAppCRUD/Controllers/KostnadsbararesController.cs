@@ -26,6 +26,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var kostnadsbarare = await _context.Kostnadsbarare
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (kostnadsbarare == null)
             {

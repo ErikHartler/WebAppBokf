@@ -32,6 +32,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var payment = await GetPaymentWithRelations()
+                .AsNoTracking()
                 .FirstOrDefaultAsync(item => item.Id == id.Value);
             return payment == null ? NotFound() : View(payment);
         }

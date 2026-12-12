@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var levFaktura = await _context.LevFaktura
+                .AsNoTracking()
                 .Include(l => l.VerNrNavigation)
                 .FirstOrDefaultAsync(m => m.LevFakturanummer == id);
             if (levFaktura == null)

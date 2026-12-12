@@ -29,6 +29,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var fakturarad = await _context.Fakturarad
+                .AsNoTracking()
                 .Include(f => f.EnhetNavigation)
                 .Include(f => f.FakturanummerNavigation)
                 .FirstOrDefaultAsync(m => m.Id == id);

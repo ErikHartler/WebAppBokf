@@ -27,6 +27,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var bokföringsar = await _context.Bokföringsar
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Bokforingsar == id);
             if (bokföringsar == null)
             {

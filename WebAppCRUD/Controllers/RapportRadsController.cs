@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var rapportRad = await _context.RapportRad
+                .AsNoTracking()
                 .Include(r => r.RapportNavigation)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (rapportRad == null)

@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var projektAktivitet = await _context.ProjektAktivitet
+                .AsNoTracking()
                 .Include(p => p.LeverantorsnummerNavigation)
                 .Include(p => p.ProjektnummerNavigation)
                 .FirstOrDefaultAsync(m => m.Id == id);

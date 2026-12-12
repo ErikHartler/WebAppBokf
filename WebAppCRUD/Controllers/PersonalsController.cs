@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var personal = await _context.Personal
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Signatur == id);
             if (personal == null)
             {

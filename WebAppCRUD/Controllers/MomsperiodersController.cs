@@ -30,6 +30,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var period = await _context.Momsperioder
+                .AsNoTracking()
                 .Include(item => item.VerifikationsnrNavigation)
                 .FirstOrDefaultAsync(item => item.Id == id.Value);
             if (period == null)

@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var personalfunktion = await _context.Personalfunktion
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Funktion == id);
             if (personalfunktion == null)
             {

@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var produkt = await _context.Produkt
+                .AsNoTracking()
                 .Include(p => p.EnhetNavigation)
                 .FirstOrDefaultAsync(m => m.ProduktTjanst == id);
             if (produkt == null)

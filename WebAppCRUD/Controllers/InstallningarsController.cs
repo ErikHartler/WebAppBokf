@@ -27,6 +27,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var installningar = await _context.Installningar
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (installningar == null)
             {

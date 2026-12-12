@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var projekt = await _context.Projekt
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Projektnr == id);
             if (projekt == null)
             {

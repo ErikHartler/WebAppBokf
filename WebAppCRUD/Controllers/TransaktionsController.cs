@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var transaktion = await _context.Transaktion
+                .AsNoTracking()
                 .Include(t => t.VerifikationNavigation)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (transaktion == null)

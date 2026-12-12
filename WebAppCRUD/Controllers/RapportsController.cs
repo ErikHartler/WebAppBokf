@@ -27,6 +27,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var rapport = await _context.Rapport
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Rapport1 == id);
             if (rapport == null)
             {

@@ -28,6 +28,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var mallVerifikat = await _context.MallVerifikat
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Kortkod == id);
             if (mallVerifikat == null)
             {

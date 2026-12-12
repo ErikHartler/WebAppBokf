@@ -30,6 +30,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var faktura = await _context.Faktura
+                .AsNoTracking()
                 .Include(f => f.KundnummerNavigation)
                 .FirstOrDefaultAsync(m => m.Fakturanummer == id);
             if (faktura == null)

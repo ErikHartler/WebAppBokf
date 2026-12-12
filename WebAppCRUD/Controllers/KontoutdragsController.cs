@@ -31,6 +31,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var kontoutdrag = await _context.Kontoutdrag
+                .AsNoTracking()
                 .Include(k => k.KundnummerNavigation)
                 .Include(k => k.FrankontonummerNavigation)
                 .Include(k => k.LandskodNavigation)

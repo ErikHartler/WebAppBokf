@@ -27,6 +27,7 @@ namespace WebAppCRUD.Controllers
             }
 
             var betalsatt = await _context.Betalsatt
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Kod == id);
             if (betalsatt == null)
             {
