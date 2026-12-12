@@ -9,7 +9,6 @@ using System.Threading.Tasks;
 using System.Net.Http;
 using EFData;
 using EfLibrary.EFModels;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -24,6 +23,7 @@ using Xunit;
 
 namespace XUnitTestProject1
 {
+    [Trait("Type","Playwright")]
     public sealed class PlaywrightViewRenderingTests(PlaywrightViewFixture fixture) : IClassFixture<PlaywrightViewFixture>
     {
         private readonly PlaywrightViewFixture _fixture = fixture;

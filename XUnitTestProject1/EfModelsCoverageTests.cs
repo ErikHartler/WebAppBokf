@@ -10,6 +10,7 @@ using Xunit;
 
 namespace XUnitTestProject1
 {
+    [Trait("Type", "Db")]
     public class EfModelsCoverageTests
     {
         public static TheoryData<Type> ModelTypes

@@ -15,6 +15,7 @@ using Xunit;
 
 namespace XUnitTestProject1
 {
+    [Trait("Type", "Db")]
     public sealed class InvariantDecimalModelBinderTests
     {
         private const string ModelName = "Belopp";

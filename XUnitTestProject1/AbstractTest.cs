@@ -8,7 +8,7 @@ using Xunit;
 
 namespace XUnitTestProject1
 {
-    public class AbstractTest
+    public abstract class AbstractTest
     {
         protected IConfiguration Configuration { get; set; } = null;
         protected AbstractTest()

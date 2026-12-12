@@ -1,4 +1,3 @@
-using BlazorApp2.Data;
 using EFData;
 using Microsoft.AspNetCore.Authentication.Negotiate;
 using Microsoft.EntityFrameworkCore;

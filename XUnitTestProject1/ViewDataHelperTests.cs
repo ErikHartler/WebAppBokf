@@ -1,14 +1,14 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using EfLibrary.EFModels;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using WebAppCRUD;
 using Xunit;
 
 namespace XUnitTestProject1
 {
+
+    [Trait("Type", "Db")]
     public sealed class ViewDataHelperTests : SqliteBokforingTestBase
     {
         [Fact]

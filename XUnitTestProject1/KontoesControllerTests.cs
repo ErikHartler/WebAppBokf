@@ -10,6 +10,7 @@ using Xunit;
 
 namespace XUnitTestProject1
 {
+    [Trait("Type", "Controller")]
     public sealed class KontoesControllerTests : SqliteBokforingTestBase
     {
         [Fact]

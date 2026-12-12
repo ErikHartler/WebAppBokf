@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using System.Threading.Tasks;
 using EFData;
@@ -11,6 +10,7 @@ using Xunit;
 
 namespace XUnitTestProject1
 {
+    [Trait("Type", "Controller")]
     public sealed class ValutasControllerTests : IAsyncLifetime
     {
         private readonly SqliteConnection _connection = new("Data Source=valuta-controller-tests;Mode=Memory;Cache=Shared");

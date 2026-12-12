@@ -1,8 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-
-namespace EfLibrary.EFModels
+﻿namespace EfLibrary.EFModels
 {
     public partial class Betalsatt
     {
