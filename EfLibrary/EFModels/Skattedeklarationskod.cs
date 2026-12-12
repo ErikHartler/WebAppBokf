@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 namespace EfLibrary.EFModels
 {
     [Index(nameof(Benamning), IsUnique = true)]
-    public partial class Skattekod
+    public partial class Skattedeklarationskod
     {
         [Key]
         [StringLength(4, MinimumLength = 4)]

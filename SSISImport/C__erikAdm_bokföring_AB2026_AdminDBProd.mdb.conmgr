@@ -7,6 +7,6 @@
     <DTS:ConnectionManager
       DTS:ConnectRetryCount="1"
       DTS:ConnectRetryInterval="5"
-      DTS:ConnectionString="Data Source=C:\erikAdm\bokföring\AB2026\AdminDBProd.mdb;Provider=Microsoft.ACE.OLEDB.12.0;" />
+        />
   </DTS:ObjectData>
 </DTS:ConnectionManager>

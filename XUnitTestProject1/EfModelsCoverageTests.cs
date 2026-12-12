@@ -78,26 +78,26 @@ namespace XUnitTestProject1
         {
             var modelBuilder = new ModelBuilder(new ConventionSet());
 
-            modelBuilder.Entity<Skattekod>().HasKey(s => s.Kod);
-            modelBuilder.Entity<Skattekod>().Property(s => s.Benamning);
+            modelBuilder.Entity<Skattedeklarationskod>().HasKey(s => s.Kod);
+            modelBuilder.Entity<Skattedeklarationskod>().Property(s => s.Benamning);
             modelBuilder.Entity<Valuta>().HasKey(v => v.Kod);
             modelBuilder.Entity<Valuta>().Property(v => v.Benamning);
 
             //Betalsatt.SeedData(modelBuilder);
             Enhet.SeedData(modelBuilder);
             Landskod.SeedData(modelBuilder);
-            Skattekod.SeedData(modelBuilder);
+            Skattedeklarationskod.SeedData(modelBuilder);
             Valuta.SeedData(modelBuilder);
 
            
             Assert.Equal(2, modelBuilder.Model.FindEntityType(typeof(Enhet))!.GetSeedData().Count());
             Assert.Equal(3, modelBuilder.Model.FindEntityType(typeof(Landskod))!.GetSeedData().Count());
-            var skattekoder = modelBuilder.Model.FindEntityType(typeof(Skattekod))!.GetSeedData().ToArray();
+            var skattekoder = modelBuilder.Model.FindEntityType(typeof(Skattedeklarationskod))!.GetSeedData().ToArray();
             Assert.Equal(12, skattekoder.Length);
-            Assert.Contains(skattekoder, item => (string)item[nameof(Skattekod.Kod)] == "2.49" &&
-                (string)item[nameof(Skattekod.Benamning)] == "Skatteskulder");
-            Assert.Contains(skattekoder, item => (string)item[nameof(Skattekod.Kod)] == "3.27" &&
-                (string)item[nameof(Skattekod.Benamning)] == "Årets resultat");
+            Assert.Contains(skattekoder, item => (string)item[nameof(Skattedeklarationskod.Kod)] == "2.49" &&
+                (string)item[nameof(Skattedeklarationskod.Benamning)] == "Skatteskulder");
+            Assert.Contains(skattekoder, item => (string)item[nameof(Skattedeklarationskod.Kod)] == "3.27" &&
+                (string)item[nameof(Skattedeklarationskod.Benamning)] == "Årets resultat");
             var valutor = modelBuilder.Model.FindEntityType(typeof(Valuta))!.GetSeedData().ToArray();
             Assert.Equal(2, valutor.Length);
             Assert.Contains(valutor, item => (string)item[nameof(Valuta.Kod)] == "SEK" &&

@@ -7,11 +7,11 @@ using EfLibrary.EFModels;
 
 namespace WebAppCRUD.Controllers
 {
-    public class SkattekodsController(BokforingContext context) : AbstractController(context)
+    public class SkattedeklarationskodsController(BokforingContext context) : AbstractController(context)
     {
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Skattekod.OrderBy(s => s.Kod).ToListAsync());
+            return View(await _context.Skattedeklarationskod.OrderBy(s => s.Kod).ToListAsync());
         }
 
         public async Task<IActionResult> Details(string id)
@@ -21,7 +21,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            var skattekod = await _context.Skattekod.AsNoTracking().FirstOrDefaultAsync(s => s.Kod == id);
+            var skattekod = await _context.Skattedeklarationskod.AsNoTracking().FirstOrDefaultAsync(s => s.Kod == id);
             if (skattekod == null)
             {
                 return NotFound();
@@ -37,9 +37,9 @@ namespace WebAppCRUD.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Kod,Benamning")] Skattekod skattekod)
+        public async Task<IActionResult> Create([Bind("Kod,Benamning")] Skattedeklarationskod skattekod)
         {
-            if (await _context.Skattekod.AnyAsync(s => s.Benamning == skattekod.Benamning))
+            if (await _context.Skattedeklarationskod.AnyAsync(s => s.Benamning == skattekod.Benamning))
             {
                 ModelState.AddModelError(nameof(skattekod.Benamning), "Benämningen måste vara unik.");
             }
@@ -61,7 +61,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            var skattekod = await _context.Skattekod.FindAsync(id);
+            var skattekod = await _context.Skattedeklarationskod.FindAsync(id);
             if (skattekod == null)
             {
                 return NotFound();
@@ -72,14 +72,14 @@ namespace WebAppCRUD.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, [Bind("Kod,Benamning")] Skattekod skattekod)
+        public async Task<IActionResult> Edit(string id, [Bind("Kod,Benamning")] Skattedeklarationskod skattekod)
         {
             if (id != skattekod.Kod)
             {
                 return NotFound();
             }
 
-            if (await _context.Skattekod.AnyAsync(s => s.Kod != id && s.Benamning == skattekod.Benamning))
+            if (await _context.Skattedeklarationskod.AnyAsync(s => s.Kod != id && s.Benamning == skattekod.Benamning))
             {
                 ModelState.AddModelError(nameof(skattekod.Benamning), "Benämningen måste vara unik.");
             }
@@ -89,7 +89,7 @@ namespace WebAppCRUD.Controllers
                 return View(skattekod);
             }
 
-            var existingSkattekod = await _context.Skattekod.FindAsync(id);
+            var existingSkattekod = await _context.Skattedeklarationskod.FindAsync(id);
             if (existingSkattekod == null)
             {
                 return NotFound();
@@ -107,7 +107,7 @@ namespace WebAppCRUD.Controllers
                 return NotFound();
             }
 
-            var skattekod = await _context.Skattekod.FirstOrDefaultAsync(s => s.Kod == id);
+            var skattekod = await _context.Skattedeklarationskod.FirstOrDefaultAsync(s => s.Kod == id);
             if (skattekod == null)
             {
                 return NotFound();
@@ -120,13 +120,13 @@ namespace WebAppCRUD.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            var skattekod = await _context.Skattekod.FindAsync(id);
+            var skattekod = await _context.Skattedeklarationskod.FindAsync(id);
             if (skattekod == null)
             {
                 return NotFound();
             }
 
-            _context.Skattekod.Remove(skattekod);
+            _context.Skattedeklarationskod.Remove(skattekod);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }

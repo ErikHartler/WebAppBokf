@@ -152,16 +152,16 @@ namespace WebAppCRUD.Controllers
         private async Task ValidateSkattekod(Konto konto)
         {
             if (konto.Skattekod != null &&
-                !await _context.Skattekod.AnyAsync(s => s.Kod == konto.Skattekod))
+                !await _context.Skattedeklarationskod.AnyAsync(s => s.Kod == konto.Skattekod))
             {
-                ModelState.AddModelError(nameof(konto.Skattekod), "Välj en giltig skattekod.");
+                ModelState.AddModelError(nameof(konto.Skattekod), "Välj en giltig skattedeklarationskod.");
             }
         }
 
         private void PopulateSkattekodOptions(string selectedSkattekod = null)
         {
             ViewData["Skattekod"] = new SelectList(
-                _context.Skattekod.OrderBy(s => s.Kod), "Kod", "Benamning", selectedSkattekod);
+                _context.Skattedeklarationskod.OrderBy(s => s.Kod), "Kod", "Benamning", selectedSkattekod);
         }
 
         private bool KontoExists(string id)

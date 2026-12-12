@@ -49,11 +49,11 @@ namespace EfLibrary.EFModels
         [Display(Name = "Skattekonto")]
         [MaxLength(255)]
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(255)")] public string? Skattekonto { get; set; }
-        [Display(Name = "Skattekod")]
+        [Display(Name = "Skattedeklarationskod")]
         [MaxLength(4)]
         [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "varchar(4)")] public string? Skattekod { get; set; }
 
-        public virtual Skattekod? SkattekodNavigation { get; set; }
+        public virtual Skattedeklarationskod? SkattekodNavigation { get; set; }
 #nullable restore
         public virtual ICollection<Installningar> InstallningarKontoFordranFromNavigations { get; set; }
         public virtual ICollection<Installningar> InstallningarKontoFordranKundNavigations { get; set; }

@@ -3,11 +3,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EfLibrary.EFModels
 {
-    public partial class Skattekod
+    public partial class Skattedeklarationskod
     {
         public static void SeedData(ModelBuilder modelBuilder)
         {
-            var skattekoder = new List<Skattekod>
+            var skattekoder = new List<Skattedeklarationskod>
             {
                 new() { Kod = "2.19", Benamning = "Kundfordringar" },//7251
                 new() { Kod = "2.26", Benamning = "Kassa, bank och redovisningsmedel" },//7281
@@ -23,7 +23,7 @@ namespace EfLibrary.EFModels
                 new() { Kod = "3.27", Benamning = "Årets resultat" },//7650,7670
             };
              
-            modelBuilder.Entity<Skattekod>().HasData(skattekoder);
+            modelBuilder.Entity<Skattedeklarationskod>().HasData(skattekoder);
         }
     }
 }

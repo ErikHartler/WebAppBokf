@@ -1,13 +1,14 @@
-@model EfLibrary.EFModels.Skattekod
+@model EfLibrary.EFModels.Skattedeklarationskod
 
 @{
-    ViewData["Title"] = "Skattekod";
+    ViewData["Title"] = "Ta bort skattedeklarationskod";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Detaljer</h1>
+<h1>Ta bort</h1>
+<h3>Vill du verkligen ta bort denna skattedeklarationskod?</h3>
 <div>
-    <h4>Skattekod</h4>
+    <h4>Skattedeklarationskod</h4>
     <hr />
     <div class="details-list">
         <div class="row details-row">
@@ -19,8 +20,9 @@
             <div class="details-field col-sm-10">@Html.DisplayFor(model => model.Benamning)</div>
         </div>
     </div>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model.Kod">Ändra</a> |
-    <a asp-action="Index">Tillbaka</a>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Kod" />
+        <input type="submit" value="Ta bort" class="btn btn-danger" /> |
+        <a asp-action="Index">Tillbaka</a>
+    </form>
 </div>
