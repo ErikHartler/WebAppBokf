@@ -5,7 +5,7 @@ using EfLibrary.EFModels;
 using WebAppCRUD;
 using Xunit;
 
-namespace XUnitTestProject1
+namespace XUnitTestProject1.MemoryBasedTests
 {
 
     [Trait("Type", "Db")]

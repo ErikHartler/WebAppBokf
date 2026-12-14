@@ -3,15 +3,15 @@ using EFData;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Linq;
-using System.Net;
+using System.Threading;
 using System.Threading.Tasks;
 using WebAppCRUD.Controllers;
 using Xunit;
 
-namespace XUnitTestProject1
+namespace XUnitTestProject1.DbBasedTests
 {
     [Trait("Type", "Db")]
-    public class FakturorTest:AbstractTest
+    public class BetalsattsTest : AbstractTest
     {
         [Fact]
         public void DbTableIncludesFakturaFakturaRader()
@@ -21,21 +21,15 @@ namespace XUnitTestProject1
             for (int j=0; j < 10; j++)
             {
 
-                using (var  context = CreateDbConnection())
+                using (var  context = CreateDbConnection() )
                 {
-                    var fakturor = 
+                    var betalsattList = 
                         context.
-                        Faktura.
+                        Betalsatt.
                         AsNoTracking().
-                        Include(r=>r.Fakturarads).
                         ToList();
-                    foreach(var faktura in fakturor)
-                    {
-                        foreach (var rad in faktura.Fakturarads)
-                        {
-                            i++;
-                        }
-                    }
+                   
+                    Assert.True(betalsattList.Any());
                 }
                
                 Console.WriteLine($"{ItTook(start)}");
@@ -43,22 +37,17 @@ namespace XUnitTestProject1
         }
 
         [Fact]
-        public async Task IndexControllerExecutesToCompletion()
+        public  async Task IndexControllerExecutesToCompletion()
         {
             var start = DateTime.Now;
             BokforingContext context = null;
-            FakturasController ctrl;
+            BetalsattsController ctrl = null;
             try
             {
                 context = CreateDbConnection();
-                var betalsatt =
-                        context.
-                        Betalsatt.
-                        AsNoTracking().
-                        FirstOrDefault();
-                ctrl = new FakturasController(context);
-                var resultAsync = ctrl.Index();
-                await resultAsync.WaitAsync(TestContext.Current.CancellationToken);
+                ctrl = new BetalsattsController(context);
+                var resultAsync = ctrl?.Index();
+                await resultAsync.WaitAsync(new CancellationToken());
                 Assert.True(resultAsync.Status == TaskStatus.RanToCompletion, $"Task Status:{resultAsync.Status}");
             }
             catch (Exception)
@@ -68,11 +57,15 @@ namespace XUnitTestProject1
             }
             finally
             {
-                context.Dispose();
-            }
-        
+                if (context!=null)
+                {
+                    await context.DisposeAsync();
+                }
 
-            Console.WriteLine($"{ItTook(start)}"); ;
+                ctrl?.Dispose();
+                Console.WriteLine($"{ItTook(start)}"); ;
+            }
+             
         }
 
 
@@ -81,7 +74,7 @@ namespace XUnitTestProject1
         {
             var start = DateTime.Now;
             BokforingContext context = null;
-            FakturasController ctrl;
+            BetalsattsController ctrl = null;
             try
             {
                 context = CreateDbConnection();
@@ -90,9 +83,9 @@ namespace XUnitTestProject1
                         Betalsatt.
                         AsNoTracking().
                         FirstOrDefault();
-                ctrl = new FakturasController(context);
-                var resultAsync = ctrl.Details(1);
-                await resultAsync.WaitAsync(TestContext.Current.CancellationToken);
+                ctrl = new BetalsattsController(context);
+                var resultAsync = ctrl.Details(betalsatt.Kod);
+                await resultAsync.WaitAsync(new CancellationToken());
                 Assert.True(resultAsync.Status == TaskStatus.RanToCompletion, $"Task Status:{resultAsync.Status}");
             }
             catch (Exception)
@@ -102,10 +95,15 @@ namespace XUnitTestProject1
             }
             finally
             {
-                context.Dispose();
-            }
+                if (context != null)
+                {
+                    await context.DisposeAsync();
+                }
 
-            
+                ctrl?.Dispose();
+                Console.WriteLine($"{ItTook(start)}"); ;
+            }
+             
 
             Console.WriteLine($"{ItTook(start)}");
         }
@@ -114,36 +112,57 @@ namespace XUnitTestProject1
         public void HttpInvokeFakturasTop()
         {
             var start = DateTime.Now;
-            var result = HttpInvoke("Fakturas");
+            var result = HttpInvoke("Betalsatts");
             Console.WriteLine($"Status:{result.StatusCode}. {ItTook(start)}");
-            Assert.True(result.StatusCode == HttpStatusCode.OK,$"Status code is {result.StatusCode} but should be OK");
+            AssertHttpStatusOk(result);
         }
 
         [Fact]
         public void HttpInvokeFakturasIndex()
         {
             var start = DateTime.Now;
-            var result =HttpInvoke("Fakturas/Index");
+            var result =HttpInvoke("Betalsatts/Index");
             Console.WriteLine($"Status:{result.StatusCode}. {ItTook(start)}");
-            Assert.True(result.StatusCode == HttpStatusCode.OK, $"Status code is {result.StatusCode} but should be OK");
+            AssertHttpStatusOk(result);
         }
 
         [Fact]
         public void HttpInvokeDetailsOnIdThatExists()
         {
-            var start = DateTime.Now;            
-            var result = HttpInvoke("Fakturas/Details/1");
-            Console.WriteLine($"Status:{result.StatusCode}. {ItTook(start)}");
-            
+            var start = DateTime.Now;
+             
+            BokforingContext context = null;
+             
+            try
+            {
+                context = CreateDbConnection();
+                var betalsatt =
+                        context.
+                        Betalsatt.
+                        AsNoTracking().
+                        FirstOrDefault();
+                var result = HttpInvoke($"Betalsatts/Details/{betalsatt.Kod}");
+                Console.WriteLine($"Status:{result.StatusCode}. {ItTook(start)}");
+                AssertHttpStatusOk(result);
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+            finally { 
+                context.Dispose(); 
+            }
+          
         }
 
         [Fact]
         public void HttpInvokeDetailsOnIdThatDoesNotExists()
         {
             var start = DateTime.Now;
-            var result = HttpInvoke("Fakturas/Details/9999");
+            var result = HttpInvoke("Betalsatts/Details/9999");
             Console.WriteLine($"Status:{result.StatusCode}. {ItTook(start)}");
-            Assert.True(result.StatusCode == HttpStatusCode.NotFound, $"Status code is {result.StatusCode} but should be NotFound");
+            AssertHttpStatusNotFound(result);
         }
 
 
@@ -151,9 +170,9 @@ namespace XUnitTestProject1
         public void HttpInvokeDetailsOnPageThatDoesNotExists()
         {
             var start = DateTime.Now;
-            var result = HttpInvoke("Fakturas/Detailsxx/9999");
+            var result = HttpInvoke("Betalsatts/Detailsxx/9999");
             Console.WriteLine($"Status:{result.StatusCode}. {ItTook(start)}");
-            Assert.True(result.StatusCode == HttpStatusCode.NotFound, $"Status code is {result.StatusCode} but should be NotFound");
+            AssertHttpStatusNotFound(result);
         }
     }
 }

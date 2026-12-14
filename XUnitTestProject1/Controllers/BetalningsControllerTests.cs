@@ -8,8 +8,9 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WebAppCRUD.Controllers;
 using Xunit;
+using XUnitTestProject1.MemoryBasedTests;
 
-namespace XUnitTestProject1
+namespace XUnitTestProject1.Controllers
 {
     [Trait("Type", "Db")]
     public sealed class BetalningsControllerTests : SqliteBokforingTestBase

@@ -24,6 +24,7 @@ using Xunit;
 namespace XUnitTestProject1
 {
     [Trait("Type","Playwright")]
+   
     public sealed class PlaywrightViewRenderingTests(PlaywrightViewFixture fixture) : IClassFixture<PlaywrightViewFixture>
     {
         private readonly PlaywrightViewFixture _fixture = fixture;

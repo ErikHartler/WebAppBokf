@@ -15,8 +15,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using WebAppCRUD.Controllers;
 using Xunit;
+using XUnitTestProject1.MemoryBasedTests;
 
-namespace XUnitTestProject1
+namespace XUnitTestProject1.Controllers
 {
     [Trait("Type", "Controller")]
     public sealed class AbstractControllerTests : SqliteBokforingTestBase

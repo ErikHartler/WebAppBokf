@@ -12,7 +12,7 @@ using WebAppCRUD.Controllers;
 using WebAppCRUD.Models;
 using Xunit;
 
-namespace XUnitTestProject1
+namespace XUnitTestProject1.Controllers
 {
     [Trait("Type", "Controller")]
     public sealed class HomeControllerTests

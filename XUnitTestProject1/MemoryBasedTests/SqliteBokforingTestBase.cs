@@ -4,12 +4,13 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
-namespace XUnitTestProject1
+namespace XUnitTestProject1.MemoryBasedTests
 {
     /// <summary>
     /// Base class for unit tests that need a real (but isolated) relational database.
     /// Every test gets its own in-memory SQLite database with the EF model and seed data.
     /// </summary>
+    [Trait("SqliteMode", "Memory")]
     public abstract class SqliteBokforingTestBase : IAsyncLifetime
     {
         private readonly SqliteConnection _connection = new("Data Source=:memory:");

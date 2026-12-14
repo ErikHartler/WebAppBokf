@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using Xunit;
 
-namespace XUnitTestProject1
+namespace XUnitTestProject1.DbBasedTests
 {
     [Trait("Type", "Db")]
     public class GenericTests : AbstractTest

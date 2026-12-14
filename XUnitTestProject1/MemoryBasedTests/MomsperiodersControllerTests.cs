@@ -8,7 +8,7 @@ using WebAppCRUD.Controllers;
 using WebAppCRUD.ViewModels;
 using Xunit;
 
-namespace XUnitTestProject1
+namespace XUnitTestProject1.MemoryBasedTests
 {
     [Trait("Type", "Controller")]
     public sealed class MomsperiodersControllerTests : SqliteBokforingTestBase

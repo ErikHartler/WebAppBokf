@@ -6,8 +6,9 @@ using System.Net;
 using System.Net.Http;
 using Xunit;
 
-namespace XUnitTestProject1
+namespace XUnitTestProject1.DbBasedTests
 {
+    [Trait("SqliteMode", "Db")]
     public abstract class AbstractTest
     {
         protected IConfiguration Configuration { get; set; } = null;

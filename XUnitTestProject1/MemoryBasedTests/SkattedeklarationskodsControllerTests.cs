@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using WebAppCRUD.Controllers;
 using Xunit;
 
-namespace XUnitTestProject1
+namespace XUnitTestProject1.MemoryBasedTests
 {
     [Trait("Type", "Controller")]
     public sealed class SkattedeklarationskodsControllerTests : SqliteBokforingTestBase
