@@ -17,7 +17,7 @@ namespace XUnitTestProject1.DbBasedTests
         public void DbTableIncludesFakturaFakturaRader()
         {
             var start = DateTime.Now;
-            int i = 0;
+            
             for (int j=0; j < 10; j++)
             {
 

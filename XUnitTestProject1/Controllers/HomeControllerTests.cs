@@ -33,25 +33,7 @@ namespace XUnitTestProject1.Controllers
             Assert.IsType<ViewResult>(controller.Privacy());
         }
 
-        [Fact]
-        public void Settings_PassesConfiguredAccessDatabasePathToTheView()
-        {
-            var controller = CreateController(@"C:\data\books.mdb");
-
-            var result = Assert.IsType<ViewResult>(controller.Settings());
-
-            Assert.Equal(@"C:\data\books.mdb", result.ViewData["AccessDatabasePath"]);
-        }
-
-        [Fact]
-        public void Settings_UsesEmptyStringWhenNoPathIsConfigured()
-        {
-            var controller = CreateController(accessDatabasePath: null);
-
-            var result = Assert.IsType<ViewResult>(controller.Settings());
-
-            Assert.Equal(string.Empty, result.ViewData["AccessDatabasePath"]);
-        }
+       
 
         [Fact]
         public void Error_ReturnsViewModelWithRequestId()
@@ -74,76 +56,14 @@ namespace XUnitTestProject1.Controllers
             }
         }
 
-        [Theory]
-        [InlineData(null)]
-        [InlineData("")]
-        [InlineData("   ")]
-        [InlineData("relative.mdb")]
-        public async Task RunAccessImport_RedirectsWithErrorForInvalidPath(string accessDatabasePath)
-        {
-            var controller = CreateController();
-
-            var result = await controller.RunAccessImport(accessDatabasePath);
-
-            var redirect = Assert.IsType<RedirectToActionResult>(result);
-            Assert.Equal(nameof(HomeController.Settings), redirect.ActionName);
-            Assert.NotNull(controller.TempData["SettingsProcessError"]);
-        }
-
-        [Fact]
-        public async Task RunAccessImport_RedirectsWithErrorWhenTheFileDoesNotExist()
-        {
-            var controller = CreateController();
-            string missingFile = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".mdb");
-
-            var result = await controller.RunAccessImport(missingFile);
-
-            var redirect = Assert.IsType<RedirectToActionResult>(result);
-            Assert.Equal(nameof(HomeController.Settings), redirect.ActionName);
-            Assert.NotNull(controller.TempData["SettingsProcessError"]);
-        }
-
-        [Fact]
-        public async Task RunAccessImport_RedirectsWithErrorWhenSsisCannotStart()
-        {
-            string accessFile = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".mdb");
-            await File.WriteAllTextAsync(accessFile, string.Empty, TestContext.Current.CancellationToken);
-            try
-            {
-                var controller = CreateController(
-                    accessDatabasePath: accessFile,
-                    dtexecPath: Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".exe"));
-
-                var result = await controller.RunAccessImport(accessFile);
-
-                var redirect = Assert.IsType<RedirectToActionResult>(result);
-                Assert.Equal(nameof(HomeController.Settings), redirect.ActionName);
-                Assert.Equal(
-                    "SSIS kunde inte startas. Kontrollera att dtexec.exe är installerat och tillgängligt.",
-                    controller.TempData["SettingsProcessError"]);
-            }
-            finally
-            {
-                File.Delete(accessFile);
-            }
-        }
+       
 
         private static HomeController CreateController(
-            string accessDatabasePath = null,
-            string dtexecPath = null)
+            )
         {
 #nullable enable
             var settings = new Dictionary<string, string?>();
 #nullable restore
-            if (accessDatabasePath != null)
-            {
-                settings["Ssis:AccessDatabasePath"] = accessDatabasePath;
-            }
-
-            if (dtexecPath != null)
-            {
-                settings["Ssis:DtexecPath"] = dtexecPath;
-            }
 
             var configuration = new ConfigurationBuilder()
                 .AddInMemoryCollection(settings)
